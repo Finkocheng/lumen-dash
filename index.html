@@ -11,9 +11,7 @@
       --panel: rgba(14, 20, 42, 0.86);
       --panel-border: rgba(120, 165, 255, 0.22);
       --cyan: #00e5ff;
-      --cyan-soft: rgba(0, 229, 255, 0.16);
       --coral: #ff3d81;
-      --coral-soft: rgba(255, 61, 129, 0.16);
       --gold: #ffd60a;
       --emerald: #00ffa3;
       --danger: #ff453a;
@@ -51,7 +49,6 @@
       height: 100%;
     }
 
-    /* Overlay system */
     .overlay {
       position: absolute;
       inset: 0;
@@ -73,7 +70,7 @@
     }
 
     .card {
-      width: min(980px, 96vw);
+      width: min(1000px, 96vw);
       max-height: 92vh;
       overflow-y: auto;
       background: var(--panel);
@@ -86,7 +83,6 @@
     .card::-webkit-scrollbar { width: 6px; }
     .card::-webkit-scrollbar-thumb { background: rgba(142, 160, 200, 0.3); border-radius: 99px; }
 
-    /* Lobby Header */
     .brand-row {
       display: flex;
       align-items: center;
@@ -152,7 +148,6 @@
       box-shadow: 0 0 10px var(--emerald);
     }
 
-    /* Tutorial Hero Banner */
     .tutorial-cta {
       display: flex;
       align-items: center;
@@ -185,14 +180,13 @@
       color: #cfe9e2;
     }
 
-    /* Grid layouts */
     .lobby-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1.05fr;
+      grid-template-columns: 1.15fr 1.1fr;
       gap: 18px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .lobby-grid { grid-template-columns: 1fr; }
     }
 
@@ -213,9 +207,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Track List */
     .track-list {
       display: flex;
       flex-direction: column;
@@ -269,7 +263,6 @@
     .lv-normal { background: rgba(0, 229, 255, 0.18); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.4); }
     .lv-hard { background: rgba(255, 61, 129, 0.18); color: var(--coral); border: 1px solid rgba(255, 61, 129, 0.45); }
 
-    /* Controls / Settings */
     .setting-row {
       display: flex;
       align-items: center;
@@ -322,19 +315,19 @@
 
     .keymap-preview {
       margin-top: 12px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
       font-size: 12px;
-      line-height: 1.65;
+      line-height: 1.72;
     }
 
     .tag-up { color: var(--cyan); font-weight: 700; }
     .tag-down { color: var(--coral); font-weight: 700; }
-    .tag-judge { color: var(--emerald); font-weight: 700; }
+    .tag-stick { color: var(--emerald); font-weight: 700; }
+    .tag-spin { color: var(--gold); font-weight: 700; }
 
-    /* Buttons */
     .btn {
       border: none;
       border-radius: 12px;
@@ -378,7 +371,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* HUD Floating Controls */
     .hud-top-actions {
       position: absolute;
       top: 16px;
@@ -404,7 +396,6 @@
 
     .hud-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    /* Calibration & Result Modals */
     .modal-compact {
       width: min(560px, 94vw);
       text-align: center;
@@ -483,6 +474,7 @@
       margin-top: 10px;
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -490,7 +482,6 @@
   <div id="app">
     <canvas id="gameCanvas"></canvas>
 
-    <!-- In-game Top Actions -->
     <div id="hudActions" class="hud-top-actions hidden">
       <button id="btnPause" class="hud-btn">暂停 (ESC / Start)</button>
       <button id="btnSkipTut" class="hud-btn hidden">跳过教学</button>
@@ -506,33 +497,32 @@
           </div>
           <div id="gpStatusPill" class="gp-pill">
             <span class="gp-dot"></span>
-            <span id="gpStatusText">未检测到手柄（按手柄任意键连接 / 可用键盘 D·F·J·K）</span>
+            <span id="gpStatusText">未检测到手柄（按手柄任意键连接 / 键盘也可调试）</span>
           </div>
         </div>
 
-        <!-- 1-Minute Smart-Freeze Tutorial CTA -->
         <div id="btnStartTutorial" class="tutorial-cta" role="button" tabindex="0">
           <div class="tutorial-cta-text">
-            <h3>新手教学 · 1 分钟上手（智能定格辅助）</h3>
-            <p>6 步实战演练：上轨空击 → 下轨地击 → 上下双押 → 长按光带 → 齿轮闪避 → 连打光核，到圈自动定格手把手教。</p>
+            <h3>新手教学 · 7 步全机制演练（智能定格辅助）</h3>
+            <p>肩键上轨 → 下键下轨 → 上下双押 → 长按光带 → 摇杆对齐特殊光点 → 连打核 → 双摇杆狂转核。</p>
           </div>
           <button class="btn btn-emerald" type="button">进入教学</button>
         </div>
 
         <div class="lobby-grid">
-          <!-- Left: Track Selection -->
           <div class="section-box">
             <div class="section-title">
               <span>选择曲目（内置 Web Audio 实时合成）</span>
-              <span id="audioClockBadge">250Hz 独立轮询</span>
+              <span>250Hz 独立轮询</span>
             </div>
             <div id="trackList" class="track-list"></div>
             <div class="footnote">
-              核心规则：目标进入左侧发光判定光带（虚线区域内）即可按键击碎。红色旋转齿轮为障碍物——地上齿轮按上轨起跳躲，空中齿轮待在地面躲。
+              • <strong>普通音符</strong>：进左侧虚线光带时按对应上下区键。<br />
+              • <strong>绿色特殊光点</strong>（原齿轮位）：上下推摇杆把追踪光点移过去对齐即可得分。<br />
+              • <strong>金色双旋涡核</strong>：左右两只摇杆（LS + RS）一起疯狂画圈转满圈数引爆！
             </div>
           </div>
 
-          <!-- Right: Gamepad & Engine Settings -->
           <div class="section-box">
             <div class="section-title">
               <span>手柄映射与外设调校</span>
@@ -545,14 +535,6 @@
                 <button class="seg-btn" data-jmode="relaxed">宽松</button>
                 <button class="seg-btn" data-jmode="standard">标准</button>
                 <button class="seg-btn" data-jmode="strict">严格</button>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <span>键位预设</span>
-              <div class="seg-group" id="presetGroup">
-                <button class="seg-btn" data-preset="A">预设 A 分区</button>
-                <button class="seg-btn" data-preset="B">预设 B 双打</button>
               </div>
             </div>
 
@@ -596,7 +578,7 @@
 
         <div class="action-bar">
           <div style="font-size:12px;color:var(--muted);">
-            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；提前空按不会吞掉音符或断连。
+            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；摇杆按压 L3/R3 已屏蔽防转摇杆误触。
           </div>
           <div style="display:flex;gap:10px;">
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
@@ -622,8 +604,8 @@
     <div id="calOverlay" class="overlay hidden">
       <div class="card modal-compact">
         <h2 style="margin:0 0 6px;">8 拍视听延迟校准</h2>
-        <p id="calHint" style="margin:0;color:var(--muted);font-size:13px;">
-          前 4 拍听节奏预备，后 8 拍每听到滴答声时按任意手柄键或键盘 D/F/J/K。
+        <p style="margin:0;color:var(--muted);font-size:13px;">
+          前 4 拍听节奏预备，后 8 拍每听到滴答声时按任意肩键/面键/十字键（或键盘 D·F·J·K）。
         </p>
         <div id="calPulse" class="cal-pulse">准备</div>
         <div id="calStatus" style="font-size:14px;font-weight:700;min-height:24px;color:var(--cyan);">
@@ -657,24 +639,24 @@
               <div class="stat-cell"><div id="resPerfLabel" class="k" style="color:var(--cyan);">PERFECT (±75ms)</div><div id="resPerfect" class="v">0</div></div>
               <div class="stat-cell"><div id="resGreatLabel" class="k" style="color:var(--gold);">GREAT (±160ms)</div><div id="resGreat" class="v">0</div></div>
               <div class="stat-cell"><div class="k" style="color:var(--danger);">MISS</div><div id="resMiss" class="v">0</div></div>
-              <div class="stat-cell"><div class="k" style="color:var(--emerald);">齿轮闪避 DODGE</div><div id="resDodge" class="v">0</div></div>
+              <div class="stat-cell"><div class="k" style="color:var(--emerald);">摇杆对齐 ALIGN</div><div id="resAlign" class="v">0</div></div>
             </div>
           </div>
 
           <div class="section-box">
-            <div class="section-title"><span>外设性能实测遥测</span><span>250Hz 采样</span></div>
+            <div class="section-title"><span>外设性能实测遥测</span><span id="telRatioBadge">快 — / 慢 —</span></div>
             <div class="stat-grid" style="margin-top:0;">
               <div class="stat-cell"><div class="k">平均延迟偏差</div><div id="telMean" class="v">0.0 ms</div></div>
               <div class="stat-cell"><div class="k">稳定度 (标准差)</div><div id="telStd" class="v">±0.0 ms</div></div>
               <div class="stat-cell"><div class="k">峰值连打频率</div><div id="telMash" class="v">0.0 次/秒</div></div>
-              <div class="stat-cell"><div class="k">快 / 慢 比例</div><div id="telRatio" class="v">50% / 50%</div></div>
+              <div class="stat-cell"><div class="k" style="color:var(--gold);">峰值双摇杆转速</div><div id="telSpin" class="v">0.0 圈/秒</div></div>
             </div>
             <canvas id="telemetryCanvas" width="480" height="156"></canvas>
           </div>
         </div>
 
         <div class="action-bar">
-          <div id="resTip" style="font-size:12px;color:var(--muted);">提示：如果平均偏移稳定大于 ±20ms，建议在大厅微调「视听延迟偏移」。</div>
+          <div style="font-size:12px;color:var(--muted);">提示：如果平均偏移稳定大于 ±20ms，建议在大厅微调「视听延迟偏移」。</div>
           <div style="display:flex;gap:10px;">
             <button id="btnResRetry" class="btn btn-primary">再来一局</button>
             <button id="btnResLobby" class="btn btn-ghost">返回大厅</button>
@@ -689,64 +671,54 @@
   'use strict';
 
   /* =========================================================================
-   * 1. CONSTANTS, JUDGEMENT WINDOWS & INPUT PRESETS
+   * 1. CONSTANTS, JUDGEMENT WINDOWS & SHOULDER-UPPER KEYMAP
    * ========================================================================= */
   const JUDGE_MODES = {
-    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 320 },
-    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 280 },
-    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 240 }
+    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 300, stickAlignMs: 180 },
+    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 260, stickAlignMs: 140 },
+    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 220, stickAlignMs: 105 }
   };
 
   const HW = {
-    HOLD_SWAP_GRACE_MS: 65, // Anti micro-bounce when switching fingers during holds
+    HOLD_SWAP_GRACE_MS: 65,
     HIT_STOP_VFX_MS: 36,
-    TRIGGER_PRESS: 0.12,    // Schmitt trigger high threshold (software micro-switch)
-    TRIGGER_RELEASE: 0.05   // Schmitt trigger low threshold (anti-chatter hysteresis)
+    TRIGGER_PRESS: 0.12,     // Schmitt trigger high threshold (software micro-switch)
+    TRIGGER_RELEASE: 0.05,   // Schmitt trigger low threshold (anti-chatter hysteresis)
+    STICK_DEADZONE: 0.15,    // Ignore tiny drift around neutral
+    STICK_ALIGN_THRESH: 0.30,// Pushing ≥30% up/down locks onto upper/lower special dot
+    SPIN_MIN_MAG: 0.38       // Minimum radial magnitude for counting thumbstick revolutions
   };
+
+  // Fixed ergonomic layout requested:
+  // Upper lane (4 keys): LT(6), RT(7), LB(4), RB(5)
+  // Lower lane (8 keys): A(0), B(1), X(2), Y(3), D-Pad Up(12)/Down(13)/Left(14)/Right(15)
+  // Reserved: Start(9) = Pause; L3(10)/R3(11) ignored to prevent accidental presses while spinning sticks.
+  const KEYMAP = {
+    upper: [4, 5, 6, 7],
+    lower: [0, 1, 2, 3, 12, 13, 14, 15],
+    labels: {
+      xbox:   { up: 'LT · RT · LB · RB', down: 'A·B·X·Y / 十字键四向', ringUp: 'LT·RT·LB·RB', ringDown: 'ABXY / 十字键', stick: '左/右摇杆 ↑↓', spin: '双摇杆 LS+RS 狂转' },
+      switch: { up: 'ZL · ZR · L · R',   down: 'B·A·Y·X / 方向键四向', ringUp: 'ZL·ZR·L·R',   ringDown: 'BAYX / 方向键', stick: '左/右摇杆 ↑↓', spin: '双摇杆 狂转' },
+      ps:     { up: 'L2 · R2 · L1 · R1', down: '✕·○·□·△ / 十字键四向', ringUp: 'L2·R2·L1·R1', ringDown: '✕○□△ / 十字键', stick: '左/右摇杆 ↑↓', spin: 'L3/R3双摇杆 狂转' },
+      kb:     { up: 'Q / E / D / F',     down: 'J / K / Z / X',        ringUp: 'Q·E·D·F',     ringDown: 'J·K·Z·X',       stick: 'W(↑) / S(↓)',   spin: '按住 Space 旋转' }
+    }
+  };
+
+  const KB_UPPER = new Set(['KeyQ', 'KeyE', 'KeyD', 'KeyF']);
+  const KB_LOWER = new Set(['KeyJ', 'KeyK', 'KeyZ', 'KeyX']);
+  const KB_STICK_UP = new Set(['KeyW', 'ArrowUp']);
+  const KB_STICK_DOWN = new Set(['KeyS', 'ArrowDown']);
 
   function getJudge() {
     return JUDGE_MODES[settings.judgeMode] || JUDGE_MODES.relaxed;
   }
 
-  // Standard Gamepad button indices (W3C Standard Mapping)
-  // 0:A/Cross/B, 1:B/Circle/A, 2:X/Square/Y, 3:Y/Triangle/X
-  // 4:LB/L1, 5:RB/R1, 6:LT/L2, 7:RT/R2, 9:Start/Options
-  // 12:DPad-Up, 13:DPad-Down, 14:DPad-Left, 15:DPad-Right
-  const PRESETS = {
-    A: {
-      name: '预设 A（新手分区档）',
-      upper: [12, 13, 14, 15, 4, 6],
-      lower: [0, 1, 2, 3, 5, 7],
-      labels: {
-        xbox:   { up: '十字键 / LB / LT', down: 'A·B·X·Y / RB / RT', ringUp: '十字键 / LB', ringDown: 'ABXY / RB' },
-        switch: { up: '方向键 / L / ZL',  down: 'B·A·Y·X / R / ZR',  ringUp: '方向键 / L',  ringDown: 'BAYX / R' },
-        ps:     { up: '十字键 / L1 / L2', down: '✕·○·□·△ / R1 / R2', ringUp: '十字键 / L1', ringDown: '✕○□△ / R1' },
-        kb:     { up: 'D / F / ↑',        down: 'J / K / ↓',         ringUp: 'D / F',      ringDown: 'J / K' }
-      }
-    },
-    B: {
-      name: '预设 B（进阶双打档）',
-      upper: [12, 14, 4, 2, 3, 5],
-      lower: [13, 15, 6, 0, 1, 7],
-      labels: {
-        xbox:   { up: '↑·← / LB / X·Y / RB',  down: '↓·→ / LT / A·B / RT',  ringUp: 'LB / X·Y / RB', ringDown: 'LT / A·B / RT' },
-        switch: { up: '↑·← / L / Y·X / R',    down: '↓·→ / ZL / B·A / ZR',  ringUp: 'L / Y·X / R',   ringDown: 'ZL / B·A / ZR' },
-        ps:     { up: '↑·← / L1 / □·△ / R1',  down: '↓·→ / L2 / ✕·○ / R2',  ringUp: 'L1 / □·△ / R1', ringDown: 'L2 / ✕·○ / R2' },
-        kb:     { up: 'D / F / ↑',            down: 'J / K / ↓',            ringUp: 'D / F',         ringDown: 'J / K' }
-      }
-    }
-  };
-
-  const KB_UPPER = new Set(['KeyD', 'KeyF', 'ArrowUp']);
-  const KB_LOWER = new Set(['KeyJ', 'KeyK', 'ArrowDown']);
-
   /* =========================================================================
-   * 2. SETTINGS & LOCAL STORAGE
+   * 2. SETTINGS & LOCAL STORAGE (v3 bumps cache cleanly)
    * ========================================================================= */
-  const STORAGE_KEY = 'lumen_dash_settings_v2';
+  const STORAGE_KEY = 'lumen_dash_settings_v3';
   const settings = {
     judgeMode: 'relaxed',
-    preset: 'A',
     glyph: 'xbox',
     rumble: 80,
     offsetMs: 0,
@@ -796,11 +768,11 @@
         this.masterGain.connect(this.ctx.destination);
 
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.value = 0.56;
+        this.musicGain.gain.value = 0.54;
         this.musicGain.connect(this.masterGain);
 
         this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = 0.85;
+        this.sfxGain.gain.value = 0.86;
         this.sfxGain.connect(this.masterGain);
       }
       if (this.ctx.state === 'suspended') {
@@ -886,15 +858,9 @@
         return;
       }
 
-      if (sub === 0) {
-        this._playKick(t, isOverclock ? 0.85 : 0.72);
-      }
-      if ((beatInBar === 1 || beatInBar === 3) && sub === 0) {
-        this._playSnare(t, 0.44);
-      }
-      if (sub === 2 || (isOverclock && sub === 3 && bar >= 4)) {
-        this._playHat(t, sub === 2 ? 0.22 : 0.11);
-      }
+      if (sub === 0) this._playKick(t, isOverclock ? 0.85 : 0.72);
+      if ((beatInBar === 1 || beatInBar === 3) && sub === 0) this._playSnare(t, 0.44);
+      if (sub === 2 || (isOverclock && sub === 3 && bar >= 4)) this._playHat(t, sub === 2 ? 0.22 : 0.11);
 
       const prog = isOverclock
         ? [45, 45, 48, 50, 41, 41, 43, 48]
@@ -1046,12 +1012,25 @@
         osc.frequency.exponentialRampToValueAtTime(base * 1.35, t + 0.045);
         gain.gain.setValueAtTime(0.24, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-      } else if (type === 'dodge' || type === 'heart') {
+      } else if (type === 'spin') {
+        osc.type = 'triangle';
+        const base = 360 + Math.min(pitchStep, 12) * 90;
+        osc.frequency.setValueAtTime(base, t);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.48, t + 0.065);
+        gain.gain.setValueAtTime(0.26, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+      } else if (type === 'spinClear') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(440, t);
+        osc.frequency.exponentialRampToValueAtTime(1760, t + 0.22);
+        gain.gain.setValueAtTime(0.34, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      } else if (type === 'align' || type === 'heart') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(type === 'heart' ? 784 : 660, t);
-        osc.frequency.exponentialRampToValueAtTime(type === 'heart' ? 1568 : 1180, t + 0.11);
-        gain.gain.setValueAtTime(0.28, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        osc.frequency.setValueAtTime(type === 'heart' ? 784 : 698.46, t);
+        osc.frequency.exponentialRampToValueAtTime(type === 'heart' ? 1568 : 1396.9, t + 0.12);
+        gain.gain.setValueAtTime(0.30, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
       } else if (type === 'miss') {
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(140, t);
@@ -1068,49 +1047,57 @@
       osc.connect(gain);
       gain.connect(this.sfxGain);
       osc.start(t);
-      osc.stop(t + 0.18);
+      osc.stop(t + 0.28);
     }
   }
 
   const audio = new SynthAudioEngine();
 
   /* =========================================================================
-   * 4. BEAT-BASED JSON CHARTS (TUTORIAL + 2 PLAYABLE TRACKS)
+   * 4. BEAT-BASED JSON CHARTS (WITH STICK_TARGET & DUAL-STICK SPIN)
    * ========================================================================= */
   function buildNeonDriftNotes() {
     const n = [];
     const add = (beat, lane, type = 'normal', extra = {}) => n.push({ beat, lane, type, ...extra });
 
+    // Intro
     add(4, 1); add(5, 1); add(6, 0); add(7, 0);
     add(8, 1); add(9, 0); add(10, 1); add(11, 0);
     add(12, 1); add(12.5, 1); add(13, 0); add(14, 2, 'double');
     add(16, 1, 'hold', { durationBeats: 2 });
     add(19, 0);
 
-    add(20, 1); add(21, 1, 'gear'); add(22, 0); add(23, 1);
+    // Special Stick Dots replace old Gears
+    add(20, 1); add(21, 0, 'stick_target'); add(22, 0); add(23, 1);
     add(24, 0); add(24.5, 0); add(25, 1); add(26, 2, 'double');
-    add(28, 0, 'gear'); add(29, 1); add(30, 0, 'hold', { durationBeats: 1.5 });
+    add(28, 1, 'stick_target'); add(29, 1); add(30, 0, 'hold', { durationBeats: 1.5 });
     add(32, 1); add(32.5, 0); add(33, 1); add(33.5, 0); add(34, 2, 'double');
 
-    add(36, 1); add(37, 1, 'gear'); add(38, 0); add(38.5, 0); add(39, 1);
+    // Groove + Heart + Doubles
+    add(36, 1); add(37, 0, 'stick_target'); add(38, 0); add(38.5, 0); add(39, 1);
     add(40, 2, 'double'); add(41.5, 0); add(42, 1); add(43, 0, 'heart');
     add(44, 1, 'hold', { durationBeats: 2 });
     add(47, 0); add(47.5, 1); add(48, 0); add(48.5, 1);
-    add(49, 2, 'double'); add(50, 1, 'gear'); add(51, 0); add(52, 2, 'double');
+    add(49, 2, 'double'); add(50, 1, 'stick_target'); add(51, 0); add(52, 2, 'double');
     add(54, 1); add(54.5, 1); add(55, 0);
 
+    // Mash Core Climax
     add(56, 1, 'mash', { durationBeats: 3.5, targetHits: 10 });
     add(61, 0); add(61.5, 1); add(62, 0); add(62.5, 1);
-    add(63, 2, 'double'); add(64, 1, 'gear'); add(65, 0, 'hold', { durationBeats: 2 });
+    add(63, 2, 'double'); add(64, 0, 'stick_target'); add(65, 0, 'hold', { durationBeats: 2 });
     add(68, 1); add(68.5, 0); add(69, 1); add(69.5, 0);
     add(70, 2, 'double'); add(71, 2, 'double'); add(72, 1, 'hold', { durationBeats: 2.5 });
 
-    add(76, 0); add(76.5, 0); add(77, 1); add(77.5, 1);
-    add(78, 2, 'double'); add(79, 1, 'gear'); add(80, 0); add(81, 1);
-    add(82, 0, 'gear'); add(83, 1); add(84, 0, 'hold', { durationBeats: 1.5 });
-    add(86, 1); add(86.5, 0); add(87, 1); add(87.5, 0);
-    add(88, 2, 'double'); add(89, 2, 'double'); add(90, 2, 'double');
-    add(92, 1, 'hold', { durationBeats: 2 });
+    // Dual-Stick Crazy Spin Core!
+    add(76, 2, 'spin', { durationBeats: 5.0, targetRevs: 4 });
+
+    // Finale Sprint
+    add(83, 0); add(83.5, 0); add(84, 1); add(84.5, 1);
+    add(85, 2, 'double'); add(86, 1, 'stick_target'); add(87, 0); add(88, 1);
+    add(89, 0, 'stick_target'); add(90, 1); add(91, 0, 'hold', { durationBeats: 1.5 });
+    add(93, 1); add(93.5, 0); add(94, 1); add(94.5, 0);
+    add(95, 2, 'double'); add(96, 2, 'double'); add(97, 2, 'double');
+    add(99, 1, 'hold', { durationBeats: 2 });
 
     return n;
   }
@@ -1121,54 +1108,61 @@
 
     add(4, 1); add(4.5, 1); add(5, 0); add(5.5, 0);
     add(6, 1); add(6.5, 0); add(7, 1); add(7.5, 0);
-    add(8, 2, 'double'); add(9, 1, 'gear'); add(10, 0); add(10.5, 0); add(11, 1);
+    add(8, 2, 'double'); add(9, 0, 'stick_target'); add(10, 0); add(10.5, 0); add(11, 1);
     add(12, 1, 'hold', { durationBeats: 1.5 }); add(14, 0); add(14.5, 1); add(15, 0);
 
     for (let b = 16; b < 20; b += 0.5) add(b, (b * 2) % 2 === 0 ? 1 : 0);
-    add(20, 2, 'double'); add(21, 0, 'gear'); add(22, 1); add(22.5, 1); add(23, 1);
+    add(20, 2, 'double'); add(21, 1, 'stick_target'); add(22, 1); add(22.5, 1); add(23, 1);
     add(24, 0); add(24.5, 0); add(25, 0); add(25.5, 1); add(26, 2, 'double');
-    add(27, 1, 'gear'); add(28, 0, 'hold', { durationBeats: 2 });
+    add(27, 0, 'stick_target'); add(28, 0, 'hold', { durationBeats: 2 });
     add(31, 1); add(31.5, 0);
 
+    // First Mash Core
     add(32, 1, 'mash', { durationBeats: 3.5, targetHits: 14 });
     add(37, 2, 'double'); add(38, 1); add(38.5, 0); add(39, 1); add(39.5, 0);
-    add(40, 1, 'gear'); add(41, 0); add(41.5, 0); add(42, 1, 'heart');
+    add(40, 1, 'stick_target'); add(41, 0); add(41.5, 0); add(42, 1, 'heart');
     add(43, 2, 'double'); add(44, 1, 'hold', { durationBeats: 2 });
     add(47, 0); add(47.25, 0); add(47.5, 0);
 
     add(48, 1); add(48.5, 1); add(49, 1); add(49.5, 0);
     add(50, 0); add(50.5, 0); add(51, 1); add(51.5, 0);
-    add(52, 2, 'double'); add(53, 1, 'gear'); add(54, 0, 'gear'); add(55, 1);
+    add(52, 2, 'double'); add(53, 0, 'stick_target'); add(54, 1, 'stick_target'); add(55, 1);
     add(56, 0); add(56.5, 1); add(57, 0); add(57.5, 1); add(58, 2, 'double');
     add(59, 0, 'hold', { durationBeats: 2 });
 
+    // Second Mash Core
     add(62, 1, 'mash', { durationBeats: 4.0, targetHits: 18 });
     add(68, 2, 'double'); add(69, 1); add(69.5, 0); add(70, 1); add(70.5, 0);
-    add(71, 2, 'double'); add(72, 1, 'gear'); add(73, 0); add(73.5, 1);
+    add(71, 2, 'double'); add(72, 0, 'stick_target'); add(73, 0); add(73.5, 1);
     add(74, 0); add(74.5, 1); add(75, 2, 'double');
     add(76, 1); add(76.5, 1); add(77, 0); add(77.5, 0);
-    add(78, 2, 'double'); add(79, 2, 'double'); add(80, 1, 'hold', { durationBeats: 3 });
+    add(78, 2, 'double'); add(79, 2, 'double'); add(80, 1, 'hold', { durationBeats: 1.5 });
 
+    // Dual-Stick Spin Climax!
+    add(83, 2, 'spin', { durationBeats: 5.5, targetRevs: 5 });
+
+    add(90, 2, 'double'); add(91, 2, 'double'); add(92.5, 1, 'hold', { durationBeats: 2.5 });
     return n;
   }
 
   function buildTutorialTrack() {
     return {
-      id: 'tutorial_6step',
-      title: '新手教学 · 光核启航',
-      subtitle: '6 步交互式定格引导',
+      id: 'tutorial_7step',
+      title: '新手教学 · 光核全精通',
+      subtitle: '7 步交互式定格引导',
       bpm: 108,
       difficulty: 'Tutorial',
       level: '教学',
-      totalBeats: 42,
+      totalBeats: 50,
       isTutorial: true,
       notes: [
-        { beat: 4.0,  lane: 0, type: 'normal', tutStep: 1, tutTitle: '第 1 / 6 步：上轨空击', tutText: '青色目标进上圈！按【上轨键】击碎它', tutNeed: 'upper' },
-        { beat: 9.0,  lane: 1, type: 'normal', tutStep: 2, tutTitle: '第 2 / 6 步：下轨地击', tutText: '玫红目标进下圈！按【下轨键】击碎它', tutNeed: 'lower' },
-        { beat: 14.0, lane: 2, type: 'double', tutStep: 3, tutTitle: '第 3 / 6 步：上下双押', tutText: '金色激光双目标！同时按下【上轨 + 下轨】', tutNeed: 'double' },
-        { beat: 19.5, lane: 0, type: 'hold', durationBeats: 2.5, tutStep: 4, tutTitle: '第 4 / 6 步：长按光带', tutText: '按住【上轨键】别松手，一直拖到光带尾巴！', tutNeed: 'hold_upper' },
-        { beat: 27.0, lane: 1, type: 'gear', tutStep: 5, tutTitle: '第 5 / 6 步：齿轮闪避', tutText: '地上红色齿轮会扣血！按【上轨键】跳起来躲开！', tutNeed: 'dodge_ground' },
-        { beat: 33.5, lane: 1, type: 'mash', durationBeats: 4.0, targetHits: 6, tutStep: 6, tutTitle: '第 6 / 6 步：狂按连打核', tutText: '大型装甲核心来了！左右手疯狂连按 6 次打爆它！', tutNeed: 'mash' }
+        { beat: 4.0,  lane: 0, type: 'normal', tutStep: 1, tutTitle: '第 1 / 7 步：上半区肩键空击', tutText: '青色目标进上圈！按【LT / RT / LB / RB】任意一键', tutNeed: 'upper' },
+        { beat: 9.0,  lane: 1, type: 'normal', tutStep: 2, tutTitle: '第 2 / 7 步：下半区按键地击', tutText: '玫红目标进下圈！按【ABXY 或 十字键】任意一键', tutNeed: 'lower' },
+        { beat: 14.0, lane: 2, type: 'double', tutStep: 3, tutTitle: '第 3 / 7 步：上下双押', tutText: '金色激光双目标！同时按【肩键 + 下方键】', tutNeed: 'double' },
+        { beat: 19.5, lane: 0, type: 'hold', durationBeats: 2.5, tutStep: 4, tutTitle: '第 4 / 7 步：长按光带', tutText: '按住任意【LT / RT / LB / RB】别松，拖到光带尾端！', tutNeed: 'hold_upper' },
+        { beat: 27.0, lane: 0, type: 'stick_target', tutStep: 5, tutTitle: '第 5 / 7 步：摇杆对齐特殊光点', tutText: '绿色特殊光点在上轨！将【左/右摇杆向上推】对齐光点！（键盘 W/↑）', tutNeed: 'stick_up' },
+        { beat: 33.5, lane: 1, type: 'mash', durationBeats: 4.0, targetHits: 6, tutStep: 6, tutTitle: '第 6 / 7 步：狂按连打核', tutText: '大型连打核心来了！任意按键疯狂连按 6 次打爆它！', tutNeed: 'mash' },
+        { beat: 41.5, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: 2, tutStep: 7, tutTitle: '第 7 / 7 步：双摇杆狂转核', tutText: '同时疯狂转动【左摇杆 + 右摇杆】各 2 圈引爆核心！（键盘按住 Space）', tutNeed: 'spin' }
       ]
     };
   }
@@ -1177,29 +1171,29 @@
     {
       id: 'neon_drift',
       title: '霓虹疾走 · NEON DRIFT',
-      subtitle: '128 BPM · 节奏舒展 · 适合熟悉双轨与齿轮',
+      subtitle: '128 BPM · 含摇杆光点对齐与双摇杆旋涡',
       bpm: 128,
       difficulty: 'Normal',
       level: 'Lv.5',
-      totalBeats: 98,
+      totalBeats: 105,
       isTutorial: false,
       notes: buildNeonDriftNotes()
     },
     {
       id: 'overclock_pulse',
       title: '超频脉动 · OVERCLOCK PULSE',
-      subtitle: '152 BPM · 高速交替流 · 推荐预设 B 双打',
+      subtitle: '152 BPM · 高速双押与 5 圈双摇杆高潮',
       bpm: 152,
       difficulty: 'Hard',
       level: 'Lv.9',
-      totalBeats: 86,
+      totalBeats: 98,
       isTutorial: false,
       notes: buildOverclockPulseNotes()
     }
   ];
 
   /* =========================================================================
-   * 5. 250Hz DECOUPLED GAMEPAD & KEYBOARD STATE MACHINE + DUAL-RUMBLE
+   * 5. 250Hz DECOUPLED GAMEPAD / STICK / SPIN / KEYBOARD STATE MACHINE
    * ========================================================================= */
   class InputManager {
     constructor() {
@@ -1212,10 +1206,28 @@
       this.gamepadName = '';
       this.pollTimer = null;
       this.mashAltToggle = false;
+      this.spinRumbleToggle = false;
       this.onConnectChange = null;
       this.onPauseTrigger = null;
       this.onAnyCalPress = null;
       this.mode = 'lobby';
+
+      // Analog stick live states
+      this.stickL = { x: 0, y: 0, mag: 0 };
+      this.stickR = { x: 0, y: 0, mag: 0 };
+      this.stickYNorm = 0.5;     // Smoothed 0 (Up) .. 0.5 (Center) .. 1 (Down)
+      this.stickYRaw = 0;        // -1 (Up) .. +1 (Down)
+      this.stickActive = false;
+
+      // Dual-stick spinning angle accumulators
+      this.prevAngL = null;
+      this.prevAngR = null;
+      this.spinDeltaL = 0;       // radians accumulated since last engine drain
+      this.spinDeltaR = 0;
+      this.spinHistory = [];     // [{ t, rad }] over last 500ms for RPM/RPS readout
+      this.currentSpinRps = 0;   // combined avg rev/s of active sticks
+      this.peakSpinRps = 0;
+      this.lastPollPerf = performance.now();
 
       window.addEventListener('gamepadconnected', (e) => this._handleConnect(e.gamepad));
       window.addEventListener('gamepaddisconnected', (e) => {
@@ -1223,6 +1235,8 @@
           this.activeGamepadIndex = null;
           this.gamepadName = '';
           this.prevBtnState.fill(false);
+          this.prevAngL = null;
+          this.prevAngR = null;
           this._notifyConnect();
         }
       });
@@ -1230,7 +1244,8 @@
       window.addEventListener('keydown', (e) => this._handleKeyDown(e));
       window.addEventListener('keyup', (e) => this._handleKeyUp(e));
 
-      this.pollTimer = setInterval(() => this._pollGamepad(), 4);
+      // 250Hz decoupled polling (captures crisp button edges + alias-free fast stick spins!)
+      this.pollTimer = setInterval(() => this._pollAll(), 4);
     }
 
     _handleConnect(gp) {
@@ -1258,8 +1273,12 @@
       if (this.onConnectChange) this.onConnectChange(this.activeGamepadIndex !== null, this.gamepadName);
     }
 
+    _getAllPads() {
+      return navigator.getGamepads ? navigator.getGamepads() : [];
+    }
+
     _getActiveGamepad() {
-      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      const pads = this._getAllPads();
       if (this.activeGamepadIndex !== null && pads[this.activeGamepadIndex]) {
         return pads[this.activeGamepadIndex];
       }
@@ -1275,17 +1294,117 @@
       return null;
     }
 
-    _pollGamepad() {
-      const gp = this._getActiveGamepad();
-      if (!gp) return;
+    _pollAll() {
+      const nowPerf = performance.now();
+      const dtMs = Math.min(40, Math.max(1, nowPerf - this.lastPollPerf));
+      this.lastPollPerf = nowPerf;
 
-      const preset = PRESETS[settings.preset];
-      const upperSet = new Set(preset.upper);
-      const lowerSet = new Set(preset.lower);
+      const gp = this._getActiveGamepad();
+      let rawLx = 0, rawLy = 0, rawRx = 0, rawRy = 0;
+      let hasGpSticks = false;
+
+      if (gp) {
+        this._pollButtons(gp, nowPerf);
+        rawLx = gp.axes[0] || 0;
+        rawLy = gp.axes[1] || 0;
+        if (gp.axes.length >= 4) {
+          rawRx = gp.axes[2] || 0;
+          rawRy = gp.axes[3] || 0;
+        } else {
+          // Graceful fallback: check secondary gamepad or mirror LS if 2-axis pad
+          const pads = this._getAllPads();
+          const p2 = Array.from(pads).find(p => p && p.connected && p.index !== gp.index);
+          if (p2) {
+            rawRx = p2.axes[0] || 0;
+            rawRy = p2.axes[1] || 0;
+          } else {
+            rawRx = rawLx;
+            rawRy = rawLy;
+          }
+        }
+        hasGpSticks = true;
+      }
+
+      // Keyboard fallback for vertical stick target (W / Up, S / Down)
+      let kbY = 0;
+      for (const k of KB_STICK_UP) if (this.kbHeld.has(k)) kbY -= 1;
+      for (const k of KB_STICK_DOWN) if (this.kbHeld.has(k)) kbY += 1;
+
+      const gpY = Math.abs(rawLy) >= Math.abs(rawRy) ? rawLy : rawRy;
+      const gpMagY = Math.abs(gpY) > HW.STICK_DEADZONE ? gpY : 0;
+      this.stickYRaw = kbY !== 0 ? kbY : gpMagY;
+      this.stickActive = Math.abs(this.stickYRaw) > HW.STICK_DEADZONE;
+      const targetNorm = (this.stickYRaw + 1) * 0.5;
+      this.stickYNorm += (targetNorm - this.stickYNorm) * 0.35;
+
+      // Update live L/R stick vectors & accumulate spin angular delta
+      let frameDeltaL = 0;
+      let frameDeltaR = 0;
+
+      if (this.kbHeld.has('Space')) {
+        // Simulated smooth dual-stick rotation for keyboard testing (~2.2 rev/s)
+        const angNow = nowPerf * 0.014;
+        rawLx = Math.cos(angNow);
+        rawLy = Math.sin(angNow);
+        rawRx = Math.cos(-angNow);
+        rawRy = Math.sin(-angNow);
+        frameDeltaL = 0.014 * dtMs;
+        frameDeltaR = 0.014 * dtMs;
+        this.prevAngL = null;
+        this.prevAngR = null;
+      } else if (hasGpSticks) {
+        frameDeltaL = this._calcStickDelta(rawLx, rawLy, 'L');
+        frameDeltaR = this._calcStickDelta(rawRx, rawRy, 'R');
+      }
+
+      this.stickL = { x: rawLx, y: rawLy, mag: Math.hypot(rawLx, rawLy) };
+      this.stickR = { x: rawRx, y: rawRy, mag: Math.hypot(rawRx, rawRy) };
+
+      if (this.mode === 'playing') {
+        this.spinDeltaL += frameDeltaL;
+        this.spinDeltaR += frameDeltaR;
+      }
+
+      // Compute rolling 500ms combined spin speed (RPS)
+      const combinedRad = (frameDeltaL + frameDeltaR) * 0.5;
+      if (combinedRad > 0) {
+        this.spinHistory.push({ t: nowPerf, rad: combinedRad });
+      }
+      while (this.spinHistory.length > 0 && nowPerf - this.spinHistory[0].t > 500) {
+        this.spinHistory.shift();
+      }
+      const sumRad = this.spinHistory.reduce((s, item) => s + item.rad, 0);
+      this.currentSpinRps = (sumRad / (Math.PI * 2)) / 0.5;
+      if (this.mode === 'playing' && this.currentSpinRps > this.peakSpinRps) {
+        this.peakSpinRps = this.currentSpinRps;
+      }
+    }
+
+    _calcStickDelta(x, y, side) {
+      const mag = Math.hypot(x, y);
+      const prevKey = side === 'L' ? 'prevAngL' : 'prevAngR';
+      if (mag < HW.SPIN_MIN_MAG) {
+        this[prevKey] = null;
+        return 0;
+      }
+      const ang = Math.atan2(y, x);
+      const prev = this[prevKey];
+      this[prevKey] = ang;
+      if (prev === null) return 0;
+
+      let delta = ang - prev;
+      if (delta > Math.PI) delta -= Math.PI * 2;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      const absD = Math.abs(delta);
+      return absD <= 1.6 ? absD : 0; // guard against glitchy single-frame snaps
+    }
+
+    _pollButtons(gp, nowPerf) {
+      const upperSet = new Set(KEYMAP.upper);
+      const lowerSet = new Set(KEYMAP.lower);
 
       let upHeld = 0;
       let downHeld = 0;
-      const nowPerf = performance.now();
       const songMs = engine.getCurrentTimeMs();
 
       const maxIdx = Math.min(gp.buttons.length, 18);
@@ -1330,6 +1449,16 @@
     }
 
     _handleKeyDown(e) {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        this.kbHeld.add('Space');
+        return;
+      }
+      if (KB_STICK_UP.has(e.code) || KB_STICK_DOWN.has(e.code)) {
+        e.preventDefault();
+        this.kbHeld.add(e.code);
+        return;
+      }
       if (e.repeat) return;
       if (e.code === 'Escape') {
         if (this.onPauseTrigger) this.onPauseTrigger();
@@ -1369,11 +1498,10 @@
         if (this.heldUpperCount > 0) return true;
         for (const k of KB_UPPER) if (this.kbHeld.has(k)) return true;
         return false;
-      } else {
-        if (this.heldLowerCount > 0) return true;
-        for (const k of KB_LOWER) if (this.kbHeld.has(k)) return true;
-        return false;
       }
+      if (this.heldLowerCount > 0) return true;
+      for (const k of KB_LOWER) if (this.kbHeld.has(k)) return true;
+      return false;
     }
 
     drainQueue() {
@@ -1381,6 +1509,21 @@
       const items = this.queue;
       this.queue = [];
       return items;
+    }
+
+    drainSpinDeltas() {
+      const d = { dL: this.spinDeltaL, dR: this.spinDeltaR };
+      this.spinDeltaL = 0;
+      this.spinDeltaR = 0;
+      return d;
+    }
+
+    resetPeakMetrics() {
+      this.spinDeltaL = 0;
+      this.spinDeltaR = 0;
+      this.spinHistory = [];
+      this.currentSpinRps = 0;
+      this.peakSpinRps = 0;
     }
 
     rumble(kind) {
@@ -1396,11 +1539,20 @@
         params = { duration: 28, weakMagnitude: 0.15 * scale, strongMagnitude: 0.55 * scale };
       } else if (kind === 'double') {
         params = { duration: 42, weakMagnitude: 0.65 * scale, strongMagnitude: 0.65 * scale };
+      } else if (kind === 'align') {
+        params = { duration: 24, weakMagnitude: 0.50 * scale, strongMagnitude: 0.18 * scale };
       } else if (kind === 'mash') {
         this.mashAltToggle = !this.mashAltToggle;
         params = this.mashAltToggle
           ? { duration: 20, weakMagnitude: 0.6 * scale, strongMagnitude: 0.1 * scale }
           : { duration: 20, weakMagnitude: 0.1 * scale, strongMagnitude: 0.6 * scale };
+      } else if (kind === 'spinTick') {
+        this.spinRumbleToggle = !this.spinRumbleToggle;
+        params = this.spinRumbleToggle
+          ? { duration: 28, weakMagnitude: 0.72 * scale, strongMagnitude: 0.28 * scale }
+          : { duration: 28, weakMagnitude: 0.28 * scale, strongMagnitude: 0.72 * scale };
+      } else if (kind === 'spinClear') {
+        params = { duration: 120, weakMagnitude: 0.9 * scale, strongMagnitude: 0.9 * scale };
       } else if (kind === 'holdTick') {
         params = { duration: 14, weakMagnitude: 0.16 * scale, strongMagnitude: 0 };
       } else if (kind === 'holdEnd') {
@@ -1418,7 +1570,7 @@
   }
 
   /* =========================================================================
-   * 6. CORE RHYTHM ENGINE, SMART-FREEZE TUTORIAL & TELEMETRY
+   * 6. CORE RHYTHM ENGINE (WITH STICK ALIGN + DUAL-STICK SPIN + TUTORIAL)
    * ========================================================================= */
   class LumenGameEngine {
     constructor() {
@@ -1442,23 +1594,17 @@
       this.perfectCount = 0;
       this.greatCount = 0;
       this.missCount = 0;
-      this.dodgeCount = 0;
+      this.alignCount = 0;
 
       this.hitOffsets = [];
       this.pressTimestamps = [];
       this.peakMashHz = 0;
       this.recentOffsets = [];
 
-      this.core = {
-        lane: 1,
-        yNorm: 1,
-        vy: 0,
-        airLeftMs: 0,
-        pulse: 0,
-        trail: []
-      };
+      this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
+      this.stickTargetApproaching = false;
       this.particles = [];
       this.shockwaves = [];
       this.floatTexts = [];
@@ -1477,6 +1623,7 @@
       this.state = 'playing';
       input.mode = 'playing';
       input.drainQueue();
+      input.resetPeakMetrics();
 
       const msPerBeat = 60000 / track.bpm;
       this.notes = track.notes.map((raw, idx) => {
@@ -1497,6 +1644,9 @@
           pendingDouble: null,
           hits: 0,
           recoil: 0,
+          leftRad: 0,
+          rightRad: 0,
+          lastSpinTickStep: 0,
           tutTriggered: false
         };
       });
@@ -1517,7 +1667,7 @@
       this.perfectCount = 0;
       this.greatCount = 0;
       this.missCount = 0;
-      this.dodgeCount = 0;
+      this.alignCount = 0;
 
       this.hitOffsets = [];
       this.pressTimestamps = [];
@@ -1527,6 +1677,7 @@
       this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
+      this.stickTargetApproaching = false;
       this.particles = [];
       this.shockwaves = [];
       this.floatTexts = [];
@@ -1549,6 +1700,7 @@
       this.state = 'playing';
       input.mode = 'playing';
       input.drainQueue();
+      input.drainSpinDeltas();
       audio.resume();
       this.lastFramePerf = performance.now();
     }
@@ -1588,21 +1740,25 @@
         this.fever = (this.feverActiveMs / 8000) * 100;
       }
 
+      // Consume button events
       const events = input.drainQueue();
       for (const ev of events) {
         this._recordMashRate(ev.perfNow);
         this._processHitEvent(ev);
       }
 
+      // Consume dual-stick spinning deltas
+      const spinD = input.drainSpinDeltas();
+      this._processStickActions(spinD);
+
+      // Core spring physics
       if (!this.tutFreeze && this.core.airLeftMs > 0) {
         this.core.airLeftMs = Math.max(0, this.core.airLeftMs - dtMs);
         if (this.core.airLeftMs === 0) this.core.lane = 1;
       }
       const targetY = this.core.lane === 0 ? 0 : 1;
-      const stiffness = 0.045;
-      const damping = 0.72;
-      this.core.vy += (targetY - this.core.yNorm) * stiffness * dtMs;
-      this.core.vy *= Math.pow(damping, dtMs / 16.67);
+      this.core.vy += (targetY - this.core.yNorm) * 0.045 * dtMs;
+      this.core.vy *= Math.pow(0.72, dtMs / 16.67);
       this.core.yNorm += this.core.vy;
       if (Math.abs(targetY - this.core.yNorm) < 0.005 && Math.abs(this.core.vy) < 0.005) {
         this.core.yNorm = targetY;
@@ -1626,14 +1782,117 @@
       }
     }
 
+    _processStickActions(spinD) {
+      const j = getJudge();
+      const t = this.songTimeMs;
+
+      // Tutorial Smart-Freeze handling for stick_up & spin
+      if (this.tutFreeze && this.tutActiveNote) {
+        const tn = this.tutActiveNote;
+        if (tn.tutNeed === 'stick_up') {
+          if (input.stickYRaw <= -HW.STICK_ALIGN_THRESH) {
+            this.tutFreeze = false;
+            this.tutActiveNote = null;
+            this._scoreStickAlign(tn);
+          }
+          return;
+        }
+        if (tn.tutNeed === 'spin') {
+          this._applySpinDelta(tn, spinD.dL, spinD.dR);
+          if (tn.judged) {
+            this.tutFreeze = false;
+            this.tutActiveNote = null;
+          }
+          return;
+        }
+      }
+
+      // Live Dual-Stick Spin note accumulation
+      if (spinD.dL > 0 || spinD.dR > 0) {
+        for (const n of this.notes) {
+          if (n.judged || n.type !== 'spin') continue;
+          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs + 160) {
+            this._applySpinDelta(n, spinD.dL, spinD.dR);
+            break;
+          }
+        }
+      }
+    }
+
+    _applySpinDelta(note, dL, dR) {
+      const targetRad = note.targetRevs * Math.PI * 2;
+      note.leftRad = Math.min(targetRad * 1.1, note.leftRad + dL);
+      note.rightRad = Math.min(targetRad * 1.1, note.rightRad + dR);
+
+      const progL = Math.min(1, note.leftRad / targetRad);
+      const progR = Math.min(1, note.rightRad / targetRad);
+      const avgRevs = (note.leftRad + note.rightRad) / (Math.PI * 4);
+      const step = Math.floor(avgRevs * 4); // every quarter average turn
+
+      if (step > note.lastSpinTickStep) {
+        note.lastSpinTickStep = step;
+        const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+        this.score += 95 * feverMult;
+        this.combo++;
+        this.maxCombo = Math.max(this.maxCombo, this.combo);
+        this._addFever(2.2);
+        note.recoil = 0.8;
+        audio.playHitSfx('spin', step);
+        input.rumble('spinTick');
+        this._spawnHitBurst(0, '#00e5ff', 5);
+        this._spawnHitBurst(1, '#ff3d81', 5);
+        this.screenShake = Math.max(this.screenShake, 2.5);
+      }
+
+      if (progL >= 1 && progR >= 1) {
+        note.judged = true;
+        this.perfectCount++;
+        const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+        this.score += 1500 * feverMult;
+        audio.playHitSfx('spinClear');
+        input.rumble('spinClear');
+        this._spawnHitBurst(0, '#ffd60a', 26);
+        this._spawnHitBurst(1, '#00e5ff', 26);
+        this._spawnShatteredNote(0, '#ffd60a', true);
+        this._spawnShatteredNote(1, '#ff3d81', true);
+        this._spawnFloatText(0, 'DUAL SPIN OVERDRIVE! +1500', '#ffd60a');
+        this.screenShake = 11;
+      }
+    }
+
+    _scoreStickAlign(note) {
+      note.judged = true;
+      this.alignCount++;
+      this.perfectCount++;
+      const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+      this.score += 250 * feverMult;
+      this.combo++;
+      this.maxCombo = Math.max(this.maxCombo, this.combo);
+      this._addFever(5);
+      audio.playHitSfx('align');
+      input.rumble('align');
+      this._spawnHitBurst(note.lane, '#00ffa3', 16);
+      this._spawnShatteredNote(note.lane, '#00ffa3');
+      this._spawnFloatText(note.lane, 'ALIGN +250', '#00ffa3');
+    }
+
     _updateZoneHints() {
       const j = getJudge();
       const t = this.songTimeMs;
       let z0 = false;
       let z1 = false;
+      let stickNear = false;
       for (const n of this.notes) {
-        if (n.judged || n.holding || n.type === 'gear') continue;
-        if (n.type === 'mash') {
+        if (n.judged || n.holding) continue;
+        if (n.type === 'stick_target') {
+          if (n.timeMs - t <= 1650 && t <= n.timeMs + j.stickAlignMs) stickNear = true;
+          if (Math.abs(t - n.timeMs) <= j.stickAlignMs) {
+            if (n.lane === 0) z0 = true;
+            else z1 = true;
+          }
+          continue;
+        }
+        if (n.type === 'mash' || n.type === 'spin') {
           if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) {
             z0 = true;
             z1 = true;
@@ -1648,6 +1907,7 @@
       }
       this.noteInZone[0] = z0;
       this.noteInZone[1] = z1;
+      this.stickTargetApproaching = stickNear;
     }
 
     _recordMashRate(perfNow) {
@@ -1664,7 +1924,7 @@
       if (this.tutFreeze) return;
       for (const n of this.notes) {
         if (n.judged || n.tutTriggered) continue;
-        const triggerOffset = n.type === 'gear' ? -170 : 0;
+        const triggerOffset = n.type === 'stick_target' ? -120 : 0;
         if (this.songTimeMs >= n.timeMs + triggerOffset) {
           n.tutTriggered = true;
           this.tutFreeze = true;
@@ -1726,14 +1986,6 @@
           this._scoreNoteHit(tn, 0, 0, true);
           return;
         }
-        if (tn.tutNeed === 'dodge_ground' && lane === 0) {
-          this.tutFreeze = false;
-          this.tutActiveNote = null;
-          this.core.airLeftMs = 520;
-          audio.playHitSfx('upper');
-          input.rumble('upper');
-          return;
-        }
         if (tn.tutNeed === 'mash') {
           this._hitMashNote(tn);
           if (tn.hits >= tn.targetHits) {
@@ -1742,7 +1994,7 @@
           }
           return;
         }
-        audio.playHitSfx('miss');
+        // During stick_up or spin, ignore button presses softly
         return;
       }
 
@@ -1755,13 +2007,13 @@
         }
       }
 
-      // 2) Match nearest note on this lane inside GREAT window
+      // 2) Nearest normal/double/hold/heart note inside GREAT window
       let bestNote = null;
       let bestAbs = Infinity;
       let bestDiff = 0;
 
       for (const n of this.notes) {
-        if (n.judged || n.holding || n.type === 'gear' || n.type === 'mash') continue;
+        if (n.judged || n.holding || n.type === 'stick_target' || n.type === 'mash' || n.type === 'spin') continue;
         const laneMatch = (n.type === 'double') || (n.lane === lane);
         if (!laneMatch) continue;
 
@@ -1806,7 +2058,6 @@
         return;
       }
 
-      // Harmless empty swing (never eats upcoming notes or breaks combo!)
       audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
       input.rumble(lane === 0 ? 'upper' : 'lower');
     }
@@ -1935,22 +2186,23 @@
           }
         }
 
-        if (n.type === 'gear') {
-          const inDanger = (n.lane === 1 && this.core.airLeftMs <= 0) || (n.lane === 0 && this.core.airLeftMs > 0);
-          if (t >= n.timeMs - 10 && t <= n.timeMs + 26 && inDanger) {
-            this._missNote(n, '齿轮撞击!');
-          } else if (t > n.timeMs + 26) {
-            n.judged = true;
-            this.dodgeCount++;
-            this.score += 200 * (this.feverActiveMs > 0 ? 2 : 1);
-            this._addFever(4);
-            audio.playHitSfx('dodge');
-            this._spawnFloatText(n.lane === 1 ? 0 : 1, 'DODGE +200', '#00ffa3');
-            this._spawnHitBurst(n.lane === 1 ? 0 : 1, '#00ffa3', 12);
+        // Stick-aligned special dot (replaces Gear)
+        if (n.type === 'stick_target') {
+          if (t >= n.timeMs - j.stickAlignMs && t <= n.timeMs + j.stickAlignMs) {
+            const aligned = n.lane === 0
+              ? input.stickYRaw <= -HW.STICK_ALIGN_THRESH
+              : input.stickYRaw >= HW.STICK_ALIGN_THRESH;
+            if (aligned) {
+              this._scoreStickAlign(n);
+              continue;
+            }
+          } else if (t > n.timeMs + j.stickAlignMs) {
+            this._missNote(n, '摇杆未对齐');
           }
           continue;
         }
 
+        // Active Hold ribbon tracking
         if (n.type === 'hold' && n.holding) {
           const held = input.isLaneHeld(n.lane);
           if (t >= n.endTimeMs - j.holdReleaseMs) {
@@ -1992,12 +2244,23 @@
           continue;
         }
 
-        if (t > n.timeMs + j.greatMs) {
-          if (n.type === 'heart') {
-            n.judged = true;
-          } else {
-            this._missNote(n, 'MISS');
+        if (n.type === 'spin') {
+          if (t > n.endTimeMs + 160) {
+            const minRevs = Math.min(n.leftRad, n.rightRad) / (Math.PI * 2);
+            if (minRevs >= n.targetRevs * 0.45) {
+              n.judged = true;
+              this.greatCount++;
+              this._spawnFloatText(0, 'SPIN CLEAR', '#00ffa3');
+            } else {
+              this._missNote(n, '转圈不足');
+            }
           }
+          continue;
+        }
+
+        if (t > n.timeMs + j.greatMs) {
+          if (n.type === 'heart') n.judged = true;
+          else this._missNote(n, 'MISS');
         }
       }
     }
@@ -2040,7 +2303,7 @@
     _spawnFloatText(lane, text, color) {
       this.floatTexts.push({
         x: renderer.judgeX + 24,
-        y: (renderer.laneY[lane] ?? renderer.laneY[1]) - 52,
+        y: (renderer.laneY[lane] ?? renderer.laneY[1]) - 54,
         text,
         color,
         life: 1.0
@@ -2063,26 +2326,22 @@
         p.life -= p.decay * k;
         if (p.life <= 0) this.particles.splice(i, 1);
       }
-
       for (let i = this.shockwaves.length - 1; i >= 0; i--) {
         const s = this.shockwaves[i];
         s.r += (s.maxR - s.r) * 0.16 * k;
         s.alpha -= 0.048 * k;
         if (s.alpha <= 0) this.shockwaves.splice(i, 1);
       }
-
       for (let i = this.floatTexts.length - 1; i >= 0; i--) {
         const f = this.floatTexts[i];
         f.y -= 1.1 * k;
         f.life -= 0.025 * k;
         if (f.life <= 0) this.floatTexts.splice(i, 1);
       }
-
       for (let i = this.shatteredNotes.length - 1; i >= 0; i--) {
         const s = this.shatteredNotes[i];
-        if (s.freezeLeftMs > 0) {
-          s.freezeLeftMs -= dtMs;
-        } else {
+        if (s.freezeLeftMs > 0) s.freezeLeftMs -= dtMs;
+        else {
           s.x += s.vx * k;
           s.y += s.vy * k;
           s.vy += 0.35 * k;
@@ -2102,7 +2361,7 @@
   }
 
   /* =========================================================================
-   * 7. CANVAS 2D CYBER-LUMEN RENDERER (NO CHARACTER, PURE LIGHT CORE)
+   * 7. CANVAS 2D CYBER-LUMEN RENDERER (LIGHT CORE + STICK ORB + DUAL SPIN)
    * ========================================================================= */
   class LumenRenderer {
     constructor(canvas) {
@@ -2111,7 +2370,7 @@
       this.w = window.innerWidth;
       this.h = window.innerHeight;
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.judgeX = 250;
+      this.judgeX = 260;
       this.laneY = [240, 420];
       this.stars = Array.from({ length: 54 }, () => ({
         x: Math.random(),
@@ -2125,7 +2384,7 @@
     }
 
     getPxPerMs(track) {
-      if (!track) return 0.50;
+      if (!track) return 0.48;
       if (track.id === 'overclock_pulse') return 0.58;
       if (track.isTutorial) return 0.40;
       return 0.48;
@@ -2139,9 +2398,9 @@
       this.canvas.height = Math.floor(this.h * this.dpr);
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      this.judgeX = Math.max(175, Math.min(320, this.w * 0.24));
+      this.judgeX = Math.max(195, Math.min(340, this.w * 0.25));
       const midY = this.h * 0.54;
-      const gap = Math.max(136, Math.min(198, this.h * 0.25));
+      const gap = Math.max(142, Math.min(204, this.h * 0.26));
       this.laneY = [midY - gap / 2, midY + gap / 2];
     }
 
@@ -2152,9 +2411,7 @@
 
       ctx.save();
       if (eng.screenShake > 0.2) {
-        const sx = (Math.random() - 0.5) * eng.screenShake * 1.6;
-        const sy = (Math.random() - 0.5) * eng.screenShake * 1.6;
-        ctx.translate(sx, sy);
+        ctx.translate((Math.random() - 0.5) * eng.screenShake * 1.6, (Math.random() - 0.5) * eng.screenShake * 1.6);
       }
 
       const bpm = eng.track ? eng.track.bpm : 124;
@@ -2178,6 +2435,7 @@
       }
 
       this._drawLightCore(ctx, eng, nowPerf, isFever);
+      this._drawStickCursorOrb(ctx, eng, nowPerf);
       this._drawVfx(ctx, eng);
 
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
@@ -2236,18 +2494,19 @@
         ctx.fillRect(0, y - 34, w, 68);
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      // Vertical judge rail connecting upper & lower tracks (also serves as Stick Track guide)
+      ctx.strokeStyle = 'rgba(0, 255, 163, 0.22)';
       ctx.setLineDash([6, 6]);
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(this.judgeX, this.laneY[0] - 70);
-      ctx.lineTo(this.judgeX, this.laneY[1] + 70);
+      ctx.moveTo(this.judgeX, this.laneY[0] - 62);
+      ctx.lineTo(this.judgeX, this.laneY[1] + 62);
       ctx.stroke();
       ctx.setLineDash([]);
     }
 
     _drawJudgeRings(ctx, eng, beatKick) {
-      const labels = PRESETS[settings.preset].labels[settings.glyph];
+      const labels = KEYMAP.labels[settings.glyph];
       const ringTexts = [labels.ringUp, labels.ringDown];
       const ringColors = ['#00e5ff', '#ff3d81'];
       const j = getJudge();
@@ -2264,13 +2523,11 @@
         const col = ringColors[i];
 
         ctx.save();
-
-        // Real horizontal GREAT hit-zone capsule so players visually see the generous window
-        const gzH = 74;
+        // Horizontal GREAT hit-zone capsule
         ctx.fillStyle = i === 0
           ? `rgba(0, 229, 255, ${inZone ? 0.11 : 0.05})`
           : `rgba(255, 61, 129, ${inZone ? 0.11 : 0.05})`;
-        this._roundRect(ctx, x - greatHalfW, y - gzH / 2, greatHalfW * 2, gzH, 37);
+        this._roundRect(ctx, x - greatHalfW, y - 37, greatHalfW * 2, 74, 37);
         ctx.fill();
         ctx.strokeStyle = i === 0 ? 'rgba(0, 229, 255, 0.34)' : 'rgba(255, 61, 129, 0.34)';
         ctx.setLineDash([5, 5]);
@@ -2278,7 +2535,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Inner PERFECT hit-zone highlight band
+        // Inner PERFECT band
         ctx.fillStyle = i === 0
           ? `rgba(0, 229, 255, ${inZone ? 0.16 : 0.08})`
           : `rgba(255, 61, 129, ${inZone ? 0.16 : 0.08})`;
@@ -2293,7 +2550,7 @@
           : `rgba(255, 61, 129, ${0.08 + pulse * 0.28 + (inZone ? 0.1 : 0)})`;
         ctx.fill();
 
-        // Main enlarged ring
+        // Main ring
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.strokeStyle = (pulse > 0.2 || inZone) ? '#ffffff' : col;
@@ -2302,7 +2559,6 @@
         ctx.shadowBlur = 18 + pulse * 20 + (inZone ? 14 : 0);
         ctx.stroke();
 
-        // Inner reticle
         ctx.shadowBlur = 0;
         ctx.beginPath();
         ctx.arc(x, y, r - 11, 0, Math.PI * 2);
@@ -2310,18 +2566,15 @@
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Direct Key Badge beside the enlarged ring
-        ctx.font = '800 12px "Inter", "PingFang SC", sans-serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
+        // Direct Key Badge beside the ring
+        ctx.font = '800 11.5px "Inter", "PingFang SC", sans-serif';
         const tagText = ringTexts[i];
-        const tw = ctx.measureText(tagText).width + 18;
-        const bx = x - Math.max(greatHalfW, 56) - 10 - tw;
-        const clampedBx = Math.max(10, bx);
+        const tw = ctx.measureText(tagText).width + 16;
+        const bx = Math.max(8, x - Math.max(greatHalfW, 56) - 10 - tw);
         const by = y - 13;
 
-        ctx.fillStyle = 'rgba(8, 13, 30, 0.88)';
-        this._roundRect(ctx, clampedBx, by, tw, 26, 8);
+        ctx.fillStyle = 'rgba(8, 13, 30, 0.90)';
+        this._roundRect(ctx, bx, by, tw, 26, 8);
         ctx.fill();
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.2;
@@ -2329,7 +2582,8 @@
 
         ctx.fillStyle = col;
         ctx.textAlign = 'center';
-        ctx.fillText(tagText, clampedBx + tw / 2, y + 0.5);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagText, bx + tw / 2, y + 0.5);
         ctx.restore();
       }
     }
@@ -2344,7 +2598,7 @@
         const x = this.judgeX + dt * pxPerMs;
         const endX = this.judgeX + (n.endTimeMs - t) * pxPerMs;
 
-        if (x > this.w + 90 || (n.durationMs > 0 ? endX < -90 : x < -90)) continue;
+        if (x > this.w + 130 || (n.durationMs > 0 ? endX < -130 : x < -110)) continue;
 
         if (n.type === 'double') {
           const y0 = this.laneY[0];
@@ -2395,12 +2649,16 @@
           ctx.restore();
 
           this._drawPrismNote(ctx, headX, y, col, '#ffffff', nowPerf);
-        } else if (n.type === 'gear') {
-          this._drawGearHazard(ctx, x, this.laneY[n.lane], n.lane, nowPerf);
+        } else if (n.type === 'stick_target') {
+          this._drawStickTarget(ctx, x, this.laneY[n.lane], n.lane, nowPerf);
         } else if (n.type === 'mash') {
           const mx = Math.max(this.judgeX + 46, x) + n.recoil * 26;
           const my = (this.laneY[0] + this.laneY[1]) / 2;
           this._drawMashCore(ctx, mx, my, n, nowPerf);
+        } else if (n.type === 'spin') {
+          const sx = Math.max(this.judgeX + 125, x);
+          const sy = (this.laneY[0] + this.laneY[1]) / 2;
+          this._drawDualSpinTurbine(ctx, sx, sy, n, nowPerf);
         } else if (n.type === 'heart') {
           this._drawHeartCrystal(ctx, x, this.laneY[n.lane], nowPerf);
         } else {
@@ -2422,10 +2680,8 @@
       const r = 24;
       for (let i = 0; i < sides; i++) {
         const a = (i / sides) * Math.PI * 2;
-        const px = Math.cos(a) * r;
-        const py = Math.sin(a) * r;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
       ctx.closePath();
       ctx.fillStyle = color;
@@ -2440,42 +2696,98 @@
       ctx.restore();
     }
 
-    _drawGearHazard(ctx, x, y, lane, nowPerf) {
+    // Emerald-gold hollow beacon node for Stick Up/Down alignment (replaces Gears)
+    _drawStickTarget(ctx, x, y, lane, nowPerf) {
       ctx.save();
       ctx.translate(x, y);
 
-      ctx.font = '800 11px "PingFang SC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ff9f0a';
-      ctx.fillText(lane === 1 ? '▲ 跳躲' : '▼ 蹲躲', 0, lane === 1 ? -34 : 42);
-
-      ctx.rotate(-nowPerf * 0.0075);
-      ctx.shadowColor = '#ff3b30';
-      ctx.shadowBlur = 18;
-
-      const teeth = 10;
-      const rOut = 26;
-      const rIn = 17;
-      ctx.beginPath();
-      for (let i = 0; i < teeth * 2; i++) {
-        const a = (i / (teeth * 2)) * Math.PI * 2;
-        const r = i % 2 === 0 ? rOut : rIn;
-        const px = Math.cos(a) * r;
-        const py = Math.sin(a) * r;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = '#ff3b30';
-      ctx.fill();
-      ctx.strokeStyle = '#ffd60a';
+      const midY = (this.laneY[0] + this.laneY[1]) / 2 - y;
+      ctx.strokeStyle = 'rgba(0, 255, 163, 0.35)';
+      ctx.setLineDash([4, 4]);
       ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Directional stick badge
+      ctx.font = '900 12px "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00ffa3';
+      ctx.fillText(lane === 0 ? '摇杆 ↑ 对齐' : '摇杆 ↓ 对齐', 0, lane === 0 ? -42 : 46);
+
+      const pulse = 1 + Math.sin(nowPerf * 0.012) * 0.1;
+      ctx.scale(pulse, pulse);
+
+      ctx.shadowColor = '#00ffa3';
+      ctx.shadowBlur = 22;
+
+      // Outer dashed spinning ring
+      ctx.save();
+      ctx.rotate(nowPerf * 0.005);
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.strokeStyle = '#ffd60a';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([8, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Inner hollow emerald diamond target
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.lineTo(18, 0);
+      ctx.lineTo(0, 18);
+      ctx.lineTo(-18, 0);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0, 255, 163, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#00ffa3';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Center bright beacon dot
+      ctx.beginPath();
+      ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Live vertical thumbstick orb gliding along the judge rail
+    _drawStickCursorOrb(ctx, eng, nowPerf) {
+      const show = eng.stickTargetApproaching || input.stickActive;
+      if (!show) return;
+
+      const x = this.judgeX + 4;
+      const y = this.laneY[0] + (this.laneY[1] - this.laneY[0]) * input.stickYNorm;
+      const alpha = input.stickActive ? 0.96 : 0.65;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+
+      ctx.shadowColor = '#00ffa3';
+      ctx.shadowBlur = input.stickActive ? 22 : 12;
+
+      // Crisp emerald aiming crosshair ring
+      ctx.beginPath();
+      ctx.arc(0, 0, 16 + Math.sin(nowPerf * 0.015) * 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = '#00ffa3';
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(0, 0, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#180509';
+      ctx.arc(0, 0, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd60a';
       ctx.fill();
+
+      ctx.font = '800 10px "Inter", "PingFang SC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00ffa3';
+      ctx.fillText('LS/RS', 22, 3);
       ctx.restore();
     }
 
@@ -2514,6 +2826,116 @@
       ctx.restore();
     }
 
+    // Dual-Stick Simultaneous Crazy Spin Turbine (L + R live gyro rings)
+    _drawDualSpinTurbine(ctx, x, y, note, nowPerf) {
+      const targetRad = note.targetRevs * Math.PI * 2;
+      const progL = Math.min(1, note.leftRad / targetRad);
+      const progR = Math.min(1, note.rightRad / targetRad);
+      const r = 52;
+      const offsetX = 72;
+
+      ctx.save();
+      ctx.translate(x, y);
+      const beatScale = 1 + note.recoil * 0.08;
+      ctx.scale(beatScale, beatScale);
+
+      // Golden plasma bridge linking both gyro rings
+      ctx.strokeStyle = '#ffd60a';
+      ctx.lineWidth = 5;
+      ctx.shadowColor = '#ffd60a';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(-offsetX + r, 0);
+      ctx.lineTo(offsetX - r, 0);
+      ctx.stroke();
+
+      const drawGyro = (cx, prog, col, label, stick) => {
+        ctx.save();
+        ctx.translate(cx, 0);
+
+        // Dark translucent disc
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(8, 13, 30, 0.90)';
+        ctx.fill();
+
+        // Base ring track
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Progress arc (turns bright emerald when done!)
+        const activeCol = prog >= 1 ? '#00ffa3' : col;
+        if (prog > 0.005) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2);
+          ctx.strokeStyle = activeCol;
+          ctx.lineWidth = 9;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = activeCol;
+          ctx.shadowBlur = 22;
+          ctx.stroke();
+        }
+
+        // Live orbiting stick vector dot showing real thumbstick angle 1:1
+        ctx.shadowBlur = 12;
+        const dx = stick.x * (r - 14);
+        const dy = stick.y * (r - 14);
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(dx, dy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(dx, dy, 7, 0, Math.PI * 2);
+        ctx.fillStyle = stick.mag >= HW.SPIN_MIN_MAG ? '#ffd60a' : '#8ea0c8';
+        ctx.fill();
+
+        // Center text
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = prog >= 1 ? '#00ffa3' : '#ffffff';
+        ctx.font = '900 18px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (prog >= 1) {
+          ctx.fillText(`${label} ✓`, 0, 0);
+        } else {
+          const leftRevs = Math.max(0, note.targetRevs - (label === 'L' ? note.leftRad : note.rightRad) / (Math.PI * 2));
+          ctx.fillText(label, 0, -10);
+          ctx.font = '800 13px "Inter", monospace';
+          ctx.fillStyle = activeCol;
+          ctx.fillText(`剩${leftRevs.toFixed(1)}圈`, 0, 12);
+        }
+        ctx.restore();
+      };
+
+      drawGyro(-offsetX, progL, '#00e5ff', 'L', input.stickL);
+      drawGyro(offsetX, progR, '#ff3d81', 'R', input.stickR);
+
+      // Top callout prompt
+      ctx.shadowBlur = 0;
+      ctx.font = '900 14px "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd60a';
+      let msg = '左右双摇杆一起疯狂转圈！';
+      if (progL >= 1 && progR < 1) msg = '左摇杆完成！快继续转【右摇杆 R】!';
+      else if (progR >= 1 && progL < 1) msg = '右摇杆完成！快继续转【左摇杆 L】!';
+      ctx.fillText(msg, 0, -r - 22);
+
+      // Bottom live speed readout
+      if (input.currentSpinRps > 0.1) {
+        ctx.font = '800 12px "Inter", monospace';
+        ctx.fillStyle = '#00ffa3';
+        ctx.fillText(`${input.currentSpinRps.toFixed(1)} 圈/秒`, 0, r + 24);
+      }
+
+      ctx.restore();
+    }
+
     _drawHeartCrystal(ctx, x, y, nowPerf) {
       ctx.save();
       ctx.translate(x, y);
@@ -2537,9 +2959,7 @@
 
       eng.core.trail.unshift({ x, y, col });
       if (eng.core.trail.length > 22) eng.core.trail.pop();
-      for (let i = 0; i < eng.core.trail.length; i++) {
-        eng.core.trail[i].x -= 9.5;
-      }
+      for (let i = 0; i < eng.core.trail.length; i++) eng.core.trail[i].x -= 9.5;
 
       if (eng.core.trail.length > 2) {
         ctx.save();
@@ -2714,21 +3134,21 @@
 
       if (eng.track.isTutorial && eng.tutFreeze && eng.tutActiveNote) {
         const tn = eng.tutActiveNote;
-        const boxW = Math.min(620, w - 40);
+        const boxW = Math.min(680, w - 40);
         const boxX = w / 2 - boxW / 2;
-        const boxY = 104;
-        ctx.fillStyle = 'rgba(6, 18, 34, 0.92)';
+        const boxY = 98;
+        ctx.fillStyle = 'rgba(6, 18, 34, 0.94)';
         this._roundRect(ctx, boxX, boxY, boxW, 84, 16);
         ctx.fill();
-        ctx.strokeStyle = '#00ffa3';
+        ctx.strokeStyle = tn.type === 'spin' ? '#ffd60a' : '#00ffa3';
         ctx.lineWidth = 2;
-        ctx.shadowColor = '#00ffa3';
+        ctx.shadowColor = tn.type === 'spin' ? '#ffd60a' : '#00ffa3';
         ctx.shadowBlur = 18;
         ctx.stroke();
         ctx.shadowBlur = 0;
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#00ffa3';
+        ctx.fillStyle = tn.type === 'spin' ? '#ffd60a' : '#00ffa3';
         ctx.font = '800 15px "PingFang SC", sans-serif';
         ctx.fillText(tn.tutTitle + '（已定格等待操作）', w / 2, boxY + 30);
 
@@ -2779,21 +3199,14 @@
       el.calStatus.textContent = '听前 4 拍预备节奏...';
 
       const startPerf = performance.now() + 250;
-      for (let i = 0; i < 12; i++) {
-        this.expectedBeats.push(startPerf + i * this.intervalMs);
-      }
-
+      for (let i = 0; i < 12; i++) this.expectedBeats.push(startPerf + i * this.intervalMs);
       this._scheduleNextBeat();
     }
 
     _scheduleNextBeat() {
       if (!this.running) return;
-      if (this.beatIndex >= 12) {
-        this._finish();
-        return;
-      }
-      const targetPerf = this.expectedBeats[this.beatIndex];
-      const delay = Math.max(0, targetPerf - performance.now());
+      if (this.beatIndex >= 12) { this._finish(); return; }
+      const delay = Math.max(0, this.expectedBeats[this.beatIndex] - performance.now());
 
       this.timer = setTimeout(() => {
         if (!this.running) return;
@@ -2802,9 +3215,8 @@
         el.calPulse.classList.add('beat');
         setTimeout(() => el.calPulse.classList.remove('beat'), 90);
 
-        if (idx < 4) {
-          el.calPulse.textContent = `预备 ${4 - idx}`;
-        } else {
+        if (idx < 4) el.calPulse.textContent = `预备 ${4 - idx}`;
+        else {
           el.calPulse.textContent = `${idx - 3} / 8`;
           el.calStatus.textContent = `请跟着节拍按键（已采集 ${this.samples.length} 次）`;
         }
@@ -2833,7 +3245,7 @@
 
       if (this.samples.length < 3) {
         el.calPulse.textContent = '重试';
-        el.calStatus.textContent = '采集次数不足，请重试并在后 8 拍跟着敲击任意手柄键或键盘。';
+        el.calStatus.textContent = '采集次数不足，请重试并在后 8 拍跟着敲击任意肩键/下方键。';
         return;
       }
 
@@ -2848,10 +3260,7 @@
 
     stop() {
       this.running = false;
-      if (this.timer) {
-        clearTimeout(this.timer);
-        this.timer = null;
-      }
+      if (this.timer) { clearTimeout(this.timer); this.timer = null; }
     }
   }
 
@@ -2920,7 +3329,6 @@
     gpStatusText: document.getElementById('gpStatusText'),
     trackList: document.getElementById('trackList'),
     judgeModeGroup: document.getElementById('judgeModeGroup'),
-    presetGroup: document.getElementById('presetGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
     elBarGroup: document.getElementById('elBarGroup'),
     rumbleRange: document.getElementById('rumbleRange'),
@@ -2950,11 +3358,12 @@
     resPerfect: document.getElementById('resPerfect'),
     resGreat: document.getElementById('resGreat'),
     resMiss: document.getElementById('resMiss'),
-    resDodge: document.getElementById('resDodge'),
+    resAlign: document.getElementById('resAlign'),
     telMean: document.getElementById('telMean'),
     telStd: document.getElementById('telStd'),
     telMash: document.getElementById('telMash'),
-    telRatio: document.getElementById('telRatio'),
+    telSpin: document.getElementById('telSpin'),
+    telRatioBadge: document.getElementById('telRatioBadge'),
     telemetryCanvas: document.getElementById('telemetryCanvas'),
     btnResRetry: document.getElementById('btnResRetry'),
     btnResLobby: document.getElementById('btnResLobby')
@@ -2990,9 +3399,6 @@
     el.judgeModeGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.jmode === settings.judgeMode);
     });
-    el.presetGroup.querySelectorAll('.seg-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.preset === settings.preset);
-    });
     el.glyphGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.glyph === settings.glyph);
     });
@@ -3005,11 +3411,13 @@
     el.offsetVal.textContent = `${settings.offsetMs >= 0 ? '+' : ''}${settings.offsetMs} ms`;
 
     const j = getJudge();
-    const lbl = PRESETS[settings.preset].labels[settings.glyph];
+    const lbl = KEYMAP.labels[settings.glyph];
     el.keymapPreview.innerHTML = `
-      <div><span class="tag-up">▲ 上轨（空击 / 跳躲地上齿轮）</span>：${lbl.up}</div>
-      <div><span class="tag-down">▼ 下轨（地击 / 落回地面）</span>：${lbl.down}</div>
-      <div><span class="tag-judge">◎ 当前判定（${j.label}）</span>：Perfect ±${j.perfectMs}ms · Great ±${j.greatMs}ms · 双押同步 ≤${j.doublePairMs}ms</div>
+      <div><span class="tag-up">▲ 上半区（4 个肩键）</span>：${lbl.up}</div>
+      <div><span class="tag-down">▼ 下半区（下方全部 8 键）</span>：${lbl.down}</div>
+      <div><span class="tag-stick">◎ 特殊光点（原齿轮）</span>：${lbl.stick}</div>
+      <div><span class="tag-spin">⟳ 旋涡核（双摇杆）</span>：${lbl.spin}</div>
+      <div style="color:var(--muted);margin-top:2px;">当前档位：${j.label} · Perfect ±${j.perfectMs}ms · Great ±${j.greatMs}ms</div>
     `;
   }
 
@@ -3059,7 +3467,7 @@
     el.resPerfect.textContent = String(eng.perfectCount);
     el.resGreat.textContent = String(eng.greatCount);
     el.resMiss.textContent = String(eng.missCount);
-    el.resDodge.textContent = String(eng.dodgeCount);
+    el.resAlign.textContent = String(eng.alignCount);
 
     const offs = eng.hitOffsets;
     if (offs.length > 0) {
@@ -3070,13 +3478,14 @@
       const earlyPct = Math.round((earlyCnt / offs.length) * 100);
       el.telMean.textContent = `${mean >= 0 ? '+' : ''}${mean.toFixed(1)} ms`;
       el.telStd.textContent = `±${std.toFixed(1)} ms`;
-      el.telRatio.textContent = `快 ${earlyPct}% / 慢 ${100 - earlyPct}%`;
+      el.telRatioBadge.textContent = `快 ${earlyPct}% / 慢 ${100 - earlyPct}%`;
     } else {
       el.telMean.textContent = '0.0 ms';
       el.telStd.textContent = '±0.0 ms';
-      el.telRatio.textContent = '—';
+      el.telRatioBadge.textContent = '快 — / 慢 —';
     }
     el.telMash.textContent = `${eng.peakMashHz.toFixed(1)} 次/秒`;
+    el.telSpin.textContent = `${input.peakSpinRps.toFixed(1)} 圈/秒`;
     renderTelemetryChart(offs);
   }
 
@@ -3084,7 +3493,7 @@
     el.gpStatusPill.classList.toggle('connected', connected);
     el.gpStatusText.textContent = connected
       ? `已连接手柄：${name.slice(0, 34)}`
-      : '未检测到手柄（按手柄任意键连接 / 可用键盘 D·F·J·K）';
+      : '未检测到手柄（按手柄任意键连接 / 键盘也可调试）';
   };
 
   input.onPauseTrigger = () => {
@@ -3103,14 +3512,6 @@
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
     settings.judgeMode = btn.dataset.jmode;
-    saveSettings();
-    syncSettingsUI();
-  });
-
-  el.presetGroup.addEventListener('click', (e) => {
-    const btn = e.target.closest('.seg-btn');
-    if (!btn) return;
-    settings.preset = btn.dataset.preset;
     saveSettings();
     syncSettingsUI();
   });
