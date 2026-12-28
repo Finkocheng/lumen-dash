@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>光核疾走 LUMEN DASH — Web 手柄双轨音游</title>
+  <title>光核疾走 LUMEN DASH — Web 手柄二次元双轨音游</title>
   <style>
     :root {
       --bg-0: #060812;
       --bg-1: #0c1124;
-      --panel: rgba(14, 20, 42, 0.86);
+      --panel: rgba(14, 20, 42, 0.88);
       --panel-border: rgba(120, 165, 255, 0.22);
       --cyan: #00e5ff;
       --coral: #ff3d81;
       --gold: #ffd60a;
       --emerald: #00ffa3;
+      --violet: #b366ff;
       --danger: #ff453a;
       --text: #eef4ff;
       --muted: #8ea0c8;
@@ -55,7 +56,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       background: radial-gradient(circle at 50% 35%, rgba(14, 22, 48, 0.72), rgba(5, 7, 16, 0.92));
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -70,13 +71,13 @@
     }
 
     .card {
-      width: min(1000px, 96vw);
-      max-height: 92vh;
+      width: min(1040px, 96vw);
+      max-height: 93vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--panel-border);
       border-radius: 22px;
-      padding: 26px 30px;
+      padding: 24px 28px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
@@ -87,9 +88,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .brand-title {
@@ -101,18 +102,18 @@
 
     .brand-title h1 {
       margin: 0;
-      font-size: clamp(24px, 3.2vw, 34px);
+      font-size: clamp(22px, 3vw, 32px);
       letter-spacing: 1px;
-      background: linear-gradient(90deg, var(--cyan), #ffffff 48%, var(--coral));
+      background: linear-gradient(90deg, #ff7eb6, var(--cyan) 52%, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 900;
     }
 
     .brand-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
     }
 
@@ -120,11 +121,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       transition: all 0.2s ease;
     }
@@ -152,68 +153,113 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, rgba(0, 255, 163, 0.15), rgba(0, 229, 255, 0.1));
-      border: 1px solid rgba(0, 255, 163, 0.42);
+      padding: 13px 18px;
+      margin-bottom: 16px;
+      border-radius: 15px;
+      background: linear-gradient(120deg, rgba(0, 255, 163, 0.14), rgba(0, 229, 255, 0.09));
+      border: 1px solid rgba(0, 255, 163, 0.4);
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .tutorial-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(0, 255, 163, 0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(0, 255, 163, 0.16);
     }
 
     .tutorial-cta-text h3 {
-      margin: 0 0 4px;
-      font-size: 17px;
+      margin: 0 0 3px;
+      font-size: 15.5px;
       color: var(--emerald);
     }
 
     .tutorial-cta-text p {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #cfe9e2;
     }
 
     .lobby-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.1fr;
-      gap: 18px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .lobby-grid { grid-template-columns: 1fr; }
     }
 
     .section-box {
-      background: rgba(8, 12, 26, 0.62);
+      background: rgba(8, 12, 26, 0.64);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 15px 17px;
     }
 
     .section-title {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 12px;
+      margin: 0 0 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
+    /* 4-Tier Difficulty Bar */
+    .diff-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .diff-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .diff-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .diff-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .diff-btn.active[data-diff="easy"]   { background: rgba(0, 255, 163, 0.20); border-color: var(--emerald); color: var(--emerald); box-shadow: 0 0 16px rgba(0, 255, 163, 0.18); }
+    .diff-btn.active[data-diff="normal"] { background: rgba(0, 229, 255, 0.20); border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 16px rgba(0, 229, 255, 0.18); }
+    .diff-btn.active[data-diff="hard"]   { background: rgba(255, 214, 10, 0.20); border-color: var(--gold); color: var(--gold); box-shadow: 0 0 16px rgba(255, 214, 10, 0.18); }
+    .diff-btn.active[data-diff="master"] { background: rgba(255, 61, 129, 0.22); border-color: var(--coral); color: var(--coral); box-shadow: 0 0 16px rgba(255, 61, 129, 0.20); }
+
+    .diff-desc {
+      font-size: 12px;
+      color: #c5d6f7;
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 11px;
+      border-left: 3px solid var(--emerald);
+    }
+
     .track-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .track-item {
@@ -221,33 +267,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.032);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid transparent;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
     .track-item:hover {
       background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(0, 229, 255, 0.35);
     }
 
     .track-item.selected {
-      background: linear-gradient(120deg, rgba(0, 229, 255, 0.15), rgba(255, 61, 129, 0.12));
-      border-color: var(--cyan);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.14);
+      background: linear-gradient(120deg, rgba(0, 229, 255, 0.14), rgba(255, 61, 129, 0.10));
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.12);
     }
 
     .track-meta h4 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 700;
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .track-meta span {
-      font-size: 12px;
+    .genre-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d7e4ff;
+    }
+
+    .track-meta span.sub {
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -255,13 +314,15 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
       white-space: nowrap;
     }
 
-    .lv-normal { background: rgba(0, 229, 255, 0.18); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.4); }
-    .lv-hard { background: rgba(255, 61, 129, 0.18); color: var(--coral); border: 1px solid rgba(255, 61, 129, 0.45); }
+    .lv-easy   { background: rgba(0, 255, 163, 0.16); color: var(--emerald); border: 1px solid rgba(0, 255, 163, 0.45); }
+    .lv-normal { background: rgba(0, 229, 255, 0.16); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.45); }
+    .lv-hard   { background: rgba(255, 214, 10, 0.16); color: var(--gold); border: 1px solid rgba(255, 214, 10, 0.45); }
+    .lv-master { background: rgba(255, 61, 129, 0.18); color: var(--coral); border: 1px solid rgba(255, 61, 129, 0.50); }
 
     .setting-row {
       display: flex;
@@ -308,7 +369,7 @@
     }
 
     input[type="range"] {
-      width: 110px;
+      width: 106px;
       accent-color: var(--cyan);
       cursor: pointer;
     }
@@ -331,7 +392,7 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 20px;
+      padding: 10px 20px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -366,8 +427,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -469,13 +530,6 @@
       display: block;
       margin-top: 10px;
     }
-
-    .footnote {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
   </style>
 </head>
 <body>
@@ -493,7 +547,7 @@
         <div class="brand-row">
           <div class="brand-title">
             <h1>光核疾走 LUMEN DASH</h1>
-            <span class="brand-sub">Web Gamepad Dual-Lane Rhythm</span>
+            <span class="brand-sub">ACG Dual-Lane Gamepad Rhythm</span>
           </div>
           <div id="gpStatusPill" class="gp-pill">
             <span class="gp-dot"></span>
@@ -510,19 +564,25 @@
         </div>
 
         <div class="lobby-grid">
+          <!-- Left: 4-Tier Difficulty + 4 Anime Tracks -->
           <div class="section-box">
             <div class="section-title">
-              <span>选择曲目（内置 Web Audio 实时合成）</span>
-              <span>250Hz 独立轮询</span>
+              <span>选择难度与二次元原创曲目（4 首 × 4 难度）</span>
+              <span>王道和弦引擎</span>
             </div>
+
+            <div class="diff-bar" id="diffGroup">
+              <button class="diff-btn" data-diff="easy">萌新<small>EASY</small></button>
+              <button class="diff-btn" data-diff="normal">进阶<small>NORMAL</small></button>
+              <button class="diff-btn" data-diff="hard">高手<small>HARD</small></button>
+              <button class="diff-btn" data-diff="master">大触<small>MASTER</small></button>
+            </div>
+            <div id="diffDesc" class="diff-desc"></div>
+
             <div id="trackList" class="track-list"></div>
-            <div class="footnote">
-              • <strong>普通音符</strong>：进左侧虚线光带时按对应上下区键。<br />
-              • <strong>绿色特殊光点</strong>（原齿轮位）：上下推摇杆把追踪光点移过去对齐即可得分。<br />
-              • <strong>金色双旋涡核</strong>：左右两只摇杆（LS + RS）一起疯狂画圈转满圈数引爆！
-            </div>
           </div>
 
+          <!-- Right: Gamepad & Engine Settings -->
           <div class="section-box">
             <div class="section-title">
               <span>手柄映射与外设调校</span>
@@ -578,7 +638,7 @@
 
         <div class="action-bar">
           <div style="font-size:12px;color:var(--muted);">
-            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；摇杆按压 L3/R3 已屏蔽防转摇杆误触。
+            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；摇杆按压 L3/R3 已屏蔽防转圈误触。
           </div>
           <div style="display:flex;gap:10px;">
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
@@ -625,7 +685,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
           <div>
             <div id="resSubtitle" style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">STAGE CLEAR</div>
-            <h2 id="resTitle" style="margin:4px 0 0;font-size:24px;">霓虹疾走 · NEON DRIFT</h2>
+            <h2 id="resTitle" style="margin:4px 0 0;font-size:22px;">樱花糖霜 · SAKURA FROSTING</h2>
           </div>
           <div id="resGrade" class="grade-big">S</div>
         </div>
@@ -656,7 +716,7 @@
         </div>
 
         <div class="action-bar">
-          <div style="font-size:12px;color:var(--muted);">提示：如果平均偏移稳定大于 ±20ms，建议在大厅微调「视听延迟偏移」。</div>
+          <div id="resTip" style="font-size:12px;color:var(--muted);">提示：觉得太轻松可以在大厅直接切到更高难度（萌新 → 进阶 → 高手 → 大触）。</div>
           <div style="display:flex;gap:10px;">
             <button id="btnResRetry" class="btn btn-primary">再来一局</button>
             <button id="btnResLobby" class="btn btn-ghost">返回大厅</button>
@@ -671,28 +731,62 @@
   'use strict';
 
   /* =========================================================================
-   * 1. CONSTANTS, JUDGEMENT WINDOWS & SHOULDER-UPPER KEYMAP
+   * 1. DIFFICULTY TIERS, JUDGEMENT WINDOWS & SHOULDER-UPPER KEYMAP
    * ========================================================================= */
+  const DIFF_TIERS = {
+    easy: {
+      key: 'easy',
+      name: '萌新',
+      en: 'EASY',
+      color: '#00ffa3',
+      scrollSpeed: 0.33,
+      desc: '萌新档：慢速滚屏 · 纯 1~2 拍单点 + 少量摇杆光点，无双押/连打/转圈压力，零门槛爽过！'
+    },
+    normal: {
+      key: 'normal',
+      name: '进阶',
+      en: 'NORMAL',
+      color: '#00e5ff',
+      scrollSpeed: 0.42,
+      desc: '进阶档：适中速度 · 加入温和双押、长按光带、低次数连打（7次）与 2.5 圈双摇杆旋涡。'
+    },
+    hard: {
+      key: 'hard',
+      name: '高手',
+      en: 'HARD',
+      color: '#ffd60a',
+      scrollSpeed: 0.52,
+      desc: '高手档：偏快节奏 · 完整双轨 8 分音符交替、摇杆对齐、连打（12次）与 4 圈双摇杆旋涡。'
+    },
+    master: {
+      key: 'master',
+      name: '大触',
+      en: 'MASTER',
+      color: '#ff3d81',
+      scrollSpeed: 0.60,
+      desc: '大触档：高速冲刺 · 8 分/16 分密集连段、高频双押、连打（16~18次）与 5.5 圈双摇杆狂转！'
+    }
+  };
+
   const JUDGE_MODES = {
-    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 300, stickAlignMs: 180 },
-    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 260, stickAlignMs: 140 },
-    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 220, stickAlignMs: 105 }
+    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 300, stickAlignMs: 190 },
+    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 260, stickAlignMs: 145 },
+    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 220, stickAlignMs: 110 }
   };
 
   const HW = {
     HOLD_SWAP_GRACE_MS: 65,
     HIT_STOP_VFX_MS: 36,
-    TRIGGER_PRESS: 0.12,     // Schmitt trigger high threshold (software micro-switch)
-    TRIGGER_RELEASE: 0.05,   // Schmitt trigger low threshold (anti-chatter hysteresis)
-    STICK_DEADZONE: 0.15,    // Ignore tiny drift around neutral
-    STICK_ALIGN_THRESH: 0.30,// Pushing ≥30% up/down locks onto upper/lower special dot
-    SPIN_MIN_MAG: 0.38       // Minimum radial magnitude for counting thumbstick revolutions
+    TRIGGER_PRESS: 0.12,
+    TRIGGER_RELEASE: 0.05,
+    STICK_DEADZONE: 0.15,
+    STICK_ALIGN_THRESH: 0.30,
+    SPIN_MIN_MAG: 0.38
   };
 
-  // Fixed ergonomic layout requested:
+  // Fixed ergonomic layout:
   // Upper lane (4 keys): LT(6), RT(7), LB(4), RB(5)
-  // Lower lane (8 keys): A(0), B(1), X(2), Y(3), D-Pad Up(12)/Down(13)/Left(14)/Right(15)
-  // Reserved: Start(9) = Pause; L3(10)/R3(11) ignored to prevent accidental presses while spinning sticks.
+  // Lower lane (8 keys): A(0), B(1), X(2), Y(3), D-Pad(12..15); L3(10)/R3(11) masked
   const KEYMAP = {
     upper: [4, 5, 6, 7],
     lower: [0, 1, 2, 3, 12, 13, 14, 15],
@@ -714,16 +808,17 @@
   }
 
   /* =========================================================================
-   * 2. SETTINGS & LOCAL STORAGE (v3 bumps cache cleanly)
+   * 2. SETTINGS & LOCAL STORAGE (v4 defaults to Easy + Sakura Frosting)
    * ========================================================================= */
-  const STORAGE_KEY = 'lumen_dash_settings_v3';
+  const STORAGE_KEY = 'lumen_dash_settings_v4';
   const settings = {
     judgeMode: 'relaxed',
+    diff: 'easy',
     glyph: 'xbox',
     rumble: 80,
     offsetMs: 0,
     showEarlyLate: true,
-    selectedTrackId: 'neon_drift'
+    selectedTrackId: 'sakura_frosting'
   };
 
   function loadSettings() {
@@ -731,6 +826,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) Object.assign(settings, JSON.parse(raw));
       if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'relaxed';
+      if (!DIFF_TIERS[settings.diff]) settings.diff = 'easy';
     } catch (_) {}
   }
 
@@ -743,11 +839,140 @@
   loadSettings();
 
   /* =========================================================================
-   * 3. WEB AUDIO SYNTH ENGINE & SAMPLE-ACCURATE LOOKAHEAD SCHEDULER
+   * 3. 4 ANIME / ACG COMPOSITIONS (CHORDS, MELODIES, SECTIONS & PALETTES)
+   * ========================================================================= */
+  const ANIME_SONGS = [
+    {
+      id: 'sakura_frosting',
+      title: '樱花糖霜 · SAKURA FROSTING',
+      genre: '萌系甜歌',
+      subtitle: '104 BPM · 日系八音盒与王道进行 · 萌新首推',
+      bpm: 104,
+      totalBars: 23, // 92 beats (~53s)
+      levels: { easy: 'Lv.1', normal: 'Lv.3', hard: 'Lv.6', master: 'Lv.9' },
+      theme: { bgTop: '#160c24', bgMid: '#241338', accent: '#ff7eb6', accent2: '#00e5ff' },
+      // F Major Royal Road (Bb - C - Am - Dm | Gm - C - F - F)
+      chords: [
+        [58, 62, 65], [60, 64, 67], [57, 60, 64], [62, 65, 69],
+        [55, 58, 62], [60, 64, 67], [53, 57, 60], [53, 57, 60]
+      ],
+      bassRoots: [46, 48, 45, 50, 43, 48, 41, 41],
+      // 4-bar verse melody (64 16th-steps) — sweet F-major bell phrasing
+      verseMelody: [
+        81,0,0,0, 84,0,86,0, 84,0,81,0, 79,0,0,0,
+        82,0,0,0, 81,0,79,0, 77,0,79,0, 81,0,0,0,
+        79,0,81,0, 84,0,81,0, 79,0,77,0, 74,0,0,0,
+        77,0,79,0, 81,0,84,0, 86,0,84,0, 81,0,0,0
+      ],
+      // 4-bar chorus melody — bright uplifting Kawaii pop hook
+      chorusMelody: [
+        86,0,84,0, 86,0,89,0, 88,0,84,0, 81,0,0,0,
+        84,0,82,0, 81,0,82,0, 84,0,86,0, 89,0,0,0,
+        86,0,89,0, 88,0,86,0, 84,0,81,0, 79,0,81,0,
+        82,0,84,0, 86,0,84,0, 81,0,0,0, 89,0,0,0
+      ],
+      arpSteps: [0, 1, 2, 1, 2, 1, 0, 2],
+      synthStyle: 'kawaii_bell'
+    },
+    {
+      id: 'stardust_beam',
+      title: '星尘元气波 · STARDUST BEAM',
+      genre: 'Kawaii 电音',
+      subtitle: '126 BPM · Future Bass 弹跳和弦 + 8-bit 萌系主音',
+      bpm: 126,
+      totalBars: 27, // 108 beats (~51s)
+      levels: { easy: 'Lv.2', normal: 'Lv.5', hard: 'Lv.8', master: 'Lv.10' },
+      theme: { bgTop: '#081128', bgMid: '#131d45', accent: '#00e5ff', accent2: '#b366ff' },
+      // G Major Royal Road (C - D - Bm - Em | Am - D - G - G)
+      chords: [
+        [60, 64, 67], [62, 66, 69], [59, 62, 66], [64, 67, 71],
+        [57, 60, 64], [62, 66, 69], [55, 59, 62], [55, 59, 62]
+      ],
+      bassRoots: [48, 50, 47, 52, 45, 50, 43, 43],
+      verseMelody: [
+        83,0,86,0, 88,0,86,0, 83,0,81,0, 79,0,0,0,
+        81,0,83,0, 86,0,83,0, 81,0,79,0, 76,0,0,0,
+        79,0,81,0, 83,0,86,0, 88,0,86,0, 83,0,0,0,
+        86,0,83,0, 81,0,79,0, 81,0,83,0, 86,0,0,0
+      ],
+      chorusMelody: [
+        88,0,86,0, 88,0,91,0, 90,0,86,0, 83,0,86,0,
+        88,0,86,0, 83,0,81,0, 83,0,86,0, 88,0,0,0,
+        91,0,90,0, 88,0,86,0, 83,0,86,0, 88,0,83,0,
+        81,0,83,0, 86,0,90,0, 91,0,0,0, 86,0,0,0
+      ],
+      arpSteps: [0, 2, 1, 2, 0, 1, 2, 1],
+      synthStyle: 'future_bass'
+    },
+    {
+      id: 'crimson_gale',
+      title: '绯红斩风 · CRIMSON GALE',
+      genre: '燃系动漫 OP',
+      subtitle: '146 BPM · 疾走王道副歌与热血电音切分',
+      bpm: 146,
+      totalBars: 31, // 124 beats (~51s)
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
+      theme: { bgTop: '#1b0714', bgMid: '#2c0b22', accent: '#ff3366', accent2: '#ffd60a' },
+      // E Minor Anime OP (C - D - Bm - Em | C - D - Em - Em)
+      chords: [
+        [60, 64, 67], [62, 66, 69], [59, 62, 66], [64, 67, 71],
+        [60, 64, 67], [62, 66, 69], [64, 67, 71], [59, 63, 66]
+      ],
+      bassRoots: [48, 50, 47, 52, 48, 50, 52, 47],
+      verseMelody: [
+        76,0,79,0, 83,0,81,0, 79,0,76,0, 74,0,76,0,
+        79,0,81,0, 83,0,86,0, 83,0,81,0, 79,0,0,0,
+        83,0,86,0, 88,0,86,0, 83,0,81,0, 79,0,81,0,
+        83,0,81,0, 79,0,76,0, 78,0,81,0, 83,0,0,0
+      ],
+      chorusMelody: [
+        88,0,88,0, 86,0,83,0, 86,0,88,0, 91,0,88,0,
+        86,0,83,0, 81,0,83,0, 86,0,83,0, 81,0,79,0,
+        83,0,86,0, 88,0,91,0, 90,0,88,0, 86,0,83,0,
+        88,0,86,0, 83,0,81,0, 83,0,0,0, 88,0,0,0
+      ],
+      arpSteps: [0, 1, 2, 0, 2, 1, 2, 0],
+      synthStyle: 'anime_rock'
+    },
+    {
+      id: 'phantom_overclock',
+      title: '幻想超频 · PHANTOM OVERCLOCK',
+      genre: '东方硬核电音',
+      subtitle: '162 BPM · 巴洛克琶音 + 幻想小号终极挑战',
+      bpm: 162,
+      totalBars: 33, // 132 beats (~49s)
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
+      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#b366ff', accent2: '#ff2a85' },
+      // D Harmonic Minor Touhou drama (Dm - Bb - C - Dm | Gm - C - F - A)
+      chords: [
+        [62, 65, 69], [58, 62, 65], [60, 64, 67], [62, 65, 69],
+        [55, 58, 62], [60, 64, 67], [53, 57, 60], [57, 61, 64]
+      ],
+      bassRoots: [50, 46, 48, 50, 43, 48, 41, 45],
+      verseMelody: [
+        81,0,86,0, 84,0,81,0, 82,0,81,0, 79,0,77,0,
+        79,0,81,0, 84,0,82,0, 81,0,79,0, 77,0,76,0,
+        77,0,79,0, 81,0,84,0, 86,0,84,0, 82,0,81,0,
+        79,0,81,0, 82,0,81,0, 79,0,76,0, 73,0,0,0
+      ],
+      chorusMelody: [
+        86,0,88,0, 89,0,86,0, 88,0,86,0, 84,0,81,0,
+        82,0,84,0, 86,0,89,0, 88,0,86,0, 84,0,82,0,
+        81,0,84,0, 86,0,89,0, 91,0,89,0, 88,0,86,0,
+        88,0,86,0, 84,0,81,0, 85,0,0,0, 86,0,0,0
+      ],
+      arpSteps: [0, 1, 2, 1, 0, 2, 1, 2],
+      synthStyle: 'touhou_hardcore'
+    }
+  ];
+
+  /* =========================================================================
+   * 4. ANIME WEB AUDIO SYNTH ENGINE (COMPRESSOR + ROYAL-ROAD + KAWAII STABS)
    * ========================================================================= */
   class SynthAudioEngine {
     constructor() {
       this.ctx = null;
+      this.compressor = null;
       this.masterGain = null;
       this.musicGain = null;
       this.sfxGain = null;
@@ -763,16 +988,25 @@
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx({ latencyHint: 'interactive' });
+
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.value = -14;
+        this.compressor.knee.value = 18;
+        this.compressor.ratio.value = 4;
+        this.compressor.attack.value = 0.005;
+        this.compressor.release.value = 0.14;
+        this.compressor.connect(this.ctx.destination);
+
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.82;
-        this.masterGain.connect(this.ctx.destination);
+        this.masterGain.gain.value = 0.85;
+        this.masterGain.connect(this.compressor);
 
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.value = 0.54;
+        this.musicGain.gain.value = 0.62;
         this.musicGain.connect(this.masterGain);
 
         this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = 0.86;
+        this.sfxGain.gain.value = 0.88;
         this.sfxGain.connect(this.masterGain);
       }
       if (this.ctx.state === 'suspended') {
@@ -834,51 +1068,127 @@
     _scheduleMusic() {
       if (!this.isPlaying || this.isPaused || !this.activeTrack) return;
       const track = this.activeTrack;
-      const secPerBeat = 60 / track.bpm;
-      const secPer16th = secPerBeat / 4;
-      const lookahead = 0.14;
+      const secPer16th = (60 / track.bpm) / 4;
+      const lookahead = 0.15;
       const total16ths = Math.ceil(track.totalBeats * 4);
 
       while (this.nextStepIndex < total16ths) {
         const stepTime = this.songStartCtxTime + this.nextStepIndex * secPer16th;
         if (stepTime > this.ctx.currentTime + lookahead) break;
-        this._triggerSynthStep(track, this.nextStepIndex, stepTime, secPer16th);
+        this._triggerAnimeStep(track, this.nextStepIndex, stepTime, secPer16th);
         this.nextStepIndex++;
       }
     }
 
-    _triggerSynthStep(track, step, t, stepDur) {
-      const beatInBar = Math.floor((step % 16) / 4);
-      const sub = step % 4;
-      const bar = Math.floor(step / 16);
-      const isOverclock = track.id === 'overclock_pulse';
+    _triggerAnimeStep(track, step, t, stepDur) {
+      const song = track.songSpec;
+      if (!song) return;
 
+      const bar = Math.floor(step / 16);
+      const stepInBar = step % 16;
+      const beatInBar = Math.floor(stepInBar / 4);
+      const sub = stepInBar % 4;
+      const style = song.synthStyle;
+
+      // Bar 0: crisp anime chime count-in
       if (bar === 0) {
-        if (sub === 0) this._playTick(t, beatInBar === 0 ? 1100 : 780, 0.25);
+        if (sub === 0) this._playBell(t, this._midiToHz(beatInBar === 0 ? 84 : 79), stepDur * 2.2, 0.24);
         return;
       }
 
-      if (sub === 0) this._playKick(t, isOverclock ? 0.85 : 0.72);
-      if ((beatInBar === 1 || beatInBar === 3) && sub === 0) this._playSnare(t, 0.44);
-      if (sub === 2 || (isOverclock && sub === 3 && bar >= 4)) this._playHat(t, sub === 2 ? 0.22 : 0.11);
+      if (bar >= song.totalBars) return;
 
-      const prog = isOverclock
-        ? [45, 45, 48, 50, 41, 41, 43, 48]
-        : [48, 48, 45, 45, 41, 41, 43, 43];
-      const rootMidi = prog[bar % prog.length];
-      if (sub === 0 || sub === 2 || (isOverclock && sub === 3)) {
-        const octaveBoost = sub === 2 ? 12 : 0;
-        this._playBass(t, this._midiToHz(rootMidi + octaveBoost), stepDur * 1.4, 0.3);
+      // Determine musical section: Intro (1..4) -> Verse (5..12) -> Chorus (13..end-3) -> Outro (last 2 bars)
+      const isOutro = bar >= song.totalBars - 2;
+      const isIntro = bar <= 4;
+      const isVerse = bar >= 5 && bar <= 12;
+      const isPreChorus = bar >= 9 && bar <= 12;
+      const isChorus = !isIntro && !isVerse && !isOutro;
+
+      const chordIdx = (bar - 1) % song.chords.length;
+      const chord = song.chords[chordIdx];
+      const rootMidi = song.bassRoots[chordIdx];
+
+      // 1. Drums & Percussion
+      if (!isOutro) {
+        if (sub === 0) {
+          const kickVol = isIntro ? 0.45 : (isChorus ? 0.78 : 0.64);
+          this._playKick(t, kickVol);
+        }
+        // Snare on 2 & 4 (with buildup roll on bar 12)
+        if (!isIntro && ((beatInBar === 1 || beatInBar === 3) && sub === 0)) {
+          this._playSnare(t, isChorus ? 0.42 : 0.30);
+        }
+        if (bar === 12 && (sub === 0 || (beatInBar >= 2 && sub === 2))) {
+          this._playSnare(t, 0.25 + beatInBar * 0.06);
+        }
+        // Sparkly Hi-hats
+        if (sub === 2 || (isChorus && (style === 'anime_rock' || style === 'touhou_hardcore') && sub === 3)) {
+          this._playHat(t, sub === 2 ? (isChorus ? 0.20 : 0.14) : 0.09);
+        }
+      } else if (stepInBar === 0) {
+        this._playKick(t, 0.55);
       }
 
-      const scale = isOverclock ? [0, 3, 5, 7, 10, 12, 15] : [0, 2, 4, 7, 9, 12, 14];
-      const pattern = isOverclock
-        ? [0, 2, 4, 5, 6, 4, 3, 2, 0, 4, 5, 6, 5, 4, 2, 1]
-        : [0, -1, 2, 4, 5, -1, 4, 2, 3, -1, 4, 6, 5, -1, 2, -1];
-      const deg = pattern[step % 16];
-      if (deg >= 0 && bar >= 2) {
-        const leadMidi = rootMidi + 24 + scale[deg % scale.length];
-        this._playLead(t, this._midiToHz(leadMidi), stepDur * 1.6, isOverclock ? 0.16 : 0.14);
+      // 2. Bassline (warm bounce for Kawaii, octave gallop for Rock/Touhou)
+      if (!isOutro) {
+        const bassTrigger = (style === 'anime_rock' || style === 'touhou_hardcore')
+          ? (sub === 0 || sub === 2)
+          : (sub === 0 || (isChorus && sub === 2) || (beatInBar === 3 && sub === 2));
+        if (bassTrigger) {
+          const oct = sub === 2 ? 12 : 0;
+          const wave = (style === 'kawaii_bell') ? 'triangle' : 'sawtooth';
+          this._playBass(t, this._midiToHz(rootMidi + oct), stepDur * 1.7, isChorus ? 0.28 : 0.22, wave);
+        }
+      } else if (stepInBar === 0) {
+        this._playBass(t, this._midiToHz(rootMidi), stepDur * 8, 0.24, 'triangle');
+      }
+
+      // 3. Kawaii Future Bass Supersaw Chord Stabs / Warm Anime Pads
+      const stabSteps = style === 'future_bass'
+        ? [0, 6, 10, 14]
+        : (isChorus ? [0, 6, 12] : [0, 8]);
+      if ((isChorus || isPreChorus || isOutro) && stabSteps.includes(stepInBar)) {
+        const dur = isOutro ? stepDur * 10 : (style === 'future_bass' ? stepDur * 3.0 : stepDur * 4.5);
+        const vol = isChorus ? 0.11 : 0.075;
+        this._playChordStab(t, chord, dur, vol, style === 'future_bass' || style === 'kawaii_bell');
+      }
+
+      // 4. Sparkling Anime Arpeggio (Intro + Chorus shimmer + Touhou baroque 16ths)
+      const playArp = isIntro || isChorus || (style === 'touhou_hardcore' && isPreChorus);
+      if (playArp && (style === 'touhou_hardcore' ? true : (stepInBar % 2 === 0))) {
+        const deg = song.arpSteps[(stepInBar >> (style === 'touhou_hardcore' ? 0 : 1)) % song.arpSteps.length];
+        const arpMidi = chord[deg] + 12;
+        if (style === 'kawaii_bell' || style === 'touhou_hardcore') {
+          this._playBell(t, this._midiToHz(arpMidi), stepDur * 1.9, isIntro ? 0.14 : 0.085);
+        } else {
+          this._playPluck(t, this._midiToHz(arpMidi), stepDur * 1.5, isIntro ? 0.12 : 0.075);
+        }
+      }
+
+      // 5. Catchy Anime Lead Melody
+      if (isVerse || isChorus) {
+        const phraseStep = ((bar - (isChorus ? 13 : 5)) % 4) * 16 + stepInBar;
+        const melArr = isChorus ? song.chorusMelody : song.verseMelody;
+        const midi = melArr[phraseStep];
+        if (midi > 0) {
+          const freq = this._midiToHz(midi);
+          if (style === 'kawaii_bell') {
+            this._playBell(t, freq, stepDur * 3.4, isChorus ? 0.25 : 0.20);
+            if (isChorus) this._playLead(t, freq, stepDur * 2.4, 0.10, 'triangle');
+          } else if (style === 'future_bass') {
+            this._playLead(t, freq, stepDur * 2.4, isChorus ? 0.17 : 0.13, 'square');
+            if (isChorus) this._playBell(t, freq * 2, stepDur * 2.2, 0.07);
+          } else if (style === 'anime_rock') {
+            this._playLead(t, freq, stepDur * 2.8, isChorus ? 0.18 : 0.14, 'sawtooth');
+            if (isChorus) this._playLead(t, freq * 1.498, stepDur * 2.0, 0.055, 'triangle'); // heroic 5th layer
+          } else {
+            // touhou_hardcore: bright ZUN-trumpet dual-detune pulse/saw
+            this._playZunLead(t, freq, stepDur * 2.5, isChorus ? 0.17 : 0.13);
+          }
+        }
+      } else if (isOutro && stepInBar === 0) {
+        this._playBell(t, this._midiToHz(chord[2] + 12), stepDur * 12, 0.22);
       }
     }
 
@@ -888,26 +1198,26 @@
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(155, t);
-      osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      osc.frequency.setValueAtTime(150, t);
+      osc.frequency.exponentialRampToValueAtTime(44, t + 0.11);
       gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
       osc.connect(gain);
       gain.connect(this.musicGain);
       osc.start(t);
-      osc.stop(t + 0.19);
+      osc.stop(t + 0.18);
     }
 
     _playSnare(t, vol) {
       const bufSize = Math.floor(this.ctx.sampleRate * 0.11);
       const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.34));
       const noise = this.ctx.createBufferSource();
       noise.buffer = buf;
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'highpass';
-      filter.frequency.value = 1100;
+      filter.frequency.value = 1250;
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(vol, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
@@ -918,7 +1228,7 @@
     }
 
     _playHat(t, vol) {
-      const bufSize = Math.floor(this.ctx.sampleRate * 0.04);
+      const bufSize = Math.floor(this.ctx.sampleRate * 0.038);
       const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
@@ -926,24 +1236,24 @@
       noise.buffer = buf;
       const hp = this.ctx.createBiquadFilter();
       hp.type = 'highpass';
-      hp.frequency.value = 6500;
+      hp.frequency.value = 7000;
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
       noise.connect(hp);
       hp.connect(gain);
       gain.connect(this.musicGain);
       noise.start(t);
     }
 
-    _playBass(t, freq, dur, vol) {
+    _playBass(t, freq, dur, vol, type = 'sawtooth') {
       const osc = this.ctx.createOscillator();
       const flt = this.ctx.createBiquadFilter();
       const gain = this.ctx.createGain();
-      osc.type = 'sawtooth';
+      osc.type = type;
       osc.frequency.setValueAtTime(freq, t);
       flt.type = 'lowpass';
-      flt.frequency.setValueAtTime(950, t);
+      flt.frequency.setValueAtTime(type === 'triangle' ? 680 : 980, t);
       flt.frequency.exponentialRampToValueAtTime(220, t + dur);
       gain.gain.setValueAtTime(vol, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
@@ -954,31 +1264,107 @@
       osc.stop(t + dur + 0.02);
     }
 
-    _playLead(t, freq, dur, vol) {
-      const osc = this.ctx.createOscillator();
+    _playChordStab(t, midiNotes, dur, vol, kawaiiSweep) {
+      const flt = this.ctx.createBiquadFilter();
+      flt.type = 'lowpass';
+      if (kawaiiSweep) {
+        flt.frequency.setValueAtTime(420, t);
+        flt.frequency.exponentialRampToValueAtTime(3400, t + 0.055);
+        flt.frequency.exponentialRampToValueAtTime(700, t + dur);
+      } else {
+        flt.frequency.setValueAtTime(2200, t);
+        flt.frequency.exponentialRampToValueAtTime(650, t + dur);
+      }
       const gain = this.ctx.createGain();
-      osc.type = 'triangle';
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      flt.connect(gain);
+      gain.connect(this.musicGain);
+
+      for (const m of midiNotes) {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(this._midiToHz(m), t);
+        osc.detune.value = (m % 2 === 0 ? 7 : -7);
+        osc.connect(flt);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+    }
+
+    _playBell(t, freq, dur, vol) {
+      // Japanese Celesta / Music-box chime (fundamental + bright 2x harmonic)
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const g1 = this.ctx.createGain();
+      const g2 = this.ctx.createGain();
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, t);
+      osc2.frequency.setValueAtTime(freq * 2, t);
+      g1.gain.setValueAtTime(0.001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.008);
+      g1.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      g2.gain.setValueAtTime(vol * 0.28, t);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.45);
+      osc1.connect(g1); g1.connect(this.musicGain);
+      osc2.connect(g2); g2.connect(this.musicGain);
+      osc1.start(t); osc1.stop(t + dur + 0.02);
+      osc2.start(t); osc2.stop(t + dur * 0.5);
+    }
+
+    _playPluck(t, freq, dur, vol) {
+      const osc = this.ctx.createOscillator();
+      const flt = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
       osc.frequency.setValueAtTime(freq, t);
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(3200, t);
+      flt.frequency.exponentialRampToValueAtTime(550, t + dur);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(flt); flt.connect(gain); gain.connect(this.musicGain);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    }
+
+    _playLead(t, freq, dur, vol, type = 'sawtooth') {
+      const osc = this.ctx.createOscillator();
+      const flt = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(3600, t);
+      flt.frequency.exponentialRampToValueAtTime(1400, t + dur);
       gain.gain.setValueAtTime(0.001, t);
       gain.gain.linearRampToValueAtTime(vol, t + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(gain);
-      gain.connect(this.musicGain);
-      osc.start(t);
-      osc.stop(t + dur + 0.02);
+      osc.connect(flt); flt.connect(gain); gain.connect(this.musicGain);
+      osc.start(t); osc.stop(t + dur + 0.02);
     }
 
-    _playTick(t, freq, vol) {
-      const osc = this.ctx.createOscillator();
+    _playZunLead(t, freq, dur, vol) {
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const flt = this.ctx.createBiquadFilter();
       const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-      osc.connect(gain);
-      gain.connect(this.sfxGain);
-      osc.start(t);
-      osc.stop(t + 0.065);
+      osc1.type = 'sawtooth';
+      osc2.type = 'square';
+      osc1.frequency.setValueAtTime(freq, t);
+      osc2.frequency.setValueAtTime(freq, t);
+      osc2.detune.value = 11;
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(Math.min(3400, freq * 2.2), t);
+      flt.Q.value = 1.2;
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc1.connect(flt); osc2.connect(flt);
+      flt.connect(gain); gain.connect(this.musicGain);
+      osc1.start(t); osc1.stop(t + dur + 0.02);
+      osc2.start(t); osc2.stop(t + dur + 0.02);
     }
 
     playHitSfx(type, pitchStep = 0) {
@@ -989,21 +1375,21 @@
 
       if (type === 'upper') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(880, t);
-        osc.frequency.exponentialRampToValueAtTime(1420, t + 0.055);
+        osc.frequency.setValueAtTime(920, t);
+        osc.frequency.exponentialRampToValueAtTime(1480, t + 0.05);
         gain.gain.setValueAtTime(0.32, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
       } else if (type === 'lower') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(310, t);
-        osc.frequency.exponentialRampToValueAtTime(115, t + 0.075);
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(120, t + 0.07);
         gain.gain.setValueAtTime(0.45, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
       } else if (type === 'double') {
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(523.25, t);
         osc.frequency.exponentialRampToValueAtTime(1046.5, t + 0.09);
-        gain.gain.setValueAtTime(0.32, t);
+        gain.gain.setValueAtTime(0.30, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
       } else if (type === 'mash') {
         osc.type = 'square';
@@ -1014,7 +1400,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
       } else if (type === 'spin') {
         osc.type = 'triangle';
-        const base = 360 + Math.min(pitchStep, 12) * 90;
+        const base = 380 + Math.min(pitchStep, 12) * 85;
         osc.frequency.setValueAtTime(base, t);
         osc.frequency.exponentialRampToValueAtTime(base * 1.48, t + 0.065);
         gain.gain.setValueAtTime(0.26, t);
@@ -1054,106 +1440,190 @@
   const audio = new SynthAudioEngine();
 
   /* =========================================================================
-   * 4. BEAT-BASED JSON CHARTS (WITH STICK_TARGET & DUAL-STICK SPIN)
+   * 5. MUSICAL 4-DIFFICULTY CHART GENERATOR (ZERO OVERLAP GUARANTEED)
    * ========================================================================= */
-  function buildNeonDriftNotes() {
-    const n = [];
-    const add = (beat, lane, type = 'normal', extra = {}) => n.push({ beat, lane, type, ...extra });
+  function buildPlayableTrack(song, diffKey) {
+    const tier = DIFF_TIERS[diffKey] || DIFF_TIERS.easy;
+    const totalBars = song.totalBars;
+    const rawNotes = [];
+    const add = (beat, lane, type = 'normal', extra = {}) => rawNotes.push({ beat, lane, type, ...extra });
 
-    // Intro
-    add(4, 1); add(5, 1); add(6, 0); add(7, 0);
-    add(8, 1); add(9, 0); add(10, 1); add(11, 0);
-    add(12, 1); add(12.5, 1); add(13, 0); add(14, 2, 'double');
-    add(16, 1, 'hold', { durationBeats: 2 });
-    add(19, 0);
+    // Climax bar coordinates for Mash & Dual-Stick Spin
+    const mashBar = Math.min(totalBars - 10, 14);
+    const spinBar = Math.min(totalBars - 5, totalBars - 6);
+    const mash2Bar = totalBars >= 29 ? 20 : -1;
 
-    // Special Stick Dots replace old Gears
-    add(20, 1); add(21, 0, 'stick_target'); add(22, 0); add(23, 1);
-    add(24, 0); add(24.5, 0); add(25, 1); add(26, 2, 'double');
-    add(28, 1, 'stick_target'); add(29, 1); add(30, 0, 'hold', { durationBeats: 1.5 });
-    add(32, 1); add(32.5, 0); add(33, 1); add(33.5, 0); add(34, 2, 'double');
+    // 1) Place special cores first (Normal / Hard / Master only; Easy stays zero-stress!)
+    if (diffKey !== 'easy') {
+      const mashHits = diffKey === 'normal' ? 7 : (diffKey === 'hard' ? 11 : 16);
+      const spinRevs = diffKey === 'normal' ? 2.5 : (diffKey === 'hard' ? 4.0 : 5.5);
+      add(mashBar * 4, 1, 'mash', { durationBeats: 3.5, targetHits: mashHits });
+      add(spinBar * 4, 2, 'spin', { durationBeats: 4.5, targetRevs: spinRevs });
+      if (diffKey === 'master' && mash2Bar > 0 && Math.abs(mash2Bar - spinBar) >= 4) {
+        add(mash2Bar * 4, 1, 'mash', { durationBeats: 3.5, targetHits: 18 });
+      }
+    }
 
-    // Groove + Heart + Doubles
-    add(36, 1); add(37, 0, 'stick_target'); add(38, 0); add(38.5, 0); add(39, 1);
-    add(40, 2, 'double'); add(41.5, 0); add(42, 1); add(43, 0, 'heart');
-    add(44, 1, 'hold', { durationBeats: 2 });
-    add(47, 0); add(47.5, 1); add(48, 0); add(48.5, 1);
-    add(49, 2, 'double'); add(50, 1, 'stick_target'); add(51, 0); add(52, 2, 'double');
-    add(54, 1); add(54.5, 1); add(55, 0);
+    // 2) Walk musical bars (Bar 1 .. totalBars - 1) and craft phrasing per difficulty
+    for (let bar = 1; bar < totalBars; bar++) {
+      const b0 = bar * 4;
+      const isIntro = bar <= 4;
+      const isOutro = bar >= totalBars - 2;
+      const isChorus = bar >= 13 && !isOutro;
+      const alt = bar % 2;
 
-    // Mash Core Climax
-    add(56, 1, 'mash', { durationBeats: 3.5, targetHits: 10 });
-    add(61, 0); add(61.5, 1); add(62, 0); add(62.5, 1);
-    add(63, 2, 'double'); add(64, 0, 'stick_target'); add(65, 0, 'hold', { durationBeats: 2 });
-    add(68, 1); add(68.5, 0); add(69, 1); add(69.5, 0);
-    add(70, 2, 'double'); add(71, 2, 'double'); add(72, 1, 'hold', { durationBeats: 2.5 });
+      // Outro celebratory ribbon
+      if (isOutro) {
+        if (bar === totalBars - 2) {
+          add(b0, 1, 'hold', { durationBeats: 2.0 });
+          if (diffKey !== 'easy') add(b0 + 3, 2, 'double');
+          else add(b0 + 3, 0, 'normal');
+        } else {
+          add(b0, diffKey === 'easy' ? 1 : 2, diffKey === 'easy' ? 'normal' : 'double');
+        }
+        continue;
+      }
 
-    // Dual-Stick Crazy Spin Core!
-    add(76, 2, 'spin', { durationBeats: 5.0, targetRevs: 4 });
+      // Mid-song Heart crystal
+      if (bar === 11) {
+        add(b0 + 2, 0, 'heart');
+      }
 
-    // Finale Sprint
-    add(83, 0); add(83.5, 0); add(84, 1); add(84.5, 1);
-    add(85, 2, 'double'); add(86, 1, 'stick_target'); add(87, 0); add(88, 1);
-    add(89, 0, 'stick_target'); add(90, 1); add(91, 0, 'hold', { durationBeats: 1.5 });
-    add(93, 1); add(93.5, 0); add(94, 1); add(94.5, 0);
-    add(95, 2, 'double'); add(96, 2, 'double'); add(97, 2, 'double');
-    add(99, 1, 'hold', { durationBeats: 2 });
+      if (diffKey === 'easy') {
+        // 萌新: super clean, relaxed 1~2 beat single notes, ZERO doubles, occasional hold & stick dot
+        if (isIntro) {
+          add(b0, alt === 0 ? 1 : 0);
+          if (bar >= 3) add(b0 + 2, alt === 0 ? 1 : 0);
+        } else if (bar === 7 || bar === 15) {
+          // Generously spaced Stick Align special dot (2 beats breathing room around it)
+          add(b0 + 1, bar === 7 ? 0 : 1, 'stick_target');
+        } else if (bar === 9 || bar === 17) {
+          add(b0, alt === 0 ? 1 : 0, 'hold', { durationBeats: 2.0 });
+        } else if (isChorus) {
+          add(b0, alt === 0 ? 1 : 0);
+          add(b0 + 1, alt === 0 ? 1 : 0);
+          add(b0 + 2, alt === 0 ? 0 : 1);
+          add(b0 + 3, alt === 0 ? 0 : 1);
+        } else {
+          add(b0, alt === 0 ? 1 : 0);
+          add(b0 + 2, alt === 0 ? 0 : 1);
+        }
+      } else if (diffKey === 'normal') {
+        // 进阶: steady 1-beat groove, mild doubles, holds, stick targets
+        if (isIntro) {
+          add(b0, 1); add(b0 + 2, 0);
+          if (bar >= 3) add(b0 + 3, 1);
+        } else if (bar % 5 === 0) {
+          add(b0, alt); add(b0 + 1.5, alt === 0 ? 1 : 0, 'stick_target'); add(b0 + 3, alt);
+        } else if (bar % 6 === 2) {
+          add(b0, alt, 'hold', { durationBeats: 1.5 });
+          add(b0 + 2.5, alt === 0 ? 1 : 0);
+          add(b0 + 3.5, 2, 'double');
+        } else if (isChorus) {
+          add(b0, 1); add(b0 + 1, 0); add(b0 + 1.5, 0);
+          add(b0 + 2, 1); add(b0 + 3, 2, 'double');
+        } else {
+          add(b0, alt); add(b0 + 1, alt); add(b0 + 2, alt === 0 ? 1 : 0); add(b0 + 3, alt === 0 ? 1 : 0);
+        }
+      } else if (diffKey === 'hard') {
+        // 高手: crisp 8th-note phrasing, energetic doubles, frequent stick targets
+        if (isIntro) {
+          add(b0, 1); add(b0 + 1, 1); add(b0 + 2, 0); add(b0 + 2.5, 0); add(b0 + 3, 1);
+        } else if (bar % 4 === 2) {
+          add(b0, 1); add(b0 + 0.5, 0); add(b0 + 1.5, alt, 'stick_target');
+          add(b0 + 2.5, 1); add(b0 + 3, 0); add(b0 + 3.5, 2, 'double');
+        } else if (bar % 5 === 3) {
+          add(b0, alt, 'hold', { durationBeats: 1.5 });
+          add(b0 + 2, 1); add(b0 + 2.5, 0); add(b0 + 3, 2, 'double');
+        } else if (isChorus) {
+          add(b0, 2, 'double'); add(b0 + 0.5, 0); add(b0 + 1, 1); add(b0 + 1.5, 0);
+          add(b0 + 2, 1); add(b0 + 2.5, 1); add(b0 + 3, 0); add(b0 + 3.5, 2, 'double');
+        } else {
+          add(b0, 1); add(b0 + 0.5, 1); add(b0 + 1, 0); add(b0 + 1.5, 0);
+          add(b0 + 2, 1); add(b0 + 2.5, 0); add(b0 + 3, 2, 'double');
+        }
+      } else {
+        // 大触 (Master): intense alternating 8th/16th bursts, rapid stick targets & doubles
+        if (isIntro) {
+          add(b0, 1); add(b0 + 0.5, 0); add(b0 + 1, 1); add(b0 + 1.5, 0);
+          add(b0 + 2, 2, 'double'); add(b0 + 3, 0); add(b0 + 3.5, 1);
+        } else if (bar % 4 === 1) {
+          add(b0, 0, 'stick_target'); add(b0 + 1, 1); add(b0 + 1.5, 0);
+          add(b0 + 2, 1, 'stick_target'); add(b0 + 3, 2, 'double'); add(b0 + 3.5, 2, 'double');
+        } else if (bar % 5 === 2) {
+          add(b0, alt, 'hold', { durationBeats: 1.5 });
+          add(b0 + 2, 0); add(b0 + 2.25, 0); add(b0 + 2.5, 1); add(b0 + 3, 2, 'double'); add(b0 + 3.5, 1);
+        } else if (isChorus) {
+          add(b0, 2, 'double'); add(b0 + 0.5, 0); add(b0 + 1, 1); add(b0 + 1.25, 1); add(b0 + 1.5, 0);
+          add(b0 + 2, 2, 'double'); add(b0 + 2.5, 1); add(b0 + 3, 0); add(b0 + 3.25, 0); add(b0 + 3.5, 2, 'double');
+        } else {
+          add(b0, 1); add(b0 + 0.5, 0); add(b0 + 1, 1); add(b0 + 1.5, 0);
+          add(b0 + 2, 1); add(b0 + 2.5, 1); add(b0 + 3, 0); add(b0 + 3.5, 0);
+        }
+      }
+    }
 
-    return n;
+    // 3) Sanitize: strip overlaps with mash / spin / hold durations and deduplicate beats
+    const clean = sanitizeChartNotes(rawNotes);
+
+    return {
+      id: `${song.id}_${diffKey}`,
+      songId: song.id,
+      title: song.title,
+      genre: song.genre,
+      diffKey,
+      diffName: tier.name,
+      level: song.levels[diffKey],
+      bpm: song.bpm,
+      scrollSpeed: tier.scrollSpeed,
+      totalBeats: totalBars * 4 + 2,
+      theme: song.theme,
+      songSpec: song,
+      isTutorial: false,
+      notes: clean
+    };
   }
 
-  function buildOverclockPulseNotes() {
-    const n = [];
-    const add = (beat, lane, type = 'normal', extra = {}) => n.push({ beat, lane, type, ...extra });
+  function sanitizeChartNotes(notes) {
+    const specialZones = notes
+      .filter(n => n.type === 'mash' || n.type === 'spin')
+      .map(n => ({ start: n.beat - 0.75, end: n.beat + (n.durationBeats || 0) + 1.25, ref: n }));
 
-    add(4, 1); add(4.5, 1); add(5, 0); add(5.5, 0);
-    add(6, 1); add(6.5, 0); add(7, 1); add(7.5, 0);
-    add(8, 2, 'double'); add(9, 0, 'stick_target'); add(10, 0); add(10.5, 0); add(11, 1);
-    add(12, 1, 'hold', { durationBeats: 1.5 }); add(14, 0); add(14.5, 1); add(15, 0);
+    const filtered = [];
+    const sorted = [...notes].sort((a, b) => a.beat - b.beat);
+    let activeHoldEnd = -1;
+    let lastBeat = -999;
 
-    for (let b = 16; b < 20; b += 0.5) add(b, (b * 2) % 2 === 0 ? 1 : 0);
-    add(20, 2, 'double'); add(21, 1, 'stick_target'); add(22, 1); add(22.5, 1); add(23, 1);
-    add(24, 0); add(24.5, 0); add(25, 0); add(25.5, 1); add(26, 2, 'double');
-    add(27, 0, 'stick_target'); add(28, 0, 'hold', { durationBeats: 2 });
-    add(31, 1); add(31.5, 0);
+    for (const n of sorted) {
+      if (n.type !== 'mash' && n.type !== 'spin') {
+        const blockedBySpecial = specialZones.some(z => n.beat >= z.start && n.beat <= z.end);
+        if (blockedBySpecial) continue;
+        if (n.beat <= activeHoldEnd + 0.35) continue;
+      }
+      if (Math.abs(n.beat - lastBeat) < 0.08) continue;
 
-    // First Mash Core
-    add(32, 1, 'mash', { durationBeats: 3.5, targetHits: 14 });
-    add(37, 2, 'double'); add(38, 1); add(38.5, 0); add(39, 1); add(39.5, 0);
-    add(40, 1, 'stick_target'); add(41, 0); add(41.5, 0); add(42, 1, 'heart');
-    add(43, 2, 'double'); add(44, 1, 'hold', { durationBeats: 2 });
-    add(47, 0); add(47.25, 0); add(47.5, 0);
-
-    add(48, 1); add(48.5, 1); add(49, 1); add(49.5, 0);
-    add(50, 0); add(50.5, 0); add(51, 1); add(51.5, 0);
-    add(52, 2, 'double'); add(53, 0, 'stick_target'); add(54, 1, 'stick_target'); add(55, 1);
-    add(56, 0); add(56.5, 1); add(57, 0); add(57.5, 1); add(58, 2, 'double');
-    add(59, 0, 'hold', { durationBeats: 2 });
-
-    // Second Mash Core
-    add(62, 1, 'mash', { durationBeats: 4.0, targetHits: 18 });
-    add(68, 2, 'double'); add(69, 1); add(69.5, 0); add(70, 1); add(70.5, 0);
-    add(71, 2, 'double'); add(72, 0, 'stick_target'); add(73, 0); add(73.5, 1);
-    add(74, 0); add(74.5, 1); add(75, 2, 'double');
-    add(76, 1); add(76.5, 1); add(77, 0); add(77.5, 0);
-    add(78, 2, 'double'); add(79, 2, 'double'); add(80, 1, 'hold', { durationBeats: 1.5 });
-
-    // Dual-Stick Spin Climax!
-    add(83, 2, 'spin', { durationBeats: 5.5, targetRevs: 5 });
-
-    add(90, 2, 'double'); add(91, 2, 'double'); add(92.5, 1, 'hold', { durationBeats: 2.5 });
-    return n;
+      filtered.push(n);
+      lastBeat = n.beat;
+      if (n.type === 'hold') {
+        activeHoldEnd = Math.max(activeHoldEnd, n.beat + (n.durationBeats || 0));
+      }
+    }
+    return filtered;
   }
 
   function buildTutorialTrack() {
     return {
       id: 'tutorial_7step',
       title: '新手教学 · 光核全精通',
-      subtitle: '7 步交互式定格引导',
-      bpm: 108,
-      difficulty: 'Tutorial',
+      genre: '交互教学',
+      diffKey: 'easy',
+      diffName: '教学',
       level: '教学',
+      bpm: 104,
+      scrollSpeed: 0.36,
       totalBeats: 50,
+      theme: { bgTop: '#060916', bgMid: '#0b162f', accent: '#00ffa3', accent2: '#00e5ff' },
+      songSpec: null,
       isTutorial: true,
       notes: [
         { beat: 4.0,  lane: 0, type: 'normal', tutStep: 1, tutTitle: '第 1 / 7 步：上半区肩键空击', tutText: '青色目标进上圈！按【LT / RT / LB / RB】任意一键', tutNeed: 'upper' },
@@ -1167,33 +1637,8 @@
     };
   }
 
-  const TRACKS = [
-    {
-      id: 'neon_drift',
-      title: '霓虹疾走 · NEON DRIFT',
-      subtitle: '128 BPM · 含摇杆光点对齐与双摇杆旋涡',
-      bpm: 128,
-      difficulty: 'Normal',
-      level: 'Lv.5',
-      totalBeats: 105,
-      isTutorial: false,
-      notes: buildNeonDriftNotes()
-    },
-    {
-      id: 'overclock_pulse',
-      title: '超频脉动 · OVERCLOCK PULSE',
-      subtitle: '152 BPM · 高速双押与 5 圈双摇杆高潮',
-      bpm: 152,
-      difficulty: 'Hard',
-      level: 'Lv.9',
-      totalBeats: 98,
-      isTutorial: false,
-      notes: buildOverclockPulseNotes()
-    }
-  ];
-
   /* =========================================================================
-   * 5. 250Hz DECOUPLED GAMEPAD / STICK / SPIN / KEYBOARD STATE MACHINE
+   * 6. 250Hz DECOUPLED GAMEPAD / STICK / SPIN / KEYBOARD STATE MACHINE
    * ========================================================================= */
   class InputManager {
     constructor() {
@@ -1212,20 +1657,18 @@
       this.onAnyCalPress = null;
       this.mode = 'lobby';
 
-      // Analog stick live states
       this.stickL = { x: 0, y: 0, mag: 0 };
       this.stickR = { x: 0, y: 0, mag: 0 };
-      this.stickYNorm = 0.5;     // Smoothed 0 (Up) .. 0.5 (Center) .. 1 (Down)
-      this.stickYRaw = 0;        // -1 (Up) .. +1 (Down)
+      this.stickYNorm = 0.5;
+      this.stickYRaw = 0;
       this.stickActive = false;
 
-      // Dual-stick spinning angle accumulators
       this.prevAngL = null;
       this.prevAngR = null;
-      this.spinDeltaL = 0;       // radians accumulated since last engine drain
+      this.spinDeltaL = 0;
       this.spinDeltaR = 0;
-      this.spinHistory = [];     // [{ t, rad }] over last 500ms for RPM/RPS readout
-      this.currentSpinRps = 0;   // combined avg rev/s of active sticks
+      this.spinHistory = [];
+      this.currentSpinRps = 0;
       this.peakSpinRps = 0;
       this.lastPollPerf = performance.now();
 
@@ -1244,7 +1687,6 @@
       window.addEventListener('keydown', (e) => this._handleKeyDown(e));
       window.addEventListener('keyup', (e) => this._handleKeyUp(e));
 
-      // 250Hz decoupled polling (captures crisp button edges + alias-free fast stick spins!)
       this.pollTimer = setInterval(() => this._pollAll(), 4);
     }
 
@@ -1311,7 +1753,6 @@
           rawRx = gp.axes[2] || 0;
           rawRy = gp.axes[3] || 0;
         } else {
-          // Graceful fallback: check secondary gamepad or mirror LS if 2-axis pad
           const pads = this._getAllPads();
           const p2 = Array.from(pads).find(p => p && p.connected && p.index !== gp.index);
           if (p2) {
@@ -1325,7 +1766,6 @@
         hasGpSticks = true;
       }
 
-      // Keyboard fallback for vertical stick target (W / Up, S / Down)
       let kbY = 0;
       for (const k of KB_STICK_UP) if (this.kbHeld.has(k)) kbY -= 1;
       for (const k of KB_STICK_DOWN) if (this.kbHeld.has(k)) kbY += 1;
@@ -1337,12 +1777,10 @@
       const targetNorm = (this.stickYRaw + 1) * 0.5;
       this.stickYNorm += (targetNorm - this.stickYNorm) * 0.35;
 
-      // Update live L/R stick vectors & accumulate spin angular delta
       let frameDeltaL = 0;
       let frameDeltaR = 0;
 
       if (this.kbHeld.has('Space')) {
-        // Simulated smooth dual-stick rotation for keyboard testing (~2.2 rev/s)
         const angNow = nowPerf * 0.014;
         rawLx = Math.cos(angNow);
         rawLy = Math.sin(angNow);
@@ -1365,11 +1803,8 @@
         this.spinDeltaR += frameDeltaR;
       }
 
-      // Compute rolling 500ms combined spin speed (RPS)
       const combinedRad = (frameDeltaL + frameDeltaR) * 0.5;
-      if (combinedRad > 0) {
-        this.spinHistory.push({ t: nowPerf, rad: combinedRad });
-      }
+      if (combinedRad > 0) this.spinHistory.push({ t: nowPerf, rad: combinedRad });
       while (this.spinHistory.length > 0 && nowPerf - this.spinHistory[0].t > 500) {
         this.spinHistory.shift();
       }
@@ -1396,7 +1831,7 @@
       if (delta > Math.PI) delta -= Math.PI * 2;
       if (delta < -Math.PI) delta += Math.PI * 2;
       const absD = Math.abs(delta);
-      return absD <= 1.6 ? absD : 0; // guard against glitchy single-frame snaps
+      return absD <= 1.6 ? absD : 0;
     }
 
     _pollButtons(gp, nowPerf) {
@@ -1570,7 +2005,7 @@
   }
 
   /* =========================================================================
-   * 6. CORE RHYTHM ENGINE (WITH STICK ALIGN + DUAL-STICK SPIN + TUTORIAL)
+   * 7. CORE RHYTHM ENGINE (STICK ALIGN + DUAL-STICK SPIN + TUTORIAL)
    * ========================================================================= */
   class LumenGameEngine {
     constructor() {
@@ -1740,18 +2175,15 @@
         this.fever = (this.feverActiveMs / 8000) * 100;
       }
 
-      // Consume button events
       const events = input.drainQueue();
       for (const ev of events) {
         this._recordMashRate(ev.perfNow);
         this._processHitEvent(ev);
       }
 
-      // Consume dual-stick spinning deltas
       const spinD = input.drainSpinDeltas();
       this._processStickActions(spinD);
 
-      // Core spring physics
       if (!this.tutFreeze && this.core.airLeftMs > 0) {
         this.core.airLeftMs = Math.max(0, this.core.airLeftMs - dtMs);
         if (this.core.airLeftMs === 0) this.core.lane = 1;
@@ -1786,7 +2218,6 @@
       const j = getJudge();
       const t = this.songTimeMs;
 
-      // Tutorial Smart-Freeze handling for stick_up & spin
       if (this.tutFreeze && this.tutActiveNote) {
         const tn = this.tutActiveNote;
         if (tn.tutNeed === 'stick_up') {
@@ -1807,7 +2238,6 @@
         }
       }
 
-      // Live Dual-Stick Spin note accumulation
       if (spinD.dL > 0 || spinD.dR > 0) {
         for (const n of this.notes) {
           if (n.judged || n.type !== 'spin') continue;
@@ -1827,7 +2257,7 @@
       const progL = Math.min(1, note.leftRad / targetRad);
       const progR = Math.min(1, note.rightRad / targetRad);
       const avgRevs = (note.leftRad + note.rightRad) / (Math.PI * 4);
-      const step = Math.floor(avgRevs * 4); // every quarter average turn
+      const step = Math.floor(avgRevs * 4);
 
       if (step > note.lastSpinTickStep) {
         note.lastSpinTickStep = step;
@@ -1885,7 +2315,7 @@
       for (const n of this.notes) {
         if (n.judged || n.holding) continue;
         if (n.type === 'stick_target') {
-          if (n.timeMs - t <= 1650 && t <= n.timeMs + j.stickAlignMs) stickNear = true;
+          if (n.timeMs - t <= 1800 && t <= n.timeMs + j.stickAlignMs) stickNear = true;
           if (Math.abs(t - n.timeMs) <= j.stickAlignMs) {
             if (n.lane === 0) z0 = true;
             else z1 = true;
@@ -1893,10 +2323,7 @@
           continue;
         }
         if (n.type === 'mash' || n.type === 'spin') {
-          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) {
-            z0 = true;
-            z1 = true;
-          }
+          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) { z0 = true; z1 = true; }
           continue;
         }
         if (Math.abs(t - n.timeMs) <= j.greatMs) {
@@ -1954,16 +2381,12 @@
       if (this.tutFreeze && this.tutActiveNote) {
         const tn = this.tutActiveNote;
         if (tn.tutNeed === 'upper' && lane === 0) {
-          this.tutFreeze = false;
-          this.tutActiveNote = null;
-          this._scoreNoteHit(tn, 0, lane);
-          return;
+          this.tutFreeze = false; this.tutActiveNote = null;
+          this._scoreNoteHit(tn, 0, lane); return;
         }
         if (tn.tutNeed === 'lower' && lane === 1) {
-          this.tutFreeze = false;
-          this.tutActiveNote = null;
-          this._scoreNoteHit(tn, 0, lane);
-          return;
+          this.tutFreeze = false; this.tutActiveNote = null;
+          this._scoreNoteHit(tn, 0, lane); return;
         }
         if (tn.tutNeed === 'double') {
           if (lane === 0) this.tutDoubleFlags.up = true;
@@ -1971,34 +2394,24 @@
           audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
           input.rumble(lane === 0 ? 'upper' : 'lower');
           if (this.tutDoubleFlags.up && this.tutDoubleFlags.down) {
-            this.tutFreeze = false;
-            this.tutActiveNote = null;
+            this.tutFreeze = false; this.tutActiveNote = null;
             this._scoreNoteHit(tn, 0, 2);
           }
           return;
         }
         if (tn.tutNeed === 'hold_upper' && lane === 0) {
-          this.tutFreeze = false;
-          this.tutActiveNote = null;
-          tn.holding = true;
-          tn.holdReleaseElapsedMs = 0;
-          tn.lastHoldTickMs = this.songTimeMs;
-          this._scoreNoteHit(tn, 0, 0, true);
-          return;
+          this.tutFreeze = false; this.tutActiveNote = null;
+          tn.holding = true; tn.holdReleaseElapsedMs = 0; tn.lastHoldTickMs = this.songTimeMs;
+          this._scoreNoteHit(tn, 0, 0, true); return;
         }
         if (tn.tutNeed === 'mash') {
           this._hitMashNote(tn);
-          if (tn.hits >= tn.targetHits) {
-            this.tutFreeze = false;
-            this.tutActiveNote = null;
-          }
+          if (tn.hits >= tn.targetHits) { this.tutFreeze = false; this.tutActiveNote = null; }
           return;
         }
-        // During stick_up or spin, ignore button presses softly
         return;
       }
 
-      // 1) Active Mash Core (any lane counts)
       for (const n of this.notes) {
         if (n.judged || n.type !== 'mash') continue;
         if (ev.timeMs >= n.timeMs - j.greatMs && ev.timeMs <= n.endTimeMs + 40) {
@@ -2007,7 +2420,6 @@
         }
       }
 
-      // 2) Nearest normal/double/hold/heart note inside GREAT window
       let bestNote = null;
       let bestAbs = Infinity;
       let bestDiff = 0;
@@ -2152,7 +2564,8 @@
       this.combo = 0;
       this.missCount++;
       if (!this.track.isTutorial) {
-        this.hp = Math.max(0, this.hp - 10);
+        const dmg = this.track.diffKey === 'easy' ? 6 : 10;
+        this.hp = Math.max(0, this.hp - dmg);
       }
       audio.playHitSfx('miss');
       input.rumble('damage');
@@ -2186,7 +2599,6 @@
           }
         }
 
-        // Stick-aligned special dot (replaces Gear)
         if (n.type === 'stick_target') {
           if (t >= n.timeMs - j.stickAlignMs && t <= n.timeMs + j.stickAlignMs) {
             const aligned = n.lane === 0
@@ -2202,7 +2614,6 @@
           continue;
         }
 
-        // Active Hold ribbon tracking
         if (n.type === 'hold' && n.holding) {
           const held = input.isLaneHeld(n.lane);
           if (t >= n.endTimeMs - j.holdReleaseMs) {
@@ -2319,10 +2730,8 @@
 
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
-        p.x += p.vx * k;
-        p.y += p.vy * k;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
+        p.x += p.vx * k; p.y += p.vy * k;
+        p.vx *= 0.96; p.vy *= 0.96;
         p.life -= p.decay * k;
         if (p.life <= 0) this.particles.splice(i, 1);
       }
@@ -2334,18 +2743,15 @@
       }
       for (let i = this.floatTexts.length - 1; i >= 0; i--) {
         const f = this.floatTexts[i];
-        f.y -= 1.1 * k;
-        f.life -= 0.025 * k;
+        f.y -= 1.1 * k; f.life -= 0.025 * k;
         if (f.life <= 0) this.floatTexts.splice(i, 1);
       }
       for (let i = this.shatteredNotes.length - 1; i >= 0; i--) {
         const s = this.shatteredNotes[i];
         if (s.freezeLeftMs > 0) s.freezeLeftMs -= dtMs;
         else {
-          s.x += s.vx * k;
-          s.y += s.vy * k;
-          s.vy += 0.35 * k;
-          s.rot += s.vrot * k;
+          s.x += s.vx * k; s.y += s.vy * k;
+          s.vy += 0.35 * k; s.rot += s.vrot * k;
           s.life -= 0.032 * k;
         }
         if (s.life <= 0) this.shatteredNotes.splice(i, 1);
@@ -2361,7 +2767,7 @@
   }
 
   /* =========================================================================
-   * 7. CANVAS 2D CYBER-LUMEN RENDERER (LIGHT CORE + STICK ORB + DUAL SPIN)
+   * 8. CANVAS 2D CYBER-LUMEN RENDERER (STAGE PALETTES + LIGHT CORE + SPIN)
    * ========================================================================= */
   class LumenRenderer {
     constructor(canvas) {
@@ -2372,22 +2778,20 @@
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.judgeX = 260;
       this.laneY = [240, 420];
-      this.stars = Array.from({ length: 54 }, () => ({
+      this.stars = Array.from({ length: 58 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        size: 1 + Math.random() * 2.2,
-        speed: 0.00018 + Math.random() * 0.00055,
-        alpha: 0.2 + Math.random() * 0.6
+        size: 1.2 + Math.random() * 2.4,
+        speed: 0.00016 + Math.random() * 0.0005,
+        alpha: 0.25 + Math.random() * 0.6
       }));
       this.resize();
       window.addEventListener('resize', () => this.resize());
     }
 
     getPxPerMs(track) {
-      if (!track) return 0.48;
-      if (track.id === 'overclock_pulse') return 0.58;
-      if (track.isTutorial) return 0.40;
-      return 0.48;
+      if (!track) return 0.40;
+      return track.scrollSpeed || 0.42;
     }
 
     resize() {
@@ -2414,19 +2818,20 @@
         ctx.translate((Math.random() - 0.5) * eng.screenShake * 1.6, (Math.random() - 0.5) * eng.screenShake * 1.6);
       }
 
-      const bpm = eng.track ? eng.track.bpm : 124;
+      const bpm = eng.track ? eng.track.bpm : 104;
       const beatPhase = ((eng.state === 'playing' ? eng.songTimeMs : nowPerf) / (60000 / bpm)) % 1;
       const beatKick = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2);
       const isFever = eng.feverActiveMs > 0;
+      const theme = (eng.track && eng.track.theme) || { bgTop: '#0d0a20', bgMid: '#181134', accent: '#ff7eb6', accent2: '#00e5ff' };
 
       const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-      bgGrad.addColorStop(0, isFever ? '#160d2e' : '#060916');
-      bgGrad.addColorStop(0.55, isFever ? '#1f103d' : '#0b1229');
+      bgGrad.addColorStop(0, isFever ? '#1b0d36' : theme.bgTop);
+      bgGrad.addColorStop(0.55, isFever ? '#2a124d' : theme.bgMid);
       bgGrad.addColorStop(1, '#050712');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
-      this._drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever);
+      this._drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever, theme);
       this._drawLanes(ctx, w, beatKick, isFever);
       this._drawJudgeRings(ctx, eng, beatKick);
 
@@ -2445,27 +2850,29 @@
       ctx.restore();
     }
 
-    _drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever) {
+    _drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever, theme) {
       for (const s of this.stars) {
         const px = ((s.x - nowPerf * s.speed) % 1 + 1) % 1 * w;
         const py = s.y * h * 0.78;
-        ctx.fillStyle = `rgba(180, 225, 255, ${s.alpha * (0.6 + beatKick * 0.4)})`;
+        ctx.fillStyle = s.size > 2.6 ? theme.accent : `rgba(210, 232, 255, ${s.alpha * (0.6 + beatKick * 0.4)})`;
+        ctx.globalAlpha = s.alpha * (0.6 + beatKick * 0.4);
         ctx.fillRect(px, py, s.size, s.size);
       }
+      ctx.globalAlpha = 1;
 
       const bars = 36;
       const bw = w / bars;
       for (let i = 0; i < bars; i++) {
         const wave = Math.sin(nowPerf * 0.004 + i * 0.55) * 0.5 + 0.5;
         const bh = 16 + wave * 42 + beatKick * 34;
-        ctx.fillStyle = isFever
-          ? `rgba(255, 214, 10, ${0.08 + beatKick * 0.08})`
-          : (i % 2 === 0 ? 'rgba(0, 229, 255, 0.065)' : 'rgba(255, 61, 129, 0.06)');
+        ctx.fillStyle = isFever ? '#ffd60a' : (i % 2 === 0 ? theme.accent : theme.accent2);
+        ctx.globalAlpha = isFever ? (0.09 + beatKick * 0.08) : 0.075;
         ctx.fillRect(i * bw + 3, h - bh, bw - 6, bh);
       }
+      ctx.globalAlpha = 1;
 
-      const scroll = (nowPerf * 0.24) % 90;
-      ctx.strokeStyle = isFever ? 'rgba(255, 214, 10, 0.08)' : 'rgba(95, 140, 255, 0.06)';
+      const scroll = (nowPerf * 0.22) % 90;
+      ctx.strokeStyle = isFever ? 'rgba(255, 214, 10, 0.09)' : 'rgba(130, 170, 255, 0.065)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = w - scroll; x > 0; x -= 90) {
@@ -2494,7 +2901,6 @@
         ctx.fillRect(0, y - 34, w, 68);
       }
 
-      // Vertical judge rail connecting upper & lower tracks (also serves as Stick Track guide)
       ctx.strokeStyle = 'rgba(0, 255, 163, 0.22)';
       ctx.setLineDash([6, 6]);
       ctx.lineWidth = 1.6;
@@ -2523,7 +2929,6 @@
         const col = ringColors[i];
 
         ctx.save();
-        // Horizontal GREAT hit-zone capsule
         ctx.fillStyle = i === 0
           ? `rgba(0, 229, 255, ${inZone ? 0.11 : 0.05})`
           : `rgba(255, 61, 129, ${inZone ? 0.11 : 0.05})`;
@@ -2535,14 +2940,12 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Inner PERFECT band
         ctx.fillStyle = i === 0
           ? `rgba(0, 229, 255, ${inZone ? 0.16 : 0.08})`
           : `rgba(255, 61, 129, ${inZone ? 0.16 : 0.08})`;
         this._roundRect(ctx, x - perfHalfW, y - 32, perfHalfW * 2, 64, 24);
         ctx.fill();
 
-        // Outer halo
         ctx.beginPath();
         ctx.arc(x, y, r + 9, 0, Math.PI * 2);
         ctx.fillStyle = i === 0
@@ -2550,7 +2953,6 @@
           : `rgba(255, 61, 129, ${0.08 + pulse * 0.28 + (inZone ? 0.1 : 0)})`;
         ctx.fill();
 
-        // Main ring
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.strokeStyle = (pulse > 0.2 || inZone) ? '#ffffff' : col;
@@ -2566,7 +2968,6 @@
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Direct Key Badge beside the ring
         ctx.font = '800 11.5px "Inter", "PingFang SC", sans-serif';
         const tagText = ringTexts[i];
         const tw = ctx.measureText(tagText).width + 16;
@@ -2696,7 +3097,6 @@
       ctx.restore();
     }
 
-    // Emerald-gold hollow beacon node for Stick Up/Down alignment (replaces Gears)
     _drawStickTarget(ctx, x, y, lane, nowPerf) {
       ctx.save();
       ctx.translate(x, y);
@@ -2711,7 +3111,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Directional stick badge
       ctx.font = '900 12px "PingFang SC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#00ffa3';
@@ -2719,11 +3118,9 @@
 
       const pulse = 1 + Math.sin(nowPerf * 0.012) * 0.1;
       ctx.scale(pulse, pulse);
-
       ctx.shadowColor = '#00ffa3';
       ctx.shadowBlur = 22;
 
-      // Outer dashed spinning ring
       ctx.save();
       ctx.rotate(nowPerf * 0.005);
       ctx.beginPath();
@@ -2735,7 +3132,6 @@
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Inner hollow emerald diamond target
       ctx.beginPath();
       ctx.moveTo(0, -18);
       ctx.lineTo(18, 0);
@@ -2748,7 +3144,6 @@
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Center bright beacon dot
       ctx.beginPath();
       ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
@@ -2756,7 +3151,6 @@
       ctx.restore();
     }
 
-    // Live vertical thumbstick orb gliding along the judge rail
     _drawStickCursorOrb(ctx, eng, nowPerf) {
       const show = eng.stickTargetApproaching || input.stickActive;
       if (!show) return;
@@ -2768,11 +3162,9 @@
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate(x, y);
-
       ctx.shadowColor = '#00ffa3';
       ctx.shadowBlur = input.stickActive ? 22 : 12;
 
-      // Crisp emerald aiming crosshair ring
       ctx.beginPath();
       ctx.arc(0, 0, 16 + Math.sin(nowPerf * 0.015) * 1.5, 0, Math.PI * 2);
       ctx.strokeStyle = '#00ffa3';
@@ -2826,7 +3218,6 @@
       ctx.restore();
     }
 
-    // Dual-Stick Simultaneous Crazy Spin Turbine (L + R live gyro rings)
     _drawDualSpinTurbine(ctx, x, y, note, nowPerf) {
       const targetRad = note.targetRevs * Math.PI * 2;
       const progL = Math.min(1, note.leftRad / targetRad);
@@ -2839,7 +3230,6 @@
       const beatScale = 1 + note.recoil * 0.08;
       ctx.scale(beatScale, beatScale);
 
-      // Golden plasma bridge linking both gyro rings
       ctx.strokeStyle = '#ffd60a';
       ctx.lineWidth = 5;
       ctx.shadowColor = '#ffd60a';
@@ -2853,20 +3243,17 @@
         ctx.save();
         ctx.translate(cx, 0);
 
-        // Dark translucent disc
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(8, 13, 30, 0.90)';
         ctx.fill();
 
-        // Base ring track
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(255,255,255,0.16)';
         ctx.lineWidth = 8;
         ctx.stroke();
 
-        // Progress arc (turns bright emerald when done!)
         const activeCol = prog >= 1 ? '#00ffa3' : col;
         if (prog > 0.005) {
           ctx.beginPath();
@@ -2879,7 +3266,6 @@
           ctx.stroke();
         }
 
-        // Live orbiting stick vector dot showing real thumbstick angle 1:1
         ctx.shadowBlur = 12;
         const dx = stick.x * (r - 14);
         const dy = stick.y * (r - 14);
@@ -2895,7 +3281,6 @@
         ctx.fillStyle = stick.mag >= HW.SPIN_MIN_MAG ? '#ffd60a' : '#8ea0c8';
         ctx.fill();
 
-        // Center text
         ctx.shadowBlur = 0;
         ctx.fillStyle = prog >= 1 ? '#00ffa3' : '#ffffff';
         ctx.font = '900 18px "Inter", sans-serif';
@@ -2916,7 +3301,6 @@
       drawGyro(-offsetX, progL, '#00e5ff', 'L', input.stickL);
       drawGyro(offsetX, progR, '#ff3d81', 'R', input.stickR);
 
-      // Top callout prompt
       ctx.shadowBlur = 0;
       ctx.font = '900 14px "PingFang SC", sans-serif';
       ctx.textAlign = 'center';
@@ -2926,13 +3310,11 @@
       else if (progR >= 1 && progL < 1) msg = '右摇杆完成！快继续转【左摇杆 L】!';
       ctx.fillText(msg, 0, -r - 22);
 
-      // Bottom live speed readout
       if (input.currentSpinRps > 0.1) {
         ctx.font = '800 12px "Inter", monospace';
         ctx.fillStyle = '#00ffa3';
         ctx.fillText(`${input.currentSpinRps.toFixed(1)} 圈/秒`, 0, r + 24);
       }
-
       ctx.restore();
     }
 
@@ -3056,9 +3438,9 @@
       const j = getJudge();
       ctx.save();
       ctx.fillStyle = '#eef4ff';
-      ctx.font = '800 15px "Inter", "PingFang SC", sans-serif';
+      ctx.font = '800 14.5px "Inter", "PingFang SC", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`${eng.track.title}  ·  ${j.label}判定`, 22, 30);
+      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${j.label}判定`, 22, 30);
 
       const barW = 210;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -3172,7 +3554,7 @@
   }
 
   /* =========================================================================
-   * 8. CALIBRATION WIZARD & RESULT TELEMETRY SCATTER PLOT
+   * 9. CALIBRATION WIZARD & RESULT TELEMETRY SCATTER PLOT
    * ========================================================================= */
   class CalibrationWizard {
     constructor() {
@@ -3314,7 +3696,7 @@
   }
 
   /* =========================================================================
-   * 9. UI CONTROLLER & MAIN ANIMATION LOOP
+   * 10. UI CONTROLLER & MAIN ANIMATION LOOP
    * ========================================================================= */
   const el = {
     canvas: document.getElementById('gameCanvas'),
@@ -3327,6 +3709,8 @@
     resultOverlay: document.getElementById('resultOverlay'),
     gpStatusPill: document.getElementById('gpStatusPill'),
     gpStatusText: document.getElementById('gpStatusText'),
+    diffGroup: document.getElementById('diffGroup'),
+    diffDesc: document.getElementById('diffDesc'),
     trackList: document.getElementById('trackList'),
     judgeModeGroup: document.getElementById('judgeModeGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
@@ -3375,19 +3759,29 @@
   const calWizard = new CalibrationWizard();
 
   function renderTrackList() {
+    const dk = settings.diff;
+    const tier = DIFF_TIERS[dk];
+    el.diffGroup.querySelectorAll('.diff-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.diff === dk);
+    });
+    el.diffDesc.textContent = tier.desc;
+    el.diffDesc.style.borderLeftColor = tier.color;
+
     el.trackList.innerHTML = '';
-    for (const tr of TRACKS) {
+    for (const song of ANIME_SONGS) {
       const div = document.createElement('div');
-      div.className = 'track-item' + (settings.selectedTrackId === tr.id ? ' selected' : '');
+      const isSel = settings.selectedTrackId === song.id;
+      div.className = 'track-item' + (isSel ? ' selected' : '');
+      div.style.borderLeftColor = song.theme.accent;
       div.innerHTML = `
         <div class="track-meta">
-          <h4>${tr.title}</h4>
-          <span>${tr.subtitle}</span>
+          <h4>${song.title} <span class="genre-pill">${song.genre}</span></h4>
+          <span class="sub">${song.subtitle}</span>
         </div>
-        <span class="lv-badge ${tr.difficulty === 'Hard' ? 'lv-hard' : 'lv-normal'}">${tr.level}</span>
+        <span class="lv-badge lv-${dk}">${tier.name} ${song.levels[dk]}</span>
       `;
       div.addEventListener('click', () => {
-        settings.selectedTrackId = tr.id;
+        settings.selectedTrackId = song.id;
         saveSettings();
         renderTrackList();
       });
@@ -3415,9 +3809,9 @@
     el.keymapPreview.innerHTML = `
       <div><span class="tag-up">▲ 上半区（4 个肩键）</span>：${lbl.up}</div>
       <div><span class="tag-down">▼ 下半区（下方全部 8 键）</span>：${lbl.down}</div>
-      <div><span class="tag-stick">◎ 特殊光点（原齿轮）</span>：${lbl.stick}</div>
+      <div><span class="tag-stick">◎ 特殊光点</span>：${lbl.stick}</div>
       <div><span class="tag-spin">⟳ 旋涡核（双摇杆）</span>：${lbl.spin}</div>
-      <div style="color:var(--muted);margin-top:2px;">当前档位：${j.label} · Perfect ±${j.perfectMs}ms · Great ±${j.greatMs}ms</div>
+      <div style="color:var(--muted);margin-top:2px;">当前判定：${j.label} · Perfect ±${j.perfectMs}ms · Great ±${j.greatMs}ms</div>
     `;
   }
 
@@ -3428,6 +3822,11 @@
     el.hudActions.classList.remove('hidden');
     el.btnSkipTut.classList.toggle('hidden', !track.isTutorial);
     engine.start(track);
+  }
+
+  function launchSelectedSong() {
+    const song = ANIME_SONGS.find(s => s.id === settings.selectedTrackId) || ANIME_SONGS[0];
+    launchTrack(buildPlayableTrack(song, settings.diff));
   }
 
   function showLobby() {
@@ -3457,7 +3856,7 @@
     else if (acc >= 72) grade = 'B';
 
     el.resSubtitle.textContent = eng.track.isTutorial ? 'TUTORIAL COMPLETE' : (isFailed ? 'CORE DEPLETED' : 'STAGE CLEAR');
-    el.resTitle.textContent = `${eng.track.title} · ${j.label}判定`;
+    el.resTitle.textContent = `${eng.track.title} · ${eng.track.diffName} ${eng.track.level}`;
     el.resGrade.textContent = grade;
     el.resAccBig.textContent = `${acc.toFixed(1)}%`;
     el.resScore.textContent = Math.floor(eng.score).toLocaleString();
@@ -3508,6 +3907,14 @@
 
   input.onAnyCalPress = (perfNow) => calWizard.recordTap(perfNow);
 
+  el.diffGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.diff-btn');
+    if (!btn) return;
+    settings.diff = btn.dataset.diff;
+    saveSettings();
+    renderTrackList();
+  });
+
   el.judgeModeGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
@@ -3546,16 +3953,14 @@
   });
 
   el.btnStartTutorial.addEventListener('click', () => launchTrack(buildTutorialTrack()));
-  el.btnStartGame.addEventListener('click', () => {
-    const tr = TRACKS.find(t => t.id === settings.selectedTrackId) || TRACKS[0];
-    launchTrack(tr);
-  });
+  el.btnStartGame.addEventListener('click', () => launchSelectedSong());
 
   el.btnPause.addEventListener('click', () => input.onPauseTrigger());
   el.btnSkipTut.addEventListener('click', () => showLobby());
   el.btnResume.addEventListener('click', () => input.onPauseTrigger());
   el.btnRestart.addEventListener('click', () => {
-    if (engine.track) launchTrack(engine.track.isTutorial ? buildTutorialTrack() : engine.track);
+    if (engine.track && engine.track.isTutorial) launchTrack(buildTutorialTrack());
+    else launchSelectedSong();
   });
   el.btnQuit.addEventListener('click', () => showLobby());
 
@@ -3579,7 +3984,8 @@
   el.btnCalClose.addEventListener('click', () => showLobby());
 
   el.btnResRetry.addEventListener('click', () => {
-    if (engine.track) launchTrack(engine.track.isTutorial ? buildTutorialTrack() : engine.track);
+    if (engine.track && engine.track.isTutorial) launchTrack(buildTutorialTrack());
+    else launchSelectedSong();
   });
   el.btnResLobby.addEventListener('click', () => showLobby());
 
