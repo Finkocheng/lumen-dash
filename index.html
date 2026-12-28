@@ -567,8 +567,8 @@
           <!-- Left: 4-Tier Difficulty + 4 Anime Tracks -->
           <div class="section-box">
             <div class="section-title">
-              <span>选择难度与二次元原创曲目（4 首 × 4 难度）</span>
-              <span>王道和弦引擎</span>
+              <span>选择难度与日系免费曲目（4 首 × 4 难度）</span>
+              <span>PeriTune 实录真曲 · Game Size</span>
             </div>
 
             <div class="diff-bar" id="diffGroup">
@@ -638,7 +638,7 @@
 
         <div class="action-bar">
           <div style="font-size:12px;color:var(--muted);">
-            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；摇杆按压 L3/R3 已屏蔽防转圈误触。
+            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；L3/R3 已屏蔽防转圈误触 · 音源：<a href="https://peritune.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">Music by PeriTune</a>（请勿单独提取再分发）。
           </div>
           <div style="display:flex;gap:10px;">
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
@@ -685,7 +685,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
           <div>
             <div id="resSubtitle" style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">STAGE CLEAR</div>
-            <h2 id="resTitle" style="margin:4px 0 0;font-size:22px;">樱花糖霜 · SAKURA FROSTING</h2>
+            <h2 id="resTitle" style="margin:4px 0 0;font-size:22px;">Sakuya · 樱花和风</h2>
           </div>
           <div id="resGrade" class="grade-big">S</div>
         </div>
@@ -839,135 +839,69 @@
   loadSettings();
 
   /* =========================================================================
-   * 3. 4 ANIME / ACG COMPOSITIONS (CHORDS, MELODIES, SECTIONS & PALETTES)
+   * 3. 4 REAL ANIME / GAME BGM TRACKS (Music by PeriTune, Game Size MP3)
    * ========================================================================= */
   const ANIME_SONGS = [
     {
-      id: 'sakura_frosting',
-      title: '樱花糖霜 · SAKURA FROSTING',
-      genre: '萌系甜歌',
-      subtitle: '104 BPM · 日系八音盒与王道进行 · 萌新首推',
-      bpm: 104,
-      totalBars: 23, // 92 beats (~53s)
+      id: 'sakuya',
+      title: 'Sakuya · 樱花和风',
+      artist: 'PeriTune',
+      genre: '和风治愈',
+      subtitle: '102 BPM · Music by PeriTune · 古筝与长笛优雅萌新首推',
+      bpm: 102,
+      firstBeatMs: 476.5,
+      totalBars: 28,
+      audioUrl: 'audio/sakuya.mp3',
+      sourceUrl: 'https://peritune.com/sakuya/',
       levels: { easy: 'Lv.1', normal: 'Lv.3', hard: 'Lv.6', master: 'Lv.9' },
-      theme: { bgTop: '#160c24', bgMid: '#241338', accent: '#ff7eb6', accent2: '#00e5ff' },
-      // F Major Royal Road (Bb - C - Am - Dm | Gm - C - F - F)
-      chords: [
-        [58, 62, 65], [60, 64, 67], [57, 60, 64], [62, 65, 69],
-        [55, 58, 62], [60, 64, 67], [53, 57, 60], [53, 57, 60]
-      ],
-      bassRoots: [46, 48, 45, 50, 43, 48, 41, 41],
-      // 4-bar verse melody (64 16th-steps) — sweet F-major bell phrasing
-      verseMelody: [
-        81,0,0,0, 84,0,86,0, 84,0,81,0, 79,0,0,0,
-        82,0,0,0, 81,0,79,0, 77,0,79,0, 81,0,0,0,
-        79,0,81,0, 84,0,81,0, 79,0,77,0, 74,0,0,0,
-        77,0,79,0, 81,0,84,0, 86,0,84,0, 81,0,0,0
-      ],
-      // 4-bar chorus melody — bright uplifting Kawaii pop hook
-      chorusMelody: [
-        86,0,84,0, 86,0,89,0, 88,0,84,0, 81,0,0,0,
-        84,0,82,0, 81,0,82,0, 84,0,86,0, 89,0,0,0,
-        86,0,89,0, 88,0,86,0, 84,0,81,0, 79,0,81,0,
-        82,0,84,0, 86,0,84,0, 81,0,0,0, 89,0,0,0
-      ],
-      arpSteps: [0, 1, 2, 1, 2, 1, 0, 2],
-      synthStyle: 'kawaii_bell'
+      theme: { bgTop: '#160c24', bgMid: '#241338', accent: '#ff7eb6', accent2: '#00e5ff' }
     },
     {
-      id: 'stardust_beam',
-      title: '星尘元气波 · STARDUST BEAM',
-      genre: 'Kawaii 电音',
-      subtitle: '126 BPM · Future Bass 弹跳和弦 + 8-bit 萌系主音',
-      bpm: 126,
-      totalBars: 27, // 108 beats (~51s)
+      id: 'sweet',
+      title: 'Sweet · 甜美轻快',
+      artist: 'PeriTune',
+      genre: '萌系流行',
+      subtitle: '124 BPM · Music by PeriTune · 长笛拨弦与钟琴元气甜曲',
+      bpm: 124,
+      firstBeatMs: 491.1,
+      totalBars: 32,
+      audioUrl: 'audio/sweet.mp3',
+      sourceUrl: 'https://peritune.com/sweet/',
       levels: { easy: 'Lv.2', normal: 'Lv.5', hard: 'Lv.8', master: 'Lv.10' },
-      theme: { bgTop: '#081128', bgMid: '#131d45', accent: '#00e5ff', accent2: '#b366ff' },
-      // G Major Royal Road (C - D - Bm - Em | Am - D - G - G)
-      chords: [
-        [60, 64, 67], [62, 66, 69], [59, 62, 66], [64, 67, 71],
-        [57, 60, 64], [62, 66, 69], [55, 59, 62], [55, 59, 62]
-      ],
-      bassRoots: [48, 50, 47, 52, 45, 50, 43, 43],
-      verseMelody: [
-        83,0,86,0, 88,0,86,0, 83,0,81,0, 79,0,0,0,
-        81,0,83,0, 86,0,83,0, 81,0,79,0, 76,0,0,0,
-        79,0,81,0, 83,0,86,0, 88,0,86,0, 83,0,0,0,
-        86,0,83,0, 81,0,79,0, 81,0,83,0, 86,0,0,0
-      ],
-      chorusMelody: [
-        88,0,86,0, 88,0,91,0, 90,0,86,0, 83,0,86,0,
-        88,0,86,0, 83,0,81,0, 83,0,86,0, 88,0,0,0,
-        91,0,90,0, 88,0,86,0, 83,0,86,0, 88,0,83,0,
-        81,0,83,0, 86,0,90,0, 91,0,0,0, 86,0,0,0
-      ],
-      arpSteps: [0, 2, 1, 2, 0, 1, 2, 1],
-      synthStyle: 'future_bass'
+      theme: { bgTop: '#081128', bgMid: '#131d45', accent: '#00e5ff', accent2: '#b366ff' }
     },
     {
-      id: 'crimson_gale',
-      title: '绯红斩风 · CRIMSON GALE',
-      genre: '燃系动漫 OP',
-      subtitle: '146 BPM · 疾走王道副歌与热血电音切分',
-      bpm: 146,
-      totalBars: 31, // 124 beats (~51s)
+      id: 'irregular',
+      title: 'Irregular · 赛博电音',
+      artist: 'PeriTune',
+      genre: '赛博燃曲',
+      subtitle: '165 BPM · Music by PeriTune · 高能电子切分疾走挑战',
+      bpm: 165,
+      firstBeatMs: 387.3,
+      totalBars: 40,
+      audioUrl: 'audio/irregular.mp3',
+      sourceUrl: 'https://peritune.com/irregular/',
       levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
-      theme: { bgTop: '#1b0714', bgMid: '#2c0b22', accent: '#ff3366', accent2: '#ffd60a' },
-      // E Minor Anime OP (C - D - Bm - Em | C - D - Em - Em)
-      chords: [
-        [60, 64, 67], [62, 66, 69], [59, 62, 66], [64, 67, 71],
-        [60, 64, 67], [62, 66, 69], [64, 67, 71], [59, 63, 66]
-      ],
-      bassRoots: [48, 50, 47, 52, 48, 50, 52, 47],
-      verseMelody: [
-        76,0,79,0, 83,0,81,0, 79,0,76,0, 74,0,76,0,
-        79,0,81,0, 83,0,86,0, 83,0,81,0, 79,0,0,0,
-        83,0,86,0, 88,0,86,0, 83,0,81,0, 79,0,81,0,
-        83,0,81,0, 79,0,76,0, 78,0,81,0, 83,0,0,0
-      ],
-      chorusMelody: [
-        88,0,88,0, 86,0,83,0, 86,0,88,0, 91,0,88,0,
-        86,0,83,0, 81,0,83,0, 86,0,83,0, 81,0,79,0,
-        83,0,86,0, 88,0,91,0, 90,0,88,0, 86,0,83,0,
-        88,0,86,0, 83,0,81,0, 83,0,0,0, 88,0,0,0
-      ],
-      arpSteps: [0, 1, 2, 0, 2, 1, 2, 0],
-      synthStyle: 'anime_rock'
+      theme: { bgTop: '#1b0714', bgMid: '#2c0b22', accent: '#ff3366', accent2: '#ffd60a' }
     },
     {
-      id: 'phantom_overclock',
-      title: '幻想超频 · PHANTOM OVERCLOCK',
-      genre: '东方硬核电音',
-      subtitle: '162 BPM · 巴洛克琶音 + 幻想小号终极挑战',
-      bpm: 162,
-      totalBars: 33, // 132 beats (~49s)
+      id: 'rapid',
+      title: 'Rapid · 高速战斗',
+      artist: 'PeriTune',
+      genre: '高速 DnB',
+      subtitle: '170 BPM · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
+      bpm: 170,
+      firstBeatMs: 603.5,
+      totalBars: 44,
+      audioUrl: 'audio/rapid.mp3',
+      sourceUrl: 'https://peritune.com/rapid/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
-      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#b366ff', accent2: '#ff2a85' },
-      // D Harmonic Minor Touhou drama (Dm - Bb - C - Dm | Gm - C - F - A)
-      chords: [
-        [62, 65, 69], [58, 62, 65], [60, 64, 67], [62, 65, 69],
-        [55, 58, 62], [60, 64, 67], [53, 57, 60], [57, 61, 64]
-      ],
-      bassRoots: [50, 46, 48, 50, 43, 48, 41, 45],
-      verseMelody: [
-        81,0,86,0, 84,0,81,0, 82,0,81,0, 79,0,77,0,
-        79,0,81,0, 84,0,82,0, 81,0,79,0, 77,0,76,0,
-        77,0,79,0, 81,0,84,0, 86,0,84,0, 82,0,81,0,
-        79,0,81,0, 82,0,81,0, 79,0,76,0, 73,0,0,0
-      ],
-      chorusMelody: [
-        86,0,88,0, 89,0,86,0, 88,0,86,0, 84,0,81,0,
-        82,0,84,0, 86,0,89,0, 88,0,86,0, 84,0,82,0,
-        81,0,84,0, 86,0,89,0, 91,0,89,0, 88,0,86,0,
-        88,0,86,0, 84,0,81,0, 85,0,0,0, 86,0,0,0
-      ],
-      arpSteps: [0, 1, 2, 1, 0, 2, 1, 2],
-      synthStyle: 'touhou_hardcore'
+      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#b366ff', accent2: '#ff2a85' }
     }
   ];
 
   /* =========================================================================
-   * 4. ANIME WEB AUDIO SYNTH ENGINE (COMPRESSOR + ROYAL-ROAD + KAWAII STABS)
+   * 4. WEB AUDIO STREAMING / BUFFER ENGINE (REAL MP3 + PRECISE BEAT CLOCK)
    * ========================================================================= */
   class SynthAudioEngine {
     constructor() {
@@ -976,9 +910,9 @@
       this.masterGain = null;
       this.musicGain = null;
       this.sfxGain = null;
-      this.schedulerTimer = null;
+      this.bufferCache = new Map();
+      this.currentSource = null;
       this.songStartCtxTime = 0;
-      this.nextStepIndex = 0;
       this.activeTrack = null;
       this.isPlaying = false;
       this.isPaused = false;
@@ -990,23 +924,23 @@
         this.ctx = new AudioCtx({ latencyHint: 'interactive' });
 
         this.compressor = this.ctx.createDynamicsCompressor();
-        this.compressor.threshold.value = -14;
-        this.compressor.knee.value = 18;
-        this.compressor.ratio.value = 4;
+        this.compressor.threshold.value = -12;
+        this.compressor.knee.value = 16;
+        this.compressor.ratio.value = 3.5;
         this.compressor.attack.value = 0.005;
         this.compressor.release.value = 0.14;
         this.compressor.connect(this.ctx.destination);
 
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.85;
+        this.masterGain.gain.value = 0.9;
         this.masterGain.connect(this.compressor);
 
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.value = 0.62;
+        this.musicGain.gain.value = 0.78;
         this.musicGain.connect(this.masterGain);
 
         this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = 0.88;
+        this.sfxGain.gain.value = 0.85;
         this.sfxGain.connect(this.masterGain);
       }
       if (this.ctx.state === 'suspended') {
@@ -1014,33 +948,48 @@
       }
     }
 
+    async loadTrackBuffer(track) {
+      this.ensureContext();
+      const url = track.audioUrl || (track.songSpec && track.songSpec.audioUrl);
+      if (!url) return null;
+      if (this.bufferCache.has(url)) return this.bufferCache.get(url);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`音频加载失败 (${res.status}): ${url}`);
+      const arr = await res.arrayBuffer();
+      const buf = await this.ctx.decodeAudioData(arr);
+      this.bufferCache.set(url, buf);
+      return buf;
+    }
+
     getSongTimeMs() {
       if (!this.ctx || !this.isPlaying) return 0;
       return (this.ctx.currentTime - this.songStartCtxTime) * 1000 - settings.offsetMs;
     }
 
-    startTrack(track) {
+    startTrack(track, preloadedBuffer = null) {
       this.ensureContext();
       this.stopTrack();
       this.activeTrack = track;
       this.isPlaying = true;
       this.isPaused = false;
-      this.songStartCtxTime = this.ctx.currentTime + 0.18;
-      this.nextStepIndex = 0;
 
-      if (!track.isTutorial) {
-        this.schedulerTimer = setInterval(() => this._scheduleMusic(), 25);
-        this._scheduleMusic();
+      const leadInSec = 0.18;
+      const playAt = this.ctx.currentTime + leadInSec;
+      const firstBeatSec = (track.firstBeatMs || 0) / 1000;
+      this.songStartCtxTime = playAt + firstBeatSec;
+
+      if (!track.isTutorial && preloadedBuffer) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = preloadedBuffer;
+        src.connect(this.musicGain);
+        src.start(playAt);
+        this.currentSource = src;
       }
     }
 
     pause() {
       if (!this.ctx || !this.isPlaying || this.isPaused) return;
       this.isPaused = true;
-      if (this.schedulerTimer) {
-        clearInterval(this.schedulerTimer);
-        this.schedulerTimer = null;
-      }
       this.ctx.suspend().catch(() => {});
     }
 
@@ -1048,323 +997,19 @@
       if (!this.ctx || !this.isPlaying || !this.isPaused) return;
       this.isPaused = false;
       this.ctx.resume().catch(() => {});
-      if (this.activeTrack && !this.activeTrack.isTutorial) {
-        this.schedulerTimer = setInterval(() => this._scheduleMusic(), 25);
-      }
     }
 
     stopTrack() {
       this.isPlaying = false;
       this.isPaused = false;
-      if (this.schedulerTimer) {
-        clearInterval(this.schedulerTimer);
-        this.schedulerTimer = null;
+      if (this.currentSource) {
+        try { this.currentSource.stop(); } catch (_) {}
+        try { this.currentSource.disconnect(); } catch (_) {}
+        this.currentSource = null;
       }
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
-    }
-
-    _scheduleMusic() {
-      if (!this.isPlaying || this.isPaused || !this.activeTrack) return;
-      const track = this.activeTrack;
-      const secPer16th = (60 / track.bpm) / 4;
-      const lookahead = 0.15;
-      const total16ths = Math.ceil(track.totalBeats * 4);
-
-      while (this.nextStepIndex < total16ths) {
-        const stepTime = this.songStartCtxTime + this.nextStepIndex * secPer16th;
-        if (stepTime > this.ctx.currentTime + lookahead) break;
-        this._triggerAnimeStep(track, this.nextStepIndex, stepTime, secPer16th);
-        this.nextStepIndex++;
-      }
-    }
-
-    _triggerAnimeStep(track, step, t, stepDur) {
-      const song = track.songSpec;
-      if (!song) return;
-
-      const bar = Math.floor(step / 16);
-      const stepInBar = step % 16;
-      const beatInBar = Math.floor(stepInBar / 4);
-      const sub = stepInBar % 4;
-      const style = song.synthStyle;
-
-      // Bar 0: crisp anime chime count-in
-      if (bar === 0) {
-        if (sub === 0) this._playBell(t, this._midiToHz(beatInBar === 0 ? 84 : 79), stepDur * 2.2, 0.24);
-        return;
-      }
-
-      if (bar >= song.totalBars) return;
-
-      // Determine musical section: Intro (1..4) -> Verse (5..12) -> Chorus (13..end-3) -> Outro (last 2 bars)
-      const isOutro = bar >= song.totalBars - 2;
-      const isIntro = bar <= 4;
-      const isVerse = bar >= 5 && bar <= 12;
-      const isPreChorus = bar >= 9 && bar <= 12;
-      const isChorus = !isIntro && !isVerse && !isOutro;
-
-      const chordIdx = (bar - 1) % song.chords.length;
-      const chord = song.chords[chordIdx];
-      const rootMidi = song.bassRoots[chordIdx];
-
-      // 1. Drums & Percussion
-      if (!isOutro) {
-        if (sub === 0) {
-          const kickVol = isIntro ? 0.45 : (isChorus ? 0.78 : 0.64);
-          this._playKick(t, kickVol);
-        }
-        // Snare on 2 & 4 (with buildup roll on bar 12)
-        if (!isIntro && ((beatInBar === 1 || beatInBar === 3) && sub === 0)) {
-          this._playSnare(t, isChorus ? 0.42 : 0.30);
-        }
-        if (bar === 12 && (sub === 0 || (beatInBar >= 2 && sub === 2))) {
-          this._playSnare(t, 0.25 + beatInBar * 0.06);
-        }
-        // Sparkly Hi-hats
-        if (sub === 2 || (isChorus && (style === 'anime_rock' || style === 'touhou_hardcore') && sub === 3)) {
-          this._playHat(t, sub === 2 ? (isChorus ? 0.20 : 0.14) : 0.09);
-        }
-      } else if (stepInBar === 0) {
-        this._playKick(t, 0.55);
-      }
-
-      // 2. Bassline (warm bounce for Kawaii, octave gallop for Rock/Touhou)
-      if (!isOutro) {
-        const bassTrigger = (style === 'anime_rock' || style === 'touhou_hardcore')
-          ? (sub === 0 || sub === 2)
-          : (sub === 0 || (isChorus && sub === 2) || (beatInBar === 3 && sub === 2));
-        if (bassTrigger) {
-          const oct = sub === 2 ? 12 : 0;
-          const wave = (style === 'kawaii_bell') ? 'triangle' : 'sawtooth';
-          this._playBass(t, this._midiToHz(rootMidi + oct), stepDur * 1.7, isChorus ? 0.28 : 0.22, wave);
-        }
-      } else if (stepInBar === 0) {
-        this._playBass(t, this._midiToHz(rootMidi), stepDur * 8, 0.24, 'triangle');
-      }
-
-      // 3. Kawaii Future Bass Supersaw Chord Stabs / Warm Anime Pads
-      const stabSteps = style === 'future_bass'
-        ? [0, 6, 10, 14]
-        : (isChorus ? [0, 6, 12] : [0, 8]);
-      if ((isChorus || isPreChorus || isOutro) && stabSteps.includes(stepInBar)) {
-        const dur = isOutro ? stepDur * 10 : (style === 'future_bass' ? stepDur * 3.0 : stepDur * 4.5);
-        const vol = isChorus ? 0.11 : 0.075;
-        this._playChordStab(t, chord, dur, vol, style === 'future_bass' || style === 'kawaii_bell');
-      }
-
-      // 4. Sparkling Anime Arpeggio (Intro + Chorus shimmer + Touhou baroque 16ths)
-      const playArp = isIntro || isChorus || (style === 'touhou_hardcore' && isPreChorus);
-      if (playArp && (style === 'touhou_hardcore' ? true : (stepInBar % 2 === 0))) {
-        const deg = song.arpSteps[(stepInBar >> (style === 'touhou_hardcore' ? 0 : 1)) % song.arpSteps.length];
-        const arpMidi = chord[deg] + 12;
-        if (style === 'kawaii_bell' || style === 'touhou_hardcore') {
-          this._playBell(t, this._midiToHz(arpMidi), stepDur * 1.9, isIntro ? 0.14 : 0.085);
-        } else {
-          this._playPluck(t, this._midiToHz(arpMidi), stepDur * 1.5, isIntro ? 0.12 : 0.075);
-        }
-      }
-
-      // 5. Catchy Anime Lead Melody
-      if (isVerse || isChorus) {
-        const phraseStep = ((bar - (isChorus ? 13 : 5)) % 4) * 16 + stepInBar;
-        const melArr = isChorus ? song.chorusMelody : song.verseMelody;
-        const midi = melArr[phraseStep];
-        if (midi > 0) {
-          const freq = this._midiToHz(midi);
-          if (style === 'kawaii_bell') {
-            this._playBell(t, freq, stepDur * 3.4, isChorus ? 0.25 : 0.20);
-            if (isChorus) this._playLead(t, freq, stepDur * 2.4, 0.10, 'triangle');
-          } else if (style === 'future_bass') {
-            this._playLead(t, freq, stepDur * 2.4, isChorus ? 0.17 : 0.13, 'square');
-            if (isChorus) this._playBell(t, freq * 2, stepDur * 2.2, 0.07);
-          } else if (style === 'anime_rock') {
-            this._playLead(t, freq, stepDur * 2.8, isChorus ? 0.18 : 0.14, 'sawtooth');
-            if (isChorus) this._playLead(t, freq * 1.498, stepDur * 2.0, 0.055, 'triangle'); // heroic 5th layer
-          } else {
-            // touhou_hardcore: bright ZUN-trumpet dual-detune pulse/saw
-            this._playZunLead(t, freq, stepDur * 2.5, isChorus ? 0.17 : 0.13);
-          }
-        }
-      } else if (isOutro && stepInBar === 0) {
-        this._playBell(t, this._midiToHz(chord[2] + 12), stepDur * 12, 0.22);
-      }
-    }
-
-    _midiToHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-
-    _playKick(t, vol) {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(150, t);
-      osc.frequency.exponentialRampToValueAtTime(44, t + 0.11);
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-      osc.connect(gain);
-      gain.connect(this.musicGain);
-      osc.start(t);
-      osc.stop(t + 0.18);
-    }
-
-    _playSnare(t, vol) {
-      const bufSize = Math.floor(this.ctx.sampleRate * 0.11);
-      const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.34));
-      const noise = this.ctx.createBufferSource();
-      noise.buffer = buf;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.value = 1250;
-      const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.musicGain);
-      noise.start(t);
-    }
-
-    _playHat(t, vol) {
-      const bufSize = Math.floor(this.ctx.sampleRate * 0.038);
-      const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
-      const noise = this.ctx.createBufferSource();
-      noise.buffer = buf;
-      const hp = this.ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 7000;
-      const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
-      noise.connect(hp);
-      hp.connect(gain);
-      gain.connect(this.musicGain);
-      noise.start(t);
-    }
-
-    _playBass(t, freq, dur, vol, type = 'sawtooth') {
-      const osc = this.ctx.createOscillator();
-      const flt = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
-      flt.type = 'lowpass';
-      flt.frequency.setValueAtTime(type === 'triangle' ? 680 : 980, t);
-      flt.frequency.exponentialRampToValueAtTime(220, t + dur);
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(flt);
-      flt.connect(gain);
-      gain.connect(this.musicGain);
-      osc.start(t);
-      osc.stop(t + dur + 0.02);
-    }
-
-    _playChordStab(t, midiNotes, dur, vol, kawaiiSweep) {
-      const flt = this.ctx.createBiquadFilter();
-      flt.type = 'lowpass';
-      if (kawaiiSweep) {
-        flt.frequency.setValueAtTime(420, t);
-        flt.frequency.exponentialRampToValueAtTime(3400, t + 0.055);
-        flt.frequency.exponentialRampToValueAtTime(700, t + dur);
-      } else {
-        flt.frequency.setValueAtTime(2200, t);
-        flt.frequency.exponentialRampToValueAtTime(650, t + dur);
-      }
-      const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      flt.connect(gain);
-      gain.connect(this.musicGain);
-
-      for (const m of midiNotes) {
-        const osc = this.ctx.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(this._midiToHz(m), t);
-        osc.detune.value = (m % 2 === 0 ? 7 : -7);
-        osc.connect(flt);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
-      }
-    }
-
-    _playBell(t, freq, dur, vol) {
-      // Japanese Celesta / Music-box chime (fundamental + bright 2x harmonic)
-      const osc1 = this.ctx.createOscillator();
-      const osc2 = this.ctx.createOscillator();
-      const g1 = this.ctx.createGain();
-      const g2 = this.ctx.createGain();
-      osc1.type = 'sine';
-      osc2.type = 'triangle';
-      osc1.frequency.setValueAtTime(freq, t);
-      osc2.frequency.setValueAtTime(freq * 2, t);
-      g1.gain.setValueAtTime(0.001, t);
-      g1.gain.linearRampToValueAtTime(vol, t + 0.008);
-      g1.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      g2.gain.setValueAtTime(vol * 0.28, t);
-      g2.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.45);
-      osc1.connect(g1); g1.connect(this.musicGain);
-      osc2.connect(g2); g2.connect(this.musicGain);
-      osc1.start(t); osc1.stop(t + dur + 0.02);
-      osc2.start(t); osc2.stop(t + dur * 0.5);
-    }
-
-    _playPluck(t, freq, dur, vol) {
-      const osc = this.ctx.createOscillator();
-      const flt = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(freq, t);
-      flt.type = 'lowpass';
-      flt.frequency.setValueAtTime(3200, t);
-      flt.frequency.exponentialRampToValueAtTime(550, t + dur);
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(flt); flt.connect(gain); gain.connect(this.musicGain);
-      osc.start(t); osc.stop(t + dur + 0.02);
-    }
-
-    _playLead(t, freq, dur, vol, type = 'sawtooth') {
-      const osc = this.ctx.createOscillator();
-      const flt = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
-      flt.type = 'lowpass';
-      flt.frequency.setValueAtTime(3600, t);
-      flt.frequency.exponentialRampToValueAtTime(1400, t + dur);
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(flt); flt.connect(gain); gain.connect(this.musicGain);
-      osc.start(t); osc.stop(t + dur + 0.02);
-    }
-
-    _playZunLead(t, freq, dur, vol) {
-      const osc1 = this.ctx.createOscillator();
-      const osc2 = this.ctx.createOscillator();
-      const flt = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-      osc1.type = 'sawtooth';
-      osc2.type = 'square';
-      osc1.frequency.setValueAtTime(freq, t);
-      osc2.frequency.setValueAtTime(freq, t);
-      osc2.detune.value = 11;
-      flt.type = 'bandpass';
-      flt.frequency.setValueAtTime(Math.min(3400, freq * 2.2), t);
-      flt.Q.value = 1.2;
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc1.connect(flt); osc2.connect(flt);
-      flt.connect(gain); gain.connect(this.musicGain);
-      osc1.start(t); osc1.stop(t + dur + 0.02);
-      osc2.start(t); osc2.stop(t + dur + 0.02);
     }
 
     playHitSfx(type, pitchStep = 0) {
@@ -1570,13 +1215,16 @@
       id: `${song.id}_${diffKey}`,
       songId: song.id,
       title: song.title,
+      artist: song.artist || 'PeriTune',
       genre: song.genre,
       diffKey,
       diffName: tier.name,
       level: song.levels[diffKey],
       bpm: song.bpm,
+      firstBeatMs: song.firstBeatMs || 0,
+      audioUrl: song.audioUrl,
       scrollSpeed: tier.scrollSpeed,
-      totalBeats: totalBars * 4 + 2,
+      totalBeats: totalBars * 4,
       theme: song.theme,
       songSpec: song,
       isTutorial: false,
@@ -2053,7 +1701,7 @@
       return this.track.isTutorial ? this.tutorialTimeMs : audio.getSongTimeMs();
     }
 
-    start(track) {
+    start(track, preloadedBuffer = null) {
       this.track = track;
       this.state = 'playing';
       input.mode = 'playing';
@@ -2119,7 +1767,7 @@
       this.shatteredNotes = [];
       this.screenShake = 0;
 
-      audio.startTrack(track);
+      audio.startTrack(track, preloadedBuffer);
       this.lastFramePerf = performance.now();
     }
 
@@ -3815,18 +3463,35 @@
     `;
   }
 
-  function launchTrack(track) {
+  function launchTrack(track, preloadedBuffer = null) {
     el.lobbyOverlay.classList.add('hidden');
     el.pauseOverlay.classList.add('hidden');
     el.resultOverlay.classList.add('hidden');
     el.hudActions.classList.remove('hidden');
     el.btnSkipTut.classList.toggle('hidden', !track.isTutorial);
-    engine.start(track);
+    engine.start(track, preloadedBuffer);
   }
 
-  function launchSelectedSong() {
+  let isLoadingAudio = false;
+  async function launchSelectedSong() {
+    if (isLoadingAudio) return;
     const song = ANIME_SONGS.find(s => s.id === settings.selectedTrackId) || ANIME_SONGS[0];
-    launchTrack(buildPlayableTrack(song, settings.diff));
+    const track = buildPlayableTrack(song, settings.diff);
+    isLoadingAudio = true;
+    const prevText = el.btnStartGame.textContent;
+    el.btnStartGame.disabled = true;
+    el.btnStartGame.textContent = '加载音轨中...';
+    try {
+      const buf = await audio.loadTrackBuffer(track);
+      launchTrack(track, buf);
+    } catch (err) {
+      console.error(err);
+      alert(`无法加载音频 ${song.title}：${err.message || err}`);
+    } finally {
+      isLoadingAudio = false;
+      el.btnStartGame.disabled = false;
+      el.btnStartGame.textContent = prevText;
+    }
   }
 
   function showLobby() {
@@ -3856,7 +3521,7 @@
     else if (acc >= 72) grade = 'B';
 
     el.resSubtitle.textContent = eng.track.isTutorial ? 'TUTORIAL COMPLETE' : (isFailed ? 'CORE DEPLETED' : 'STAGE CLEAR');
-    el.resTitle.textContent = `${eng.track.title} · ${eng.track.diffName} ${eng.track.level}`;
+    el.resTitle.textContent = `${eng.track.title}${eng.track.artist ? ' (' + eng.track.artist + ')' : ''} · ${eng.track.diffName} ${eng.track.level}`;
     el.resGrade.textContent = grade;
     el.resAccBig.textContent = `${acc.toFixed(1)}%`;
     el.resScore.textContent = Math.floor(eng.score).toLocaleString();

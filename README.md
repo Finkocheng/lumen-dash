@@ -6,16 +6,18 @@
 
 ---
 
-## 曲库与 4 档难度（v4 二次元原创曲库）
+## 曲库与 4 档难度（v5 PeriTune 实录真曲库 · Game Size）
 
-内置 Web Audio 王道和弦合成引擎（含压缩限幅器、八音盒钟琴、Kawaii Future Bass 扫频和弦、燃系动漫五度合成主音、东方巴洛克琶音与小号主音），支持 **4 首曲目 × 4 档独立难度谱面（共 16 张谱面）**，并附带专属舞台配色：
+已替换为 **4 首真实录制、免费可商用的日系免费曲库 PeriTune** 音轨（裁剪为约 60~68 秒 Game Size，统一响度 `-14 LUFS`，128kbps 44.1kHz MP3，总计约 3.9 MB），采用 `AudioContext.decodeAudioData` 精准对齐首拍相位播放：
 
-| 曲目 | 风格 | BPM | 萌新 (Easy) | 进阶 (Normal) | 高手 (Hard) | 大触 (Master) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **樱花糖霜 · SAKURA FROSTING** | 萌系甜歌 | 104 | Lv.1 | Lv.3 | Lv.6 | Lv.9 |
-| **星尘元气波 · STARDUST BEAM** | Kawaii 电音 | 126 | Lv.2 | Lv.5 | Lv.8 | Lv.10 |
-| **绯红斩风 · CRIMSON GALE** | 燃系动漫 OP | 146 | Lv.3 | Lv.6 | Lv.9 | Lv.11 |
-| **幻想超频 · PHANTOM OVERCLOCK** | 东方硬核电音 | 162 | Lv.4 | Lv.7 | Lv.10 | Lv.12 |
+| 曲目 | 风格 | BPM | 时长 | 作者 / 来源 | 萌新 (Easy) | 进阶 (Normal) | 高手 (Hard) | 大触 (Master) |
+| :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Sakuya · 樱花和风** | 和风治愈 | 102 | 67.6s | [PeriTune](https://peritune.com/sakuya/) | Lv.1 | Lv.3 | Lv.6 | Lv.9 |
+| **Sweet · 甜美轻快** | 萌系流行 | 124 | 63.4s | [PeriTune](https://peritune.com/sweet/) | Lv.2 | Lv.5 | Lv.8 | Lv.10 |
+| **Irregular · 赛博电音** | 赛博燃曲 | 165 | 59.8s | [PeriTune](https://peritune.com/irregular/) | Lv.3 | Lv.6 | Lv.9 | Lv.11 |
+| **Rapid · 高速战斗** | 高速 DnB | 170 | 63.8s | [PeriTune](https://peritune.com/rapid/) | Lv.4 | Lv.7 | Lv.10 | Lv.12 |
+
+> **音源授权声明**：本仓库 `audio/` 内音轨版权归 **PeriTune**（[https://peritune.com/](https://peritune.com/)）所有，按官方授权免费用于游戏内置游玩；**请勿单独提取或作为素材包二次分发**。
 
 * **萌新（Easy）**：慢速滚屏（`0.33 px/ms`），纯 1~2 拍单点 + 少量长按与摇杆光点，**无双押/连打/转圈压力**，失误扣血减缓。
 * **进阶（Normal）**：适中速度（`0.42 px/ms`），加入温和双押、7 次连打与 2.5 圈双摇杆旋涡。
