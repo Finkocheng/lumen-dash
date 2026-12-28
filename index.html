@@ -188,7 +188,7 @@
     /* Grid layouts */
     .lobby-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.2fr 1.05fr;
       gap: 18px;
     }
 
@@ -275,7 +275,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       font-size: 13px;
     }
 
@@ -332,6 +332,7 @@
 
     .tag-up { color: var(--cyan); font-weight: 700; }
     .tag-down { color: var(--coral); font-weight: 700; }
+    .tag-judge { color: var(--emerald); font-weight: 700; }
 
     /* Buttons */
     .btn {
@@ -527,7 +528,7 @@
             </div>
             <div id="trackList" class="track-list"></div>
             <div class="footnote">
-              核心规则：目标压到左侧发光判定环瞬间按键。红色旋转齿轮为障碍物——地上齿轮按上轨起跳躲，空中齿轮待在地面躲。
+              核心规则：目标进入左侧发光判定光带（虚线区域内）即可按键击碎。红色旋转齿轮为障碍物——地上齿轮按上轨起跳躲，空中齿轮待在地面躲。
             </div>
           </div>
 
@@ -536,6 +537,15 @@
             <div class="section-title">
               <span>手柄映射与外设调校</span>
               <button id="btnOpenCal" class="seg-btn active" style="padding:4px 10px;">8拍延迟校准</button>
+            </div>
+
+            <div class="setting-row">
+              <span>判定范围</span>
+              <div class="seg-group" id="judgeModeGroup">
+                <button class="seg-btn" data-jmode="relaxed">宽松</button>
+                <button class="seg-btn" data-jmode="standard">标准</button>
+                <button class="seg-btn" data-jmode="strict">严格</button>
+              </div>
             </div>
 
             <div class="setting-row">
@@ -586,7 +596,7 @@
 
         <div class="action-bar">
           <div style="font-size:12px;color:var(--muted);">
-            线性扳机 LT / RT 已启用软件微动：按压 ≥12% 立即触发，回弹 ≤5% 重置；单键独立边沿检测无互锁。
+            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；提前空按不会吞掉音符或断连。
           </div>
           <div style="display:flex;gap:10px;">
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
@@ -644,8 +654,8 @@
             <div class="stat-grid">
               <div class="stat-cell"><div class="k">总分 SCORE</div><div id="resScore" class="v">0</div></div>
               <div class="stat-cell"><div class="k">最大连击 MAX COMBO</div><div id="resCombo" class="v">0</div></div>
-              <div class="stat-cell"><div class="k" style="color:var(--cyan);">PERFECT (±45ms)</div><div id="resPerfect" class="v">0</div></div>
-              <div class="stat-cell"><div class="k" style="color:var(--gold);">GREAT (±95ms)</div><div id="resGreat" class="v">0</div></div>
+              <div class="stat-cell"><div id="resPerfLabel" class="k" style="color:var(--cyan);">PERFECT (±75ms)</div><div id="resPerfect" class="v">0</div></div>
+              <div class="stat-cell"><div id="resGreatLabel" class="k" style="color:var(--gold);">GREAT (±160ms)</div><div id="resGreat" class="v">0</div></div>
               <div class="stat-cell"><div class="k" style="color:var(--danger);">MISS</div><div id="resMiss" class="v">0</div></div>
               <div class="stat-cell"><div class="k" style="color:var(--emerald);">齿轮闪避 DODGE</div><div id="resDodge" class="v">0</div></div>
             </div>
@@ -681,17 +691,22 @@
   /* =========================================================================
    * 1. CONSTANTS, JUDGEMENT WINDOWS & INPUT PRESETS
    * ========================================================================= */
-  const JUDGE = {
-    PERFECT_MS: 45,
-    GREAT_MS: 95,
-    EARLY_WHIFF_MS: 130,
-    DOUBLE_PAIR_MS: 48,
-    HOLD_EARLY_RELEASE_MS: 100,
-    HIT_STOP_VFX_MS: 36,
-    CORE_AIR_HANG_MS: 240,
-    TRIGGER_PRESS: 0.12,   // Schmitt trigger high threshold (software micro-switch)
-    TRIGGER_RELEASE: 0.05  // Schmitt trigger low threshold (anti-chatter hysteresis)
+  const JUDGE_MODES = {
+    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 320 },
+    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 280 },
+    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 240 }
   };
+
+  const HW = {
+    HOLD_SWAP_GRACE_MS: 65, // Anti micro-bounce when switching fingers during holds
+    HIT_STOP_VFX_MS: 36,
+    TRIGGER_PRESS: 0.12,    // Schmitt trigger high threshold (software micro-switch)
+    TRIGGER_RELEASE: 0.05   // Schmitt trigger low threshold (anti-chatter hysteresis)
+  };
+
+  function getJudge() {
+    return JUDGE_MODES[settings.judgeMode] || JUDGE_MODES.relaxed;
+  }
 
   // Standard Gamepad button indices (W3C Standard Mapping)
   // 0:A/Cross/B, 1:B/Circle/A, 2:X/Square/Y, 3:Y/Triangle/X
@@ -728,8 +743,9 @@
   /* =========================================================================
    * 2. SETTINGS & LOCAL STORAGE
    * ========================================================================= */
-  const STORAGE_KEY = 'lumen_dash_settings_v1';
+  const STORAGE_KEY = 'lumen_dash_settings_v2';
   const settings = {
+    judgeMode: 'relaxed',
     preset: 'A',
     glyph: 'xbox',
     rumble: 80,
@@ -742,6 +758,7 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) Object.assign(settings, JSON.parse(raw));
+      if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'relaxed';
     } catch (_) {}
   }
 
@@ -802,7 +819,6 @@
       this.activeTrack = track;
       this.isPlaying = true;
       this.isPaused = false;
-      // Start beat 0 slightly ahead (+180ms) for clean scheduling lock
       this.songStartCtxTime = this.ctx.currentTime + 0.18;
       this.nextStepIndex = 0;
 
@@ -848,7 +864,7 @@
       const track = this.activeTrack;
       const secPerBeat = 60 / track.bpm;
       const secPer16th = secPerBeat / 4;
-      const lookahead = 0.14; // schedule 140ms ahead on hardware audio clock
+      const lookahead = 0.14;
       const total16ths = Math.ceil(track.totalBeats * 4);
 
       while (this.nextStepIndex < total16ths) {
@@ -865,36 +881,30 @@
       const bar = Math.floor(step / 16);
       const isOverclock = track.id === 'overclock_pulse';
 
-      // Intro count-in ticks on bar 0
       if (bar === 0) {
         if (sub === 0) this._playTick(t, beatInBar === 0 ? 1100 : 780, 0.25);
         return;
       }
 
-      // 4-on-the-floor Kick
       if (sub === 0) {
         this._playKick(t, isOverclock ? 0.85 : 0.72);
       }
-      // Snare / Clap on beats 2 & 4
       if ((beatInBar === 1 || beatInBar === 3) && sub === 0) {
         this._playSnare(t, 0.44);
       }
-      // Off-beat Hi-Hat
       if (sub === 2 || (isOverclock && sub === 3 && bar >= 4)) {
         this._playHat(t, sub === 2 ? 0.22 : 0.11);
       }
 
-      // Driving Synth Bassline (MIDI to Hz)
       const prog = isOverclock
-        ? [45, 45, 48, 50, 41, 41, 43, 48] // Am - C - D - F - G
-        : [48, 48, 45, 45, 41, 41, 43, 43]; // C - Am - F - G
+        ? [45, 45, 48, 50, 41, 41, 43, 48]
+        : [48, 48, 45, 45, 41, 41, 43, 43];
       const rootMidi = prog[bar % prog.length];
       if (sub === 0 || sub === 2 || (isOverclock && sub === 3)) {
         const octaveBoost = sub === 2 ? 12 : 0;
         this._playBass(t, this._midiToHz(rootMidi + octaveBoost), stepDur * 1.4, 0.3);
       }
 
-      // Arpeggio / Lead Synth Melody
       const scale = isOverclock ? [0, 3, 5, 7, 10, 12, 15] : [0, 2, 4, 7, 9, 12, 14];
       const pattern = isOverclock
         ? [0, 2, 4, 5, 6, 4, 3, 2, 0, 4, 5, 6, 5, 4, 2, 1]
@@ -1005,7 +1015,6 @@
       osc.stop(t + 0.065);
     }
 
-    // Immediate Hit & Feedback SFX
     playHitSfx(type, pitchStep = 0) {
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
@@ -1072,20 +1081,17 @@
     const n = [];
     const add = (beat, lane, type = 'normal', extra = {}) => n.push({ beat, lane, type, ...extra });
 
-    // Phrase 1 (Beats 4..19): Clean alternating intro
     add(4, 1); add(5, 1); add(6, 0); add(7, 0);
     add(8, 1); add(9, 0); add(10, 1); add(11, 0);
     add(12, 1); add(12.5, 1); add(13, 0); add(14, 2, 'double');
     add(16, 1, 'hold', { durationBeats: 2 });
     add(19, 0);
 
-    // Phrase 2 (Beats 20..35): Gears & flow
     add(20, 1); add(21, 1, 'gear'); add(22, 0); add(23, 1);
     add(24, 0); add(24.5, 0); add(25, 1); add(26, 2, 'double');
     add(28, 0, 'gear'); add(29, 1); add(30, 0, 'hold', { durationBeats: 1.5 });
     add(32, 1); add(32.5, 0); add(33, 1); add(33.5, 0); add(34, 2, 'double');
 
-    // Phrase 3 (Beats 36..55): Groove + Heart + Doubles
     add(36, 1); add(37, 1, 'gear'); add(38, 0); add(38.5, 0); add(39, 1);
     add(40, 2, 'double'); add(41.5, 0); add(42, 1); add(43, 0, 'heart');
     add(44, 1, 'hold', { durationBeats: 2 });
@@ -1093,14 +1099,12 @@
     add(49, 2, 'double'); add(50, 1, 'gear'); add(51, 0); add(52, 2, 'double');
     add(54, 1); add(54.5, 1); add(55, 0);
 
-    // Phrase 4 (Beats 56..75): Boss Mash Climax
     add(56, 1, 'mash', { durationBeats: 3.5, targetHits: 10 });
     add(61, 0); add(61.5, 1); add(62, 0); add(62.5, 1);
     add(63, 2, 'double'); add(64, 1, 'gear'); add(65, 0, 'hold', { durationBeats: 2 });
     add(68, 1); add(68.5, 0); add(69, 1); add(69.5, 0);
     add(70, 2, 'double'); add(71, 2, 'double'); add(72, 1, 'hold', { durationBeats: 2.5 });
 
-    // Phrase 5 (Beats 76..94): Finale Sprint
     add(76, 0); add(76.5, 0); add(77, 1); add(77.5, 1);
     add(78, 2, 'double'); add(79, 1, 'gear'); add(80, 0); add(81, 1);
     add(82, 0, 'gear'); add(83, 1); add(84, 0, 'hold', { durationBeats: 1.5 });
@@ -1115,34 +1119,29 @@
     const n = [];
     const add = (beat, lane, type = 'normal', extra = {}) => n.push({ beat, lane, type, ...extra });
 
-    // High-energy 152 BPM streams crafted for Preset B alternating hands
     add(4, 1); add(4.5, 1); add(5, 0); add(5.5, 0);
     add(6, 1); add(6.5, 0); add(7, 1); add(7.5, 0);
     add(8, 2, 'double'); add(9, 1, 'gear'); add(10, 0); add(10.5, 0); add(11, 1);
     add(12, 1, 'hold', { durationBeats: 1.5 }); add(14, 0); add(14.5, 1); add(15, 0);
 
-    // 8th/16th burst section
     for (let b = 16; b < 20; b += 0.5) add(b, (b * 2) % 2 === 0 ? 1 : 0);
     add(20, 2, 'double'); add(21, 0, 'gear'); add(22, 1); add(22.5, 1); add(23, 1);
     add(24, 0); add(24.5, 0); add(25, 0); add(25.5, 1); add(26, 2, 'double');
     add(27, 1, 'gear'); add(28, 0, 'hold', { durationBeats: 2 });
     add(31, 1); add(31.5, 0);
 
-    // First Mash Core
     add(32, 1, 'mash', { durationBeats: 3.5, targetHits: 14 });
     add(37, 2, 'double'); add(38, 1); add(38.5, 0); add(39, 1); add(39.5, 0);
     add(40, 1, 'gear'); add(41, 0); add(41.5, 0); add(42, 1, 'heart');
     add(43, 2, 'double'); add(44, 1, 'hold', { durationBeats: 2 });
     add(47, 0); add(47.25, 0); add(47.5, 0);
 
-    // Rapid alternate stream
     add(48, 1); add(48.5, 1); add(49, 1); add(49.5, 0);
     add(50, 0); add(50.5, 0); add(51, 1); add(51.5, 0);
     add(52, 2, 'double'); add(53, 1, 'gear'); add(54, 0, 'gear'); add(55, 1);
     add(56, 0); add(56.5, 1); add(57, 0); add(57.5, 1); add(58, 2, 'double');
     add(59, 0, 'hold', { durationBeats: 2 });
 
-    // Second Mash Core + Overdrive Finale
     add(62, 1, 'mash', { durationBeats: 4.0, targetHits: 18 });
     add(68, 2, 'double'); add(69, 1); add(69.5, 0); add(70, 1); add(70.5, 0);
     add(71, 2, 'double'); add(72, 1, 'gear'); add(73, 0); add(73.5, 1);
@@ -1204,7 +1203,7 @@
    * ========================================================================= */
   class InputManager {
     constructor() {
-      this.prevBtnState = new Array(20).fill(false); // Independent edge state per physical button
+      this.prevBtnState = new Array(20).fill(false);
       this.heldUpperCount = 0;
       this.heldLowerCount = 0;
       this.kbHeld = new Set();
@@ -1216,7 +1215,7 @@
       this.onConnectChange = null;
       this.onPauseTrigger = null;
       this.onAnyCalPress = null;
-      this.mode = 'lobby'; // lobby | playing | paused | calibrating | result
+      this.mode = 'lobby';
 
       window.addEventListener('gamepadconnected', (e) => this._handleConnect(e.gamepad));
       window.addEventListener('gamepaddisconnected', (e) => {
@@ -1231,7 +1230,6 @@
       window.addEventListener('keydown', (e) => this._handleKeyDown(e));
       window.addEventListener('keyup', (e) => this._handleKeyUp(e));
 
-      // 250Hz decoupled polling (4ms interval)
       this.pollTimer = setInterval(() => this._pollGamepad(), 4);
     }
 
@@ -1267,7 +1265,6 @@
       }
       for (let i = 0; i < pads.length; i++) {
         if (pads[i] && pads[i].connected) {
-          // Activate on any button activity
           const anyBtn = pads[i].buttons.some(b => b.pressed || b.value > 0.2);
           if (anyBtn || this.activeGamepadIndex === null) {
             this._handleConnect(pads[i]);
@@ -1297,10 +1294,9 @@
         const prev = this.prevBtnState[i];
         let curr;
 
-        // Schmitt trigger hysteresis for linear triggers LT(6) & RT(7)
         if (i === 6 || i === 7) {
           const val = b.value;
-          curr = prev ? (val > JUDGE.TRIGGER_RELEASE) : (val >= JUDGE.TRIGGER_PRESS);
+          curr = prev ? (val > HW.TRIGGER_RELEASE) : (val >= HW.TRIGGER_PRESS);
         } else {
           curr = !!b.pressed || b.value > 0.5;
         }
@@ -1310,7 +1306,6 @@
           if (lowerSet.has(i)) downHeld++;
         }
 
-        // Independent rising edge detection (no lane-level interlock!)
         if (curr && !prev) {
           if (i === 9) {
             if (this.onPauseTrigger) this.onPauseTrigger();
@@ -1427,7 +1422,7 @@
    * ========================================================================= */
   class LumenGameEngine {
     constructor() {
-      this.state = 'lobby'; // lobby | playing | paused | result
+      this.state = 'lobby';
       this.track = null;
       this.notes = [];
       this.songTimeMs = 0;
@@ -1437,7 +1432,6 @@
       this.tutActiveNote = null;
       this.tutDoubleFlags = { up: false, down: false };
 
-      // Gameplay metrics
       this.score = 0;
       this.combo = 0;
       this.maxCombo = 0;
@@ -1450,26 +1444,25 @@
       this.missCount = 0;
       this.dodgeCount = 0;
 
-      // Telemetry
-      this.hitOffsets = [];      // signed ms: negative = Early, positive = Late
-      this.pressTimestamps = []; // perfNow timestamps for Peak Mash Rate
+      this.hitOffsets = [];
+      this.pressTimestamps = [];
       this.peakMashHz = 0;
-      this.recentOffsets = [];   // last 16 offsets for HUD Early/Late bar
+      this.recentOffsets = [];
 
-      // Visual Light Core physics & VFX
       this.core = {
         lane: 1,
-        yNorm: 1,       // 0 = upper lane, 1 = lower lane
+        yNorm: 1,
         vy: 0,
         airLeftMs: 0,
         pulse: 0,
         trail: []
       };
       this.ringPulse = [0, 0];
+      this.noteInZone = [false, false];
       this.particles = [];
       this.shockwaves = [];
       this.floatTexts = [];
-      this.shatteredNotes = []; // Visual hit-stop flying shards (decoupled from audio clock)
+      this.shatteredNotes = [];
       this.screenShake = 0;
       this.lastFramePerf = performance.now();
     }
@@ -1498,6 +1491,7 @@
           judged: false,
           holding: false,
           holdBroken: false,
+          holdReleaseElapsedMs: 0,
           lastHoldTickMs: timeMs,
           lastHoldRumbleMs: 0,
           pendingDouble: null,
@@ -1532,6 +1526,7 @@
 
       this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.ringPulse = [0, 0];
+      this.noteInZone = [false, false];
       this.particles = [];
       this.shockwaves = [];
       this.floatTexts = [];
@@ -1573,7 +1568,6 @@
         return;
       }
 
-      // Advance master clock
       if (this.track.isTutorial) {
         if (!this.tutFreeze) {
           this.tutorialTimeMs += dtMs;
@@ -1589,26 +1583,23 @@
         this.songTimeMs = audio.getSongTimeMs();
       }
 
-      // Fever timer
       if (this.feverActiveMs > 0) {
         this.feverActiveMs = Math.max(0, this.feverActiveMs - dtMs);
         this.fever = (this.feverActiveMs / 8000) * 100;
       }
 
-      // Process 250Hz input queue in chronological order
       const events = input.drainQueue();
       for (const ev of events) {
         this._recordMashRate(ev.perfNow);
         this._processHitEvent(ev);
       }
 
-      // Update Light Core air hangtime & spring physics
       if (!this.tutFreeze && this.core.airLeftMs > 0) {
         this.core.airLeftMs = Math.max(0, this.core.airLeftMs - dtMs);
         if (this.core.airLeftMs === 0) this.core.lane = 1;
       }
       const targetY = this.core.lane === 0 ? 0 : 1;
-      const stiffness = 0.042;
+      const stiffness = 0.045;
       const damping = 0.72;
       this.core.vy += (targetY - this.core.yNorm) * stiffness * dtMs;
       this.core.vy *= Math.pow(damping, dtMs / 16.67);
@@ -1618,14 +1609,13 @@
         this.core.vy = 0;
       }
 
-      // Update active holds, pending doubles, gears, mash cores & misses
       if (!this.tutFreeze) {
         this._updateNotesLifecycle(dtMs);
       }
 
+      this._updateZoneHints();
       this._updateAmbientVfx(dtMs);
 
-      // End-of-song check
       const endMs = this.track.totalBeats * (60000 / this.track.bpm);
       const allDone = this.track.isTutorial
         ? (this.notes.every(n => n.judged) && this.songTimeMs > (this.notes[this.notes.length - 1].timeMs + 1400))
@@ -1634,6 +1624,30 @@
       if (allDone) {
         this._finishStage();
       }
+    }
+
+    _updateZoneHints() {
+      const j = getJudge();
+      const t = this.songTimeMs;
+      let z0 = false;
+      let z1 = false;
+      for (const n of this.notes) {
+        if (n.judged || n.holding || n.type === 'gear') continue;
+        if (n.type === 'mash') {
+          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) {
+            z0 = true;
+            z1 = true;
+          }
+          continue;
+        }
+        if (Math.abs(t - n.timeMs) <= j.greatMs) {
+          if (n.type === 'double') { z0 = true; z1 = true; }
+          else if (n.lane === 0) z0 = true;
+          else if (n.lane === 1) z1 = true;
+        }
+      }
+      this.noteInZone[0] = z0;
+      this.noteInZone[1] = z1;
     }
 
     _recordMashRate(perfNow) {
@@ -1650,7 +1664,6 @@
       if (this.tutFreeze) return;
       for (const n of this.notes) {
         if (n.judged || n.tutTriggered) continue;
-        // Gear freezes slightly earlier (180ms before ring) so player has room to jump over
         const triggerOffset = n.type === 'gear' ? -170 : 0;
         if (this.songTimeMs >= n.timeMs + triggerOffset) {
           n.tutTriggered = true;
@@ -1665,20 +1678,19 @@
     }
 
     _processHitEvent(ev) {
+      const j = getJudge();
       const lane = ev.lane;
       this.ringPulse[lane] = 1.0;
       this.core.pulse = 1.0;
 
-      // Move Light Core immediately
       if (lane === 0) {
         this.core.lane = 0;
-        this.core.airLeftMs = JUDGE.CORE_AIR_HANG_MS;
+        this.core.airLeftMs = j.airHangMs;
       } else {
         this.core.lane = 1;
         this.core.airLeftMs = 0;
       }
 
-      // Tutorial Smart-Freeze Handling
       if (this.tutFreeze && this.tutActiveNote) {
         const tn = this.tutActiveNote;
         if (tn.tutNeed === 'upper' && lane === 0) {
@@ -1709,6 +1721,7 @@
           this.tutFreeze = false;
           this.tutActiveNote = null;
           tn.holding = true;
+          tn.holdReleaseElapsedMs = 0;
           tn.lastHoldTickMs = this.songTimeMs;
           this._scoreNoteHit(tn, 0, 0, true);
           return;
@@ -1716,7 +1729,7 @@
         if (tn.tutNeed === 'dodge_ground' && lane === 0) {
           this.tutFreeze = false;
           this.tutActiveNote = null;
-          this.core.airLeftMs = 460; // extra forgiving tutorial jump arc
+          this.core.airLeftMs = 520;
           audio.playHitSfx('upper');
           input.rumble('upper');
           return;
@@ -1729,21 +1742,20 @@
           }
           return;
         }
-        // Wrong key pressed during tutorial freeze -> gentle nudge without penalty
         audio.playHitSfx('miss');
         return;
       }
 
-      // 1) Check active Mash Core first (any lane counts!)
+      // 1) Active Mash Core (any lane counts)
       for (const n of this.notes) {
         if (n.judged || n.type !== 'mash') continue;
-        if (ev.timeMs >= n.timeMs - JUDGE.GREAT_MS && ev.timeMs <= n.endTimeMs) {
+        if (ev.timeMs >= n.timeMs - j.greatMs && ev.timeMs <= n.endTimeMs + 40) {
           this._hitMashNote(n);
           return;
         }
       }
 
-      // 2) Check Double Note pairing or start
+      // 2) Match nearest note on this lane inside GREAT window
       let bestNote = null;
       let bestAbs = Infinity;
       let bestDiff = 0;
@@ -1753,11 +1765,10 @@
         const laneMatch = (n.type === 'double') || (n.lane === lane);
         if (!laneMatch) continue;
 
-        const diff = ev.timeMs - n.timeMs; // negative = early, positive = late
+        const diff = ev.timeMs - n.timeMs;
         const abs = Math.abs(diff);
 
-        if (abs <= JUDGE.GREAT_MS && abs < bestAbs) {
-          // Avoid matching the same lane twice on a pending double
+        if (abs <= j.greatMs && abs < bestAbs) {
           if (n.type === 'double' && n.pendingDouble && n.pendingDouble.lane === lane) continue;
           bestAbs = abs;
           bestDiff = diff;
@@ -1769,11 +1780,11 @@
         if (bestNote.type === 'double') {
           if (!bestNote.pendingDouble) {
             bestNote.pendingDouble = { lane, timeMs: ev.timeMs, diff: bestDiff };
-            // Immediate tactile preview while waiting <=48ms for second hand
             audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
+            input.rumble(lane === 0 ? 'upper' : 'lower');
           } else {
             const pairGap = Math.abs(ev.timeMs - bestNote.pendingDouble.timeMs);
-            if (pairGap <= JUDGE.DOUBLE_PAIR_MS) {
+            if (pairGap <= j.doublePairMs) {
               const avgDiff = (bestDiff + bestNote.pendingDouble.diff) / 2;
               this._scoreNoteHit(bestNote, avgDiff, 2);
             } else {
@@ -1785,6 +1796,7 @@
 
         if (bestNote.type === 'hold') {
           bestNote.holding = true;
+          bestNote.holdReleaseElapsedMs = 0;
           bestNote.lastHoldTickMs = ev.timeMs;
           this._scoreNoteHit(bestNote, bestDiff, lane, true);
           return;
@@ -1794,23 +1806,7 @@
         return;
       }
 
-      // 3) Check Early Whiff (-130ms to -96ms) ONLY if a note actually exists on this lane
-      for (const n of this.notes) {
-        if (n.judged || n.holding || n.type === 'gear' || n.type === 'mash') continue;
-        if (n.type !== 'double' && n.lane !== lane) continue;
-        const diff = ev.timeMs - n.timeMs;
-        if (diff >= -JUDGE.EARLY_WHIFF_MS && diff < -JUDGE.GREAT_MS) {
-          this._spawnFloatText(lane, 'EARLY MISS', '#ff9f0a');
-          this.combo = 0;
-          this.missCount++;
-          n.judged = true;
-          audio.playHitSfx('miss');
-          input.rumble('damage');
-          return;
-        }
-      }
-
-      // Empty swing (e.g., jumping to dodge a gear) -> clean subtle feedback, NO penalty
+      // Harmless empty swing (never eats upcoming notes or breaks combo!)
       audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
       input.rumble(lane === 0 ? 'upper' : 'lower');
     }
@@ -1818,8 +1814,9 @@
     _scoreNoteHit(note, diffMs, lane, keepOpenForHold = false) {
       if (!keepOpenForHold) note.judged = true;
 
+      const j = getJudge();
       const abs = Math.abs(diffMs);
-      const isPerfect = abs <= JUDGE.PERFECT_MS;
+      const isPerfect = abs <= j.perfectMs;
       const feverMult = this.feverActiveMs > 0 ? 2 : 1;
 
       if (note.type === 'heart') {
@@ -1904,7 +1901,7 @@
       this.combo = 0;
       this.missCount++;
       if (!this.track.isTutorial) {
-        this.hp = Math.max(0, this.hp - 12);
+        this.hp = Math.max(0, this.hp - 10);
       }
       audio.playHitSfx('miss');
       input.rumble('damage');
@@ -1923,6 +1920,7 @@
     }
 
     _updateNotesLifecycle(dtMs) {
+      const j = getJudge();
       const t = this.songTimeMs;
       const msPerBeat = 60000 / this.track.bpm;
 
@@ -1930,20 +1928,18 @@
         if (n.judged) continue;
         if (n.recoil > 0) n.recoil = Math.max(0, n.recoil - dtMs * 0.008);
 
-        // Pending Double timeout check
         if (n.type === 'double' && n.pendingDouble) {
-          if (t > n.pendingDouble.timeMs + JUDGE.DOUBLE_PAIR_MS + 12 || t > n.timeMs + JUDGE.GREAT_MS) {
+          if (t > n.pendingDouble.timeMs + j.doublePairMs + 15 || t > n.timeMs + j.greatMs) {
             this._missNote(n, 'MISS');
             continue;
           }
         }
 
-        // Gear collision & dodge logic
         if (n.type === 'gear') {
           const inDanger = (n.lane === 1 && this.core.airLeftMs <= 0) || (n.lane === 0 && this.core.airLeftMs > 0);
-          if (t >= n.timeMs - 16 && t <= n.timeMs + 34 && inDanger) {
+          if (t >= n.timeMs - 10 && t <= n.timeMs + 26 && inDanger) {
             this._missNote(n, '齿轮撞击!');
-          } else if (t > n.timeMs + 34) {
+          } else if (t > n.timeMs + 26) {
             n.judged = true;
             this.dodgeCount++;
             this.score += 200 * (this.feverActiveMs > 0 ? 2 : 1);
@@ -1955,10 +1951,9 @@
           continue;
         }
 
-        // Active Hold ribbon tracking
         if (n.type === 'hold' && n.holding) {
           const held = input.isLaneHeld(n.lane);
-          if (t >= n.endTimeMs - JUDGE.HOLD_EARLY_RELEASE_MS) {
+          if (t >= n.endTimeMs - j.holdReleaseMs) {
             n.judged = true;
             n.holding = false;
             this.score += 250 * (this.feverActiveMs > 0 ? 2 : 1);
@@ -1968,11 +1963,15 @@
             continue;
           }
           if (!held) {
-            n.holdBroken = true;
-            this._missNote(n, '松手过早');
-            continue;
+            n.holdReleaseElapsedMs += dtMs;
+            if (n.holdReleaseElapsedMs > HW.HOLD_SWAP_GRACE_MS) {
+              n.holdBroken = true;
+              this._missNote(n, '松手过早');
+              continue;
+            }
+          } else {
+            n.holdReleaseElapsedMs = 0;
           }
-          // Periodic hold tick & subtle micro-rumble
           if (t - n.lastHoldTickMs >= msPerBeat * 0.25) {
             n.lastHoldTickMs = t;
             this.score += 35 * (this.feverActiveMs > 0 ? 2 : 1);
@@ -1985,19 +1984,17 @@
           continue;
         }
 
-        // Mash core expiry
         if (n.type === 'mash') {
-          if (t > n.endTimeMs) {
+          if (t > n.endTimeMs + 40) {
             if (n.hits === 0) this._missNote(n, 'MISS');
             else n.judged = true;
           }
           continue;
         }
 
-        // Normal / Double / Hold-head / Heart missed past window
-        if (t > n.timeMs + JUDGE.GREAT_MS) {
+        if (t > n.timeMs + j.greatMs) {
           if (n.type === 'heart') {
-            n.judged = true; // missing a heart doesn't hurt HP
+            n.judged = true;
           } else {
             this._missNote(n, 'MISS');
           }
@@ -2008,7 +2005,7 @@
     _spawnHitBurst(lane, color, count) {
       const x = renderer.judgeX;
       const y = renderer.laneY[lane] ?? renderer.laneY[1];
-      this.shockwaves.push({ x, y, r: 18, maxR: 92, color, alpha: 0.9 });
+      this.shockwaves.push({ x, y, r: 22, maxR: 112, color, alpha: 0.9 });
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 2.4 + Math.random() * 6.8;
@@ -2024,7 +2021,6 @@
       }
     }
 
-    // Visual-only hit-stop (36ms freeze silhouette before flying off — NEVER stalls music/notes)
     _spawnShatteredNote(lane, color, isBig = false) {
       const x = renderer.judgeX;
       const y = renderer.laneY[lane] ?? renderer.laneY[1];
@@ -2034,17 +2030,17 @@
         vy: lane === 0 ? -7.5 : -4.2,
         rot: 0,
         vrot: 0.24,
-        radius: isBig ? 36 : 21,
+        radius: isBig ? 36 : 23,
         color,
-        freezeLeftMs: JUDGE.HIT_STOP_VFX_MS,
+        freezeLeftMs: HW.HIT_STOP_VFX_MS,
         life: 1.0
       });
     }
 
     _spawnFloatText(lane, text, color) {
       this.floatTexts.push({
-        x: renderer.judgeX + 18,
-        y: (renderer.laneY[lane] ?? renderer.laneY[1]) - 42,
+        x: renderer.judgeX + 24,
+        y: (renderer.laneY[lane] ?? renderer.laneY[1]) - 52,
         text,
         color,
         life: 1.0
@@ -2115,7 +2111,7 @@
       this.w = window.innerWidth;
       this.h = window.innerHeight;
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.judgeX = 240;
+      this.judgeX = 250;
       this.laneY = [240, 420];
       this.stars = Array.from({ length: 54 }, () => ({
         x: Math.random(),
@@ -2128,6 +2124,13 @@
       window.addEventListener('resize', () => this.resize());
     }
 
+    getPxPerMs(track) {
+      if (!track) return 0.50;
+      if (track.id === 'overclock_pulse') return 0.58;
+      if (track.isTutorial) return 0.40;
+      return 0.48;
+    }
+
     resize() {
       this.w = window.innerWidth;
       this.h = window.innerHeight;
@@ -2136,9 +2139,9 @@
       this.canvas.height = Math.floor(this.h * this.dpr);
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      this.judgeX = Math.max(150, Math.min(300, this.w * 0.22));
+      this.judgeX = Math.max(175, Math.min(320, this.w * 0.24));
       const midY = this.h * 0.54;
-      const gap = Math.max(120, Math.min(188, this.h * 0.24));
+      const gap = Math.max(136, Math.min(198, this.h * 0.25));
       this.laneY = [midY - gap / 2, midY + gap / 2];
     }
 
@@ -2154,7 +2157,6 @@
         ctx.translate(sx, sy);
       }
 
-      // 1. Cyber Backdrop & Beat Pulse
       const bpm = eng.track ? eng.track.bpm : 124;
       const beatPhase = ((eng.state === 'playing' ? eng.songTimeMs : nowPerf) / (60000 / bpm)) % 1;
       const beatKick = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2);
@@ -2167,27 +2169,17 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Ambient drifting starfield & cyber horizon grid
       this._drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever);
-
-      // 2. Dual Luminous Tracks
       this._drawLanes(ctx, w, beatKick, isFever);
-
-      // 3. Judgement Rings with Direct Controller Key Prompts
       this._drawJudgeRings(ctx, eng, beatKick);
 
-      // 4. Incoming Notes (only when active)
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
         this._drawNotes(ctx, eng, nowPerf);
       }
 
-      // 5. Pure Light Core (光核) & Comet Ribbon Trail
       this._drawLightCore(ctx, eng, nowPerf, isFever);
-
-      // 6. Shattered Hit-Stop Silhouettes, Shockwaves, Particles & Float Texts
       this._drawVfx(ctx, eng);
 
-      // 7. Gameplay HUD (Score, Combo, HP, Fever, Early/Late Bar, Tutorial Banner)
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
         this._drawHud(ctx, eng, w, h, beatKick);
       }
@@ -2196,7 +2188,6 @@
     }
 
     _drawBackgroundGrid(ctx, w, h, nowPerf, beatKick, isFever) {
-      // Stars
       for (const s of this.stars) {
         const px = ((s.x - nowPerf * s.speed) % 1 + 1) % 1 * w;
         const py = s.y * h * 0.78;
@@ -2204,7 +2195,6 @@
         ctx.fillRect(px, py, s.size, s.size);
       }
 
-      // Bottom equalizer bars
       const bars = 36;
       const bw = w / bars;
       for (let i = 0; i < bars; i++) {
@@ -2216,23 +2206,21 @@
         ctx.fillRect(i * bw + 3, h - bh, bw - 6, bh);
       }
 
-      // Scrolling vertical beat guide lines
       const scroll = (nowPerf * 0.24) % 90;
       ctx.strokeStyle = isFever ? 'rgba(255, 214, 10, 0.08)' : 'rgba(95, 140, 255, 0.06)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = w - scroll; x > 0; x -= 90) {
-        ctx.moveTo(x, this.laneY[0] - 75);
-        ctx.lineTo(x, this.laneY[1] + 75);
+        ctx.moveTo(x, this.laneY[0] - 85);
+        ctx.lineTo(x, this.laneY[1] + 85);
       }
       ctx.stroke();
     }
 
     _drawLanes(ctx, w, beatKick, isFever) {
-      const colors = ['#00e5ff', '#ff3d81'];
       for (let i = 0; i < 2; i++) {
         const y = this.laneY[i];
-        const grad = ctx.createLinearGradient(this.judgeX - 80, y, w, y);
+        const grad = ctx.createLinearGradient(this.judgeX - 90, y, w, y);
         grad.addColorStop(0, 'rgba(255,255,255,0)');
         grad.addColorStop(0.14, isFever ? 'rgba(255, 214, 10, 0.45)' : (i === 0 ? 'rgba(0, 229, 255, 0.35)' : 'rgba(255, 61, 129, 0.35)'));
         grad.addColorStop(1, 'rgba(255,255,255,0.03)');
@@ -2240,22 +2228,20 @@
         ctx.strokeStyle = grad;
         ctx.lineWidth = 2 + beatKick * 1.5;
         ctx.beginPath();
-        ctx.moveTo(this.judgeX - 80, y);
+        ctx.moveTo(this.judgeX - 90, y);
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        // Soft lane glow ribbon
         ctx.fillStyle = i === 0 ? 'rgba(0, 229, 255, 0.03)' : 'rgba(255, 61, 129, 0.03)';
-        ctx.fillRect(0, y - 26, w, 52);
+        ctx.fillRect(0, y - 34, w, 68);
       }
 
-      // Vertical alignment line at Judge X
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.setLineDash([6, 6]);
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(this.judgeX, this.laneY[0] - 58);
-      ctx.lineTo(this.judgeX, this.laneY[1] + 58);
+      ctx.moveTo(this.judgeX, this.laneY[0] - 70);
+      ctx.lineTo(this.judgeX, this.laneY[1] + 70);
       ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -2264,51 +2250,78 @@
       const labels = PRESETS[settings.preset].labels[settings.glyph];
       const ringTexts = [labels.ringUp, labels.ringDown];
       const ringColors = ['#00e5ff', '#ff3d81'];
+      const j = getJudge();
+      const pxPerMs = this.getPxPerMs(eng.track);
+      const greatHalfW = Math.min(115, j.greatMs * pxPerMs);
+      const perfHalfW = Math.min(greatHalfW * 0.72, j.perfectMs * pxPerMs);
 
       for (let i = 0; i < 2; i++) {
         const x = this.judgeX;
         const y = this.laneY[i];
         const pulse = eng.ringPulse[i];
-        const r = 34 + pulse * 9 + beatKick * 3;
+        const inZone = eng.noteInZone[i];
+        const r = 46 + pulse * 9 + (inZone ? 3 : 0) + beatKick * 2.5;
         const col = ringColors[i];
 
-        // Outer halo
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(x, y, r + 8, 0, Math.PI * 2);
+
+        // Real horizontal GREAT hit-zone capsule so players visually see the generous window
+        const gzH = 74;
         ctx.fillStyle = i === 0
-          ? `rgba(0, 229, 255, ${0.08 + pulse * 0.25})`
-          : `rgba(255, 61, 129, ${0.08 + pulse * 0.25})`;
+          ? `rgba(0, 229, 255, ${inZone ? 0.11 : 0.05})`
+          : `rgba(255, 61, 129, ${inZone ? 0.11 : 0.05})`;
+        this._roundRect(ctx, x - greatHalfW, y - gzH / 2, greatHalfW * 2, gzH, 37);
+        ctx.fill();
+        ctx.strokeStyle = i === 0 ? 'rgba(0, 229, 255, 0.34)' : 'rgba(255, 61, 129, 0.34)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Inner PERFECT hit-zone highlight band
+        ctx.fillStyle = i === 0
+          ? `rgba(0, 229, 255, ${inZone ? 0.16 : 0.08})`
+          : `rgba(255, 61, 129, ${inZone ? 0.16 : 0.08})`;
+        this._roundRect(ctx, x - perfHalfW, y - 32, perfHalfW * 2, 64, 24);
         ctx.fill();
 
-        // Main crisp ring
+        // Outer halo
+        ctx.beginPath();
+        ctx.arc(x, y, r + 9, 0, Math.PI * 2);
+        ctx.fillStyle = i === 0
+          ? `rgba(0, 229, 255, ${0.08 + pulse * 0.28 + (inZone ? 0.1 : 0)})`
+          : `rgba(255, 61, 129, ${0.08 + pulse * 0.28 + (inZone ? 0.1 : 0)})`;
+        ctx.fill();
+
+        // Main enlarged ring
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.strokeStyle = pulse > 0.2 ? '#ffffff' : col;
-        ctx.lineWidth = 3 + pulse * 2.5;
+        ctx.strokeStyle = (pulse > 0.2 || inZone) ? '#ffffff' : col;
+        ctx.lineWidth = 3.2 + pulse * 2.5 + (inZone ? 0.8 : 0);
         ctx.shadowColor = col;
-        ctx.shadowBlur = 16 + pulse * 18;
+        ctx.shadowBlur = 18 + pulse * 20 + (inZone ? 14 : 0);
         ctx.stroke();
 
-        // Inner dashed reticle
+        // Inner reticle
         ctx.shadowBlur = 0;
         ctx.beginPath();
-        ctx.arc(x, y, r - 9, 0, Math.PI * 2);
+        ctx.arc(x, y, r - 11, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Direct Key Badge beside the ring
+        // Direct Key Badge beside the enlarged ring
         ctx.font = '800 12px "Inter", "PingFang SC", sans-serif';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         const tagText = ringTexts[i];
         const tw = ctx.measureText(tagText).width + 18;
-        const bx = x - 52 - tw;
+        const bx = x - Math.max(greatHalfW, 56) - 10 - tw;
+        const clampedBx = Math.max(10, bx);
         const by = y - 13;
 
-        ctx.fillStyle = 'rgba(8, 13, 30, 0.84)';
-        this._roundRect(ctx, bx, by, tw, 26, 8);
+        ctx.fillStyle = 'rgba(8, 13, 30, 0.88)';
+        this._roundRect(ctx, clampedBx, by, tw, 26, 8);
         ctx.fill();
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.2;
@@ -2316,13 +2329,13 @@
 
         ctx.fillStyle = col;
         ctx.textAlign = 'center';
-        ctx.fillText(tagText, bx + tw / 2, y + 0.5);
+        ctx.fillText(tagText, clampedBx + tw / 2, y + 0.5);
         ctx.restore();
       }
     }
 
     _drawNotes(ctx, eng, nowPerf) {
-      const pxPerMs = eng.track.id === 'overclock_pulse' ? 0.62 : (eng.track.isTutorial ? 0.42 : 0.52);
+      const pxPerMs = this.getPxPerMs(eng.track);
       const t = eng.songTimeMs;
 
       for (const n of eng.notes) {
@@ -2331,13 +2344,11 @@
         const x = this.judgeX + dt * pxPerMs;
         const endX = this.judgeX + (n.endTimeMs - t) * pxPerMs;
 
-        // Cull off-screen notes
         if (x > this.w + 90 || (n.durationMs > 0 ? endX < -90 : x < -90)) continue;
 
         if (n.type === 'double') {
           const y0 = this.laneY[0];
           const y1 = this.laneY[1];
-          // Connecting laser beam
           ctx.save();
           ctx.strokeStyle = '#ffd60a';
           ctx.lineWidth = 5;
@@ -2358,20 +2369,18 @@
           const tailX = Math.max(headX, endX);
 
           ctx.save();
-          // Energy ribbon body
           const grad = ctx.createLinearGradient(headX, y, tailX, y);
           grad.addColorStop(0, col);
           grad.addColorStop(1, 'rgba(255,255,255,0.45)');
           ctx.fillStyle = n.lane === 0 ? 'rgba(0, 229, 255, 0.28)' : 'rgba(255, 61, 129, 0.28)';
-          ctx.fillRect(headX, y - 15, tailX - headX, 30);
+          ctx.fillRect(headX, y - 16, tailX - headX, 32);
 
           ctx.strokeStyle = grad;
           ctx.lineWidth = 3;
           ctx.shadowColor = col;
           ctx.shadowBlur = n.holding ? 20 : 10;
-          ctx.strokeRect(headX, y - 15, tailX - headX, 30);
+          ctx.strokeRect(headX, y - 16, tailX - headX, 32);
 
-          // Inner pulse wave
           ctx.beginPath();
           ctx.moveTo(headX, y);
           ctx.lineTo(tailX, y);
@@ -2379,7 +2388,6 @@
           ctx.lineWidth = n.holding ? 4 : 2;
           ctx.stroke();
 
-          // Tail end cap
           ctx.beginPath();
           ctx.arc(tailX, y, 11, 0, Math.PI * 2);
           ctx.fillStyle = '#ffffff';
@@ -2409,10 +2417,9 @@
       ctx.shadowColor = color;
       ctx.shadowBlur = 18;
 
-      // Outer glowing diamond/hex prism
       ctx.beginPath();
       const sides = 6;
-      const r = 22;
+      const r = 24;
       for (let i = 0; i < sides; i++) {
         const a = (i / sides) * Math.PI * 2;
         const px = Math.cos(a) * r;
@@ -2427,10 +2434,9 @@
       ctx.strokeStyle = rimColor;
       ctx.stroke();
 
-      // Inner crisp core
       ctx.rotate(-nowPerf * 0.006);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-5.5, -5.5, 11, 11);
+      ctx.fillRect(-6, -6, 12, 12);
       ctx.restore();
     }
 
@@ -2438,7 +2444,6 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Subtle dodge indicator label so hazards are unmistakably different from notes
       ctx.font = '800 11px "PingFang SC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ff9f0a';
@@ -2467,7 +2472,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Dark hazard hub
       ctx.beginPath();
       ctx.arc(0, 0, 8, 0, Math.PI * 2);
       ctx.fillStyle = '#180509';
@@ -2485,7 +2489,6 @@
       ctx.shadowColor = '#ffd60a';
       ctx.shadowBlur = 28;
 
-      // Rotating armored octagon
       ctx.save();
       ctx.rotate(nowPerf * 0.0028);
       ctx.beginPath();
@@ -2532,14 +2535,12 @@
       const y = this.laneY[0] + (this.laneY[1] - this.laneY[0]) * eng.core.yNorm;
       const col = isFever ? '#ffd60a' : (eng.core.yNorm < 0.5 ? '#00e5ff' : '#ff3d81');
 
-      // Update ribbon comet trail
       eng.core.trail.unshift({ x, y, col });
       if (eng.core.trail.length > 22) eng.core.trail.pop();
       for (let i = 0; i < eng.core.trail.length; i++) {
-        eng.core.trail[i].x -= 9.5; // flows left behind the speeding core
+        eng.core.trail[i].x -= 9.5;
       }
 
-      // Draw luminous comet ribbon
       if (eng.core.trail.length > 2) {
         ctx.save();
         for (let i = 0; i < eng.core.trail.length - 1; i++) {
@@ -2558,40 +2559,35 @@
         ctx.restore();
       }
 
-      // Draw Pure Light Core (光核)
       ctx.save();
       ctx.translate(x, y);
       const pulse = eng.core.pulse;
 
-      // Outer bloom aura
-      const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, 38 + pulse * 14);
+      const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, 40 + pulse * 14);
       aura.addColorStop(0, '#ffffff');
       aura.addColorStop(0.32, col);
       aura.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(0, 0, 38 + pulse * 14, 0, Math.PI * 2);
+      ctx.arc(0, 0, 40 + pulse * 14, 0, Math.PI * 2);
       ctx.fill();
 
-      // Rotating geometric energy ring around core
       ctx.rotate(nowPerf * 0.005);
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.shadowColor = col;
       ctx.shadowBlur = 16;
-      const d = 17 + pulse * 5;
+      const d = 18 + pulse * 5;
       ctx.strokeRect(-d / 2, -d / 2, d, d);
 
-      // Pure bright center orb
       ctx.beginPath();
-      ctx.arc(0, 0, 8.5 + pulse * 2.5, 0, Math.PI * 2);
+      ctx.arc(0, 0, 9 + pulse * 2.5, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.restore();
     }
 
     _drawVfx(ctx, eng) {
-      // Shattered hit-stop targets
       for (const s of eng.shatteredNotes) {
         ctx.save();
         ctx.translate(s.x, s.y);
@@ -2604,7 +2600,6 @@
         ctx.restore();
       }
 
-      // Shockwaves
       for (const s of eng.shockwaves) {
         ctx.save();
         ctx.beginPath();
@@ -2616,7 +2611,6 @@
         ctx.restore();
       }
 
-      // Particles
       for (const p of eng.particles) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.life);
@@ -2625,11 +2619,10 @@
         ctx.restore();
       }
 
-      // Floating judgements
       for (const f of eng.floatTexts) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, f.life);
-        ctx.font = '900 17px "Inter", "PingFang SC", sans-serif';
+        ctx.font = '900 18px "Inter", "PingFang SC", sans-serif';
         ctx.textAlign = 'left';
         ctx.fillStyle = f.color;
         ctx.shadowColor = 'rgba(0,0,0,0.8)';
@@ -2640,14 +2633,13 @@
     }
 
     _drawHud(ctx, eng, w, h, beatKick) {
-      // Top-Left: Track title + HP + Fever
+      const j = getJudge();
       ctx.save();
       ctx.fillStyle = '#eef4ff';
       ctx.font = '800 15px "Inter", "PingFang SC", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(eng.track.title, 22, 30);
+      ctx.fillText(`${eng.track.title}  ·  ${j.label}判定`, 22, 30);
 
-      // HP Bar
       const barW = 210;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       this._roundRect(ctx, 22, 42, barW, 10, 5);
@@ -2656,7 +2648,6 @@
       this._roundRect(ctx, 22, 42, barW * (eng.hp / eng.maxHp), 10, 5);
       ctx.fill();
 
-      // Fever Bar
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       this._roundRect(ctx, 22, 58, barW, 8, 4);
       ctx.fill();
@@ -2670,7 +2661,6 @@
       ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : '#00e5ff';
       ctx.fillText(eng.feverActiveMs > 0 ? 'FEVER ×2!' : `FEVER ${Math.floor(eng.fever)}%`, 240, 66);
 
-      // Top-Center: Score & Combo
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 28px "Inter", monospace';
@@ -2687,9 +2677,8 @@
         ctx.restore();
       }
 
-      // Optional Live Early / Late Offset Bar (bottom center)
       if (settings.showEarlyLate && !eng.track.isTutorial) {
-        const bw = 240;
+        const bw = 260;
         const bx = w / 2 - bw / 2;
         const by = h - 38;
         ctx.fillStyle = 'rgba(8, 13, 30, 0.78)';
@@ -2699,19 +2688,17 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Center Perfect Zone highlight (±45ms out of ±95ms)
-        const perfW = (JUDGE.PERFECT_MS / JUDGE.GREAT_MS) * bw;
+        const perfW = (j.perfectMs / j.greatMs) * bw;
         ctx.fillStyle = 'rgba(0, 229, 255, 0.22)';
         ctx.fillRect(w / 2 - perfW / 2, by + 1, perfW, 14);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(w / 2 - 1, by, 2, 16);
 
-        // Plot recent hit ticks
         eng.recentOffsets.forEach((off, idx) => {
-          const clamped = Math.max(-95, Math.min(95, off));
-          const px = w / 2 + (clamped / 95) * (bw / 2);
+          const clamped = Math.max(-j.greatMs, Math.min(j.greatMs, off));
+          const px = w / 2 + (clamped / j.greatMs) * (bw / 2);
           const alpha = 0.25 + (idx / eng.recentOffsets.length) * 0.75;
-          ctx.fillStyle = Math.abs(off) <= JUDGE.PERFECT_MS
+          ctx.fillStyle = Math.abs(off) <= j.perfectMs
             ? `rgba(0, 229, 255, ${alpha})`
             : `rgba(255, 214, 10, ${alpha})`;
           ctx.fillRect(px - 1.5, by + 2, 3, 12);
@@ -2720,12 +2707,11 @@
         ctx.font = '700 10px "Inter", sans-serif';
         ctx.fillStyle = '#8ea0c8';
         ctx.textAlign = 'right';
-        ctx.fillText('EARLY', bx - 8, by + 12);
+        ctx.fillText(`EARLY -${j.greatMs}ms`, bx - 8, by + 12);
         ctx.textAlign = 'left';
-        ctx.fillText('LATE', bx + bw + 8, by + 12);
+        ctx.fillText(`LATE +${j.greatMs}ms`, bx + bw + 8, by + 12);
       }
 
-      // Smart-Freeze Tutorial Banner
       if (eng.track.isTutorial && eng.tutFreeze && eng.tutActiveNote) {
         const tn = eng.tutActiveNote;
         const boxW = Math.min(620, w - 40);
@@ -2773,7 +2759,7 @@
       this.running = false;
       this.beatIndex = 0;
       this.timer = null;
-      this.intervalMs = 500; // 120 BPM
+      this.intervalMs = 500;
       this.expectedBeats = [];
       this.samples = [];
       this.computedOffset = 0;
@@ -2829,7 +2815,6 @@
 
     recordTap(perfNow) {
       if (!this.running || this.beatIndex < 4) return;
-      // Match to closest beat among recording beats 4..11
       let bestDiff = Infinity;
       for (let i = 4; i < 12; i++) {
         const diff = perfNow - this.expectedBeats[i];
@@ -2871,15 +2856,16 @@
   }
 
   function renderTelemetryChart(offsets) {
+    const j = getJudge();
     const canvas = el.telemetryCanvas;
     const ctx = canvas.getContext('2d');
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Grid & Perfect Band (±45ms out of ±100ms vertical range)
+    const maxRange = j.greatMs + 10;
     const midY = h / 2;
-    const perfH = (JUDGE.PERFECT_MS / 100) * (h / 2);
+    const perfH = (j.perfectMs / maxRange) * (h / 2);
 
     ctx.fillStyle = 'rgba(0, 229, 255, 0.1)';
     ctx.fillRect(0, midY - perfH, w, perfH * 2);
@@ -2894,9 +2880,9 @@
 
     ctx.font = '700 10px "Inter", sans-serif';
     ctx.fillStyle = '#8ea0c8';
-    ctx.fillText('+95ms LATE', 8, 14);
-    ctx.fillText('0ms PERFECT', 8, midY - 4);
-    ctx.fillText('-95ms EARLY', 8, h - 6);
+    ctx.fillText(`+${j.greatMs}ms LATE`, 8, 14);
+    ctx.fillText(`0ms PERFECT (±${j.perfectMs}ms)`, 8, midY - 4);
+    ctx.fillText(`-${j.greatMs}ms EARLY`, 8, h - 6);
 
     if (offsets.length === 0) {
       ctx.textAlign = 'center';
@@ -2909,11 +2895,11 @@
     const plotW = w - padX * 2;
     offsets.forEach((off, i) => {
       const x = padX + (offsets.length === 1 ? plotW / 2 : (i / (offsets.length - 1)) * plotW);
-      const clamped = Math.max(-98, Math.min(98, off));
-      const y = midY - (clamped / 100) * (h / 2 - 12);
+      const clamped = Math.max(-maxRange + 4, Math.min(maxRange - 4, off));
+      const y = midY - (clamped / maxRange) * (h / 2 - 12);
       ctx.beginPath();
       ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = Math.abs(off) <= JUDGE.PERFECT_MS ? '#00e5ff' : '#ffd60a';
+      ctx.fillStyle = Math.abs(off) <= j.perfectMs ? '#00e5ff' : '#ffd60a';
       ctx.fill();
     });
   }
@@ -2933,6 +2919,7 @@
     gpStatusPill: document.getElementById('gpStatusPill'),
     gpStatusText: document.getElementById('gpStatusText'),
     trackList: document.getElementById('trackList'),
+    judgeModeGroup: document.getElementById('judgeModeGroup'),
     presetGroup: document.getElementById('presetGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
     elBarGroup: document.getElementById('elBarGroup'),
@@ -2958,6 +2945,8 @@
     resAccBig: document.getElementById('resAccBig'),
     resScore: document.getElementById('resScore'),
     resCombo: document.getElementById('resCombo'),
+    resPerfLabel: document.getElementById('resPerfLabel'),
+    resGreatLabel: document.getElementById('resGreatLabel'),
     resPerfect: document.getElementById('resPerfect'),
     resGreat: document.getElementById('resGreat'),
     resMiss: document.getElementById('resMiss'),
@@ -2998,6 +2987,9 @@
   }
 
   function syncSettingsUI() {
+    el.judgeModeGroup.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.jmode === settings.judgeMode);
+    });
     el.presetGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.preset === settings.preset);
     });
@@ -3012,10 +3004,12 @@
     el.offsetRange.value = settings.offsetMs;
     el.offsetVal.textContent = `${settings.offsetMs >= 0 ? '+' : ''}${settings.offsetMs} ms`;
 
+    const j = getJudge();
     const lbl = PRESETS[settings.preset].labels[settings.glyph];
     el.keymapPreview.innerHTML = `
       <div><span class="tag-up">▲ 上轨（空击 / 跳躲地上齿轮）</span>：${lbl.up}</div>
       <div><span class="tag-down">▼ 下轨（地击 / 落回地面）</span>：${lbl.down}</div>
+      <div><span class="tag-judge">◎ 当前判定（${j.label}）</span>：Perfect ±${j.perfectMs}ms · Great ±${j.greatMs}ms · 双押同步 ≤${j.doublePairMs}ms</div>
     `;
   }
 
@@ -3039,6 +3033,7 @@
   }
 
   function showResultScreen(eng) {
+    const j = getJudge();
     el.hudActions.classList.add('hidden');
     el.resultOverlay.classList.remove('hidden');
 
@@ -3054,17 +3049,18 @@
     else if (acc >= 72) grade = 'B';
 
     el.resSubtitle.textContent = eng.track.isTutorial ? 'TUTORIAL COMPLETE' : (isFailed ? 'CORE DEPLETED' : 'STAGE CLEAR');
-    el.resTitle.textContent = eng.track.title;
+    el.resTitle.textContent = `${eng.track.title} · ${j.label}判定`;
     el.resGrade.textContent = grade;
     el.resAccBig.textContent = `${acc.toFixed(1)}%`;
     el.resScore.textContent = Math.floor(eng.score).toLocaleString();
     el.resCombo.textContent = String(eng.maxCombo);
+    el.resPerfLabel.textContent = `PERFECT (±${j.perfectMs}ms)`;
+    el.resGreatLabel.textContent = `GREAT (±${j.greatMs}ms)`;
     el.resPerfect.textContent = String(eng.perfectCount);
     el.resGreat.textContent = String(eng.greatCount);
     el.resMiss.textContent = String(eng.missCount);
     el.resDodge.textContent = String(eng.dodgeCount);
 
-    // Peripheral Telemetry Calculation
     const offs = eng.hitOffsets;
     if (offs.length > 0) {
       const mean = offs.reduce((a, b) => a + b, 0) / offs.length;
@@ -3084,7 +3080,6 @@
     renderTelemetryChart(offs);
   }
 
-  // Event Wiring
   input.onConnectChange = (connected, name) => {
     el.gpStatusPill.classList.toggle('connected', connected);
     el.gpStatusText.textContent = connected
@@ -3103,6 +3098,14 @@
   };
 
   input.onAnyCalPress = (perfNow) => calWizard.recordTap(perfNow);
+
+  el.judgeModeGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    settings.judgeMode = btn.dataset.jmode;
+    saveSettings();
+    syncSettingsUI();
+  });
 
   el.presetGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
@@ -3179,7 +3182,6 @@
   });
   el.btnResLobby.addEventListener('click', () => showLobby());
 
-  // Initialize UI & Start 60/120/144Hz Display Loop
   renderTrackList();
   syncSettingsUI();
 
