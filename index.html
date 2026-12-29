@@ -1223,9 +1223,9 @@
       durationLabel: '6:39',
       subtitle: '165 BPM · 完整版 · Music by PeriTune · 史诗长篇电子切分狂潮',
       bpm: 165,
-      firstBeatMs: 372.7,
+      firstBeatMs: 291.0,
       totalBars: 273,
-      previewStartSec: 158.9,
+      previewStartSec: 158.8,
       bossName: '失控矩阵 · IRREGULAR TITAN',
       audioUrl: 'audio/irregular.mp3',
       sourceUrl: 'https://peritune.com/irregular/',
@@ -1259,9 +1259,9 @@
       durationLabel: '3:43',
       subtitle: '118/236 BPM · 完整版 · Music by PeriTune · 重型魔王战终极挑战',
       bpm: 118,
-      firstBeatMs: 464.0,
-      totalBars: 108,
-      previewStartSec: 33.0,
+      firstBeatMs: 65.0,
+      totalBars: 109,
+      previewStartSec: 67.2,
       bossName: '终焉裁决 · HAVOC EMPEROR',
       audioUrl: 'audio/havoc.mp3',
       sourceUrl: 'https://peritune.com/havoc/',
@@ -1458,33 +1458,63 @@
           raw.push({ beat: mashBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: dk === 'normal' ? 5 : (dk === 'hard' ? 9 : 15) });
           guard.push([mashBar - 0.25, mashBar + 1.25]);
         }
+        const fast = bpm >= 138;
         const heartBeat = Math.max(4, bossWarn - 2) * 4 + 2;
         raw.push({ beat: heartBeat, lane: 0, type: 'heart' });
         for (let sb = 5; sb < totalBars - 3; sb += (dk === 'easy' ? 20 : (dk === 'normal' ? 15 : 10))) {
-          if (!guard.some(g => sb >= g[0] && sb <= g[1]) && Math.abs(sb * 4 + 1 - heartBeat) > 3) {
-            raw.push({ beat: sb * 4 + 1, lane: (sb % 2), type: 'stick_target' });
+          if (!guard.some(g => sb >= g[0] && sb <= g[1]) && Math.abs(sb * 4 + 2 - heartBeat) > 3) {
+            raw.push({ beat: sb * 4 + 2, lane: (sb % 2), type: 'stick_target' });
           }
         }
-        let lastBeat = -99, prevLane = 1, groupLeft = dk === 'easy' ? 3 : 2;
+        let lastBeat = -99, last8thBeat = -99, consec8th = 0, prevLane = 1, groupLeft = dk === 'easy' ? 3 : 2;
         for (let s = 16; s < (totalBars - 1) * 16; s++) {
           const beat = s * 0.25, bf = s / 16, sib = s % 16;
           if (guard.some(g => bf >= g[0] && bf <= g[1])) continue;
           const e = emotionCurve[Math.min(totalBars - 1, Math.floor(bf))];
           const tv = totG[s], lv = lowG[s], hv = highG[s];
           const gap = beat - lastBeat;
-          const gapMs = gap * beatMs;
           const isBoss = bf >= bossStart && bf <= bossEnd;
+          const isQuiet = (bf < 4 || bf > totalBars - 4 || e < 0.35);
+          const isHot = isBoss || e >= 0.65;
+          const isOff8 = (sib % 4 === 2);
           let ok = false, dbl = false, hvy = false;
-          if (dk === 'easy' && sib % 4 === 0 && gapMs >= (isBoss ? 740 : (e > 0.35 ? 860 : 1150))) {
-            ok = sib === 0 || sib === 8 || tv > 0.30;
-          } else if (dk === 'normal' && sib % 2 === 0 && gapMs >= (isBoss ? 480 : (e > 0.35 ? 540 : 820))) {
-            ok = sib % 4 === 0 || tv > 0.44;
-            dbl = ok && isBoss && sib === 0 && tv > 0.62;
-            hvy = ok && tv > 0.85;
-          } else if (dk === 'hard' && sib % 2 === 0 && gapMs >= (isBoss ? 255 : (e > 0.35 ? 290 : 490))) {
-            ok = sib % 4 === 0 || tv > 0.28 || isBoss;
-            dbl = ok && e > 0.54 && lv > 0.46 && hv > 0.42;
-            hvy = ok && tv > 0.72;
+          if (dk === 'easy') {
+            if (sib !== 0 && sib !== 8) continue;
+            if (fast) ok = isHot ? (sib === 0 || (sib === 8 && (isBoss || tv >= 0.24))) : (sib === 0);
+            else ok = isQuiet ? (sib === 0 || (sib === 8 && tv >= 0.44)) : (sib === 0 || (sib === 8 && tv >= 0.14));
+          } else if (dk === 'normal') {
+            if (sib % 2 !== 0 || gap < 0.5) continue;
+            if (fast) {
+              if (isQuiet) ok = sib === 0 || (sib === 8 && tv >= 0.36);
+              else if (!isHot) ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.46);
+              else ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && (isBoss || tv >= 0.24)) || ((sib === 6 || sib === 14) && tv >= 0.78 && e >= 0.74 && (beat - last8thBeat) >= 4.0);
+            } else {
+              if (isQuiet) ok = sib === 0 || (sib === 8 && tv >= 0.28);
+              else if (!isHot) ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.32);
+              else ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && (isBoss || tv >= 0.18)) || (isOff8 && tv >= 0.68 && e >= 0.68 && (beat - last8thBeat) >= 4.0);
+            }
+            dbl = ok && !isQuiet && isBoss && sib === 0 && tv >= 0.62 && lv >= 0.48 && hv >= 0.42;
+            hvy = ok && sib % 4 === 0 && tv > 0.85;
+          } else if (dk === 'hard') {
+            if (sib % 2 !== 0 || gap < 0.5) { if (isOff8) consec8th = 0; continue; }
+            if (isQuiet) {
+              ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.34);
+              if (!ok && isOff8) consec8th = 0;
+            } else if (!isHot) {
+              if (sib === 0 || sib === 8) ok = true;
+              else if (sib === 4 || sib === 12) ok = tv >= 0.16;
+              else if (isOff8) { ok = tv >= (fast ? 0.62 : 0.52) && consec8th < 1; if (!ok) consec8th = 0; }
+            } else {
+              if (sib === 0 || sib === 8) ok = true;
+              else if (sib === 4 || sib === 12) ok = isBoss || tv >= 0.08;
+              else if (isOff8) { ok = tv >= (isBoss ? (fast ? 0.34 : 0.30) : (fast ? 0.44 : 0.38)) && consec8th < 2; if (!ok) consec8th = 0; }
+            }
+            if (ok) {
+              if (isOff8) consec8th++;
+              else if (gap >= 1.0) consec8th = 0;
+              dbl = !isQuiet && e >= 0.54 && sib % 4 === 0 && ((lv >= 0.48 && hv >= 0.42) || (isBoss && sib === 0 && tv >= 0.52));
+              hvy = sib % 4 === 0 && tv > 0.72;
+            }
           } else if (dk === 'master' && gap >= 0.24) {
             ok = (sib % 2 === 0 && (sib % 4 === 0 || tv > 0.22)) || (e > 0.68 && tv > 0.55);
             dbl = ok && e > 0.55 && lv > 0.42 && hv > 0.38;
@@ -1507,6 +1537,7 @@
           if (hvy) nObj.heavy = true;
           if (isBoss) nObj.bossShot = true;
           raw.push(nObj);
+          if (isOff8) last8thBeat = beat;
           lastBeat = beat;
         }
         charts[dk] = sanitizeChartNotes(raw);
