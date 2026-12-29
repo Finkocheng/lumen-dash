@@ -260,8 +260,79 @@
     .track-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      max-height: 274px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
+    .track-list::-webkit-scrollbar { width: 5px; }
+    .track-list::-webkit-scrollbar-thumb { background: rgba(142, 160, 200, 0.35); border-radius: 99px; }
+
+    .cat-bar {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .cat-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .cat-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .cat-btn.active {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .dur-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 214, 10, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 214, 10, 0.35);
+      font-family: "Inter", monospace;
+    }
+    .bpm-adj-btn {
+      border: 1px solid rgba(0, 255, 163, 0.4);
+      background: rgba(0, 255, 163, 0.12);
+      color: var(--emerald);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bpm-adj-btn:hover { background: rgba(0, 255, 163, 0.26); }
+    #dropOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 10, 24, 0.84);
+      border: 3px dashed var(--emerald);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    #dropOverlay.show { display: flex; }
+    .drop-msg {
+      text-align: center;
+      color: var(--emerald);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+    .drop-msg small { display: block; margin-top: 8px; font-size: 13px; color: #cfe9e2; font-weight: 600; }
 
     .track-item {
       display: flex;
@@ -619,9 +690,13 @@
           <!-- Left: 4-Tier Difficulty + 4 Anime Tracks -->
           <div class="section-box">
             <div class="section-title">
-              <span>选择难度与曲目（真音频采音 · 情绪递进）</span>
-              <button id="btnPreviewToggle" class="seg-btn active" style="padding:3px 9px;" type="button">🔊 试听开</button>
+              <span>选择难度与完整曲库（10 首全曲 + 本地导入）</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button id="btnImportLocal" class="seg-btn active" style="padding:3px 9px;background:rgba(0,255,163,0.18);color:var(--emerald);border:1px solid rgba(0,255,163,0.45);" type="button">📂 导入本地歌</button>
+                <button id="btnPreviewToggle" class="seg-btn active" style="padding:3px 9px;" type="button">🔊 试听开</button>
+              </div>
             </div>
+            <input id="localAudioInput" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac" style="display:none;" />
 
             <div class="diff-bar" id="diffGroup">
               <button class="diff-btn" data-diff="easy">萌新<small>EASY</small></button>
@@ -630,6 +705,14 @@
               <button class="diff-btn" data-diff="master">大触<small>MASTER</small></button>
             </div>
             <div id="diffDesc" class="diff-desc"></div>
+
+            <div class="cat-bar" id="catBar">
+              <button class="cat-btn active" data-cat="all" type="button">全部 (10)</button>
+              <button class="cat-btn" data-cat="vocal" type="button">二次元人声</button>
+              <button class="cat-btn" data-cat="cute" type="button">萌系·和风·像素</button>
+              <button class="cat-btn" data-cat="boss" type="button">赛博·硬核</button>
+              <button class="cat-btn" data-cat="local" type="button">本地导入</button>
+            </div>
 
             <div id="trackList" class="track-list"></div>
           </div>
@@ -721,14 +804,18 @@
         </div>
 
         <div class="action-bar">
-          <div style="font-size:12px;color:var(--muted);">
-            线性扳机 LT / RT 启用软件微动（≥12% 触发，≤5% 重置）；L3/R3 已屏蔽防转圈误触 · 音源：<a href="https://peritune.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">Music by PeriTune</a>（请勿单独提取再分发）。
+          <div style="font-size:11.5px;color:var(--muted);">
+            扳机 LT/RT 软件微动 · L3/R3 防误触 · 音源：<a href="https://maou.audio/" target="_blank" rel="noopener" style="color:var(--coral);text-decoration:none;">魔王魂</a> · <a href="https://peritune.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">PeriTune</a> · <a href="https://amachamusic.chagasi.com/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">甘茶の音楽工房</a>（请勿提取再分发）；可拖入本地歌曲离线游玩。
           </div>
           <div style="display:flex;gap:10px;">
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
           </div>
         </div>
       </div>
+    </div>
+
+    <div id="dropOverlay">
+      <div class="drop-msg">📂 松开即可导入本地音频<small>支持 MP3 / OGG / WAV / M4A · 浏览器端自动测 BPM、采音并生成 Boss 谱面</small></div>
     </div>
 
     <!-- Pause Overlay -->
@@ -912,7 +999,7 @@
     rumble: 80,
     offsetMs: 0,
     showEarlyLate: true,
-    selectedTrackId: 'sakuya'
+    selectedTrackId: 'shining_star'
   };
 
   function loadSettings() {
@@ -972,19 +1059,57 @@
   loadSettings();
 
   /* =========================================================================
-   * 3. 4 REAL ANIME / GAME BGM TRACKS (Music by PeriTune, Game Size MP3)
+   * 3. 10 FULL-LENGTH TRACKS (魔王魂 / PeriTune / 甘茶の音楽工房) + LOCAL IMPORT
    * ========================================================================= */
   const ANIME_SONGS = [
+    {
+      id: 'shining_star',
+      title: 'シャイニングスター · Shining Star',
+      artist: '魔王魂 (Vo.詩歩)',
+      genre: '二次元女声',
+      category: 'vocal',
+      durationLabel: '4:37',
+      subtitle: '158 BPM · 完整版 · 音乐：魔王魂 · 经典元气少女主唱代表曲',
+      bpm: 158,
+      firstBeatMs: 59.3,
+      totalBars: 181,
+      previewStartSec: 50.2,
+      bossName: '星耀歌姬 · SHINING CORE',
+      audioUrl: 'audio/shining_star.mp3',
+      sourceUrl: 'https://maou.audio/14_shining_star/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
+      theme: { bgTop: '#160926', bgMid: '#261442', accent: '#ff7eb6', accent2: '#ffd60a' }
+    },
+    {
+      id: 'burning_heart',
+      title: 'Burning Heart · 烈焰之心',
+      artist: '魔王魂 (Vo.KEI)',
+      genre: '燃系人声',
+      category: 'vocal',
+      durationLabel: '5:13',
+      subtitle: '142 BPM · 完整版 · 音乐：魔王魂 · 热血摇滚电子动漫 OP 感',
+      bpm: 142,
+      firstBeatMs: 478.0,
+      totalBars: 184,
+      previewStartSec: 88.4,
+      bossName: '烈焰心核 · BURNING TITAN',
+      audioUrl: 'audio/burning_heart.mp3',
+      sourceUrl: 'https://maou.audio/08_burning_heart/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.12' },
+      theme: { bgTop: '#1f0710', bgMid: '#360c1c', accent: '#ff3366', accent2: '#ff9f0a' }
+    },
     {
       id: 'sakuya',
       title: 'Sakuya · 樱花和风',
       artist: 'PeriTune',
       genre: '和风治愈',
-      subtitle: '102 BPM · Music by PeriTune · 樱落升温 → 樱花机甲降临',
+      category: 'cute',
+      durationLabel: '2:48',
+      subtitle: '102 BPM · 完整版 · Music by PeriTune · 古筝长笛萌新首推',
       bpm: 102,
-      firstBeatMs: 476.5,
-      totalBars: 28,
-      previewStartSec: 21.0,
+      firstBeatMs: 474.3,
+      totalBars: 70,
+      previewStartSec: 49.9,
       bossName: '樱花机甲 · SAKUYA CORE',
       audioUrl: 'audio/sakuya.mp3',
       sourceUrl: 'https://peritune.com/sakuya/',
@@ -996,11 +1121,13 @@
       title: 'Sweet · 甜美轻快',
       artist: 'PeriTune',
       genre: '萌系流行',
-      subtitle: '124 BPM · Music by PeriTune · 高能爆发 → 安静间奏 → 返场',
+      category: 'cute',
+      durationLabel: '3:12',
+      subtitle: '124 BPM · 完整版 · Music by PeriTune · 拨弦钟琴甜蜜起伏',
       bpm: 124,
-      firstBeatMs: 491.1,
-      totalBars: 32,
-      previewStartSec: 17.5,
+      firstBeatMs: 248.0,
+      totalBars: 98,
+      previewStartSec: 54.4,
       bossName: '糖霜棱镜 · SWEET PRISM',
       audioUrl: 'audio/sweet.mp3',
       sourceUrl: 'https://peritune.com/sweet/',
@@ -1008,19 +1135,75 @@
       theme: { bgTop: '#081128', bgMid: '#131d45', accent: '#00e5ff', accent2: '#b366ff' }
     },
     {
+      id: 'famipop3',
+      title: 'FamiPop 3 · 像素甜波',
+      artist: '甘茶の音楽工房',
+      genre: '8-bit 像素',
+      category: 'cute',
+      durationLabel: '2:14',
+      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 轻快萌系红白机电子',
+      bpm: 120,
+      firstBeatMs: 125.0,
+      totalBars: 66,
+      previewStartSec: 30.1,
+      bossName: '像素魔王 · FAMIPOP BIT',
+      audioUrl: 'audio/famipop3.mp3',
+      sourceUrl: 'https://amachamusic.chagasi.com/music_famipop3.html',
+      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.9' },
+      theme: { bgTop: '#0b1628', bgMid: '#15294a', accent: '#00ffa3', accent2: '#00e5ff' }
+    },
+    {
+      id: 'picopicodisco',
+      title: 'PicoPico Disco · 霓虹迪斯科',
+      artist: '甘茶の音楽工房',
+      genre: '复古电音',
+      category: 'cute',
+      durationLabel: '1:41',
+      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 俏皮跳动电子舞曲',
+      bpm: 120,
+      firstBeatMs: 571.9,
+      totalBars: 49,
+      previewStartSec: 36.6,
+      bossName: '霓虹迪斯科 · PICO DISCO',
+      audioUrl: 'audio/picopicodisco.mp3',
+      sourceUrl: 'https://amachamusic.chagasi.com/music_picopicodisco.html',
+      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.10' },
+      theme: { bgTop: '#160928', bgMid: '#2a124a', accent: '#ffd60a', accent2: '#ff3d81' }
+    },
+    {
+      id: 'spook',
+      title: 'Spook · 午夜魅影',
+      artist: 'PeriTune',
+      genre: '万圣哥特',
+      category: 'boss',
+      durationLabel: '2:13',
+      subtitle: '160 BPM · 完整版 · Music by PeriTune · 可爱诡谲快节奏律动',
+      bpm: 160,
+      firstBeatMs: 232.0,
+      totalBars: 88,
+      previewStartSec: 27.2,
+      bossName: '午夜魅影 · SPOOK PHANTOM',
+      audioUrl: 'audio/spook.mp3',
+      sourceUrl: 'https://peritune.com/spook/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.8', master: 'Lv.11' },
+      theme: { bgTop: '#120820', bgMid: '#25103d', accent: '#b366ff', accent2: '#ff9f0a' }
+    },
+    {
       id: 'irregular',
       title: 'Irregular · 赛博电音',
       artist: 'PeriTune',
       genre: '赛博燃曲',
-      subtitle: '165 BPM · Music by PeriTune · 暗流潜行 → 电音首爆 → 矩阵失控',
+      category: 'boss',
+      durationLabel: '6:39',
+      subtitle: '165 BPM · 完整版 · Music by PeriTune · 史诗长篇电子切分狂潮',
       bpm: 165,
-      firstBeatMs: 387.3,
-      totalBars: 40,
-      previewStartSec: 10.5,
+      firstBeatMs: 372.7,
+      totalBars: 273,
+      previewStartSec: 158.9,
       bossName: '失控矩阵 · IRREGULAR TITAN',
       audioUrl: 'audio/irregular.mp3',
       sourceUrl: 'https://peritune.com/irregular/',
-      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
       theme: { bgTop: '#1b0714', bgMid: '#2c0b22', accent: '#ff3366', accent2: '#ffd60a' }
     },
     {
@@ -1028,23 +1211,290 @@
       title: 'Rapid · 高速战斗',
       artist: 'PeriTune',
       genre: '高速 DnB',
-      subtitle: '170 BPM · Music by PeriTune · 极速碎拍 → 热量攀升 → 超频霸主',
+      category: 'boss',
+      durationLabel: '2:53',
+      subtitle: '170 BPM · 完整版 · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
       bpm: 170,
-      firstBeatMs: 603.5,
-      totalBars: 44,
-      previewStartSec: 12.0,
+      firstBeatMs: 88.2,
+      totalBars: 122,
+      previewStartSec: 48.1,
       bossName: '超频霸主 · RAPID OVERLORD',
       audioUrl: 'audio/rapid.mp3',
       sourceUrl: 'https://peritune.com/rapid/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
-      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#b366ff', accent2: '#ff2a85' }
+      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#00e5ff', accent2: '#ff2a85' }
+    },
+    {
+      id: 'havoc',
+      title: 'Havoc · 终焉裁决',
+      artist: 'PeriTune',
+      genre: '交响金属',
+      category: 'boss',
+      durationLabel: '3:43',
+      subtitle: '118/236 BPM · 完整版 · Music by PeriTune · 重型魔王战终极挑战',
+      bpm: 118,
+      firstBeatMs: 464.0,
+      totalBars: 108,
+      previewStartSec: 33.0,
+      bossName: '终焉裁决 · HAVOC EMPEROR',
+      audioUrl: 'audio/havoc.mp3',
+      sourceUrl: 'https://peritune.com/havoc/',
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
+      theme: { bgTop: '#1a060c', bgMid: '#300a16', accent: '#ff3366', accent2: '#ffd60a' }
     }
   ];
+
+  let activeCategory = 'all';
 
   if (!ANIME_SONGS.some(s => s.id === settings.selectedTrackId)) {
     settings.selectedTrackId = ANIME_SONGS[0].id;
     saveSettings();
   }
+
+  /* =========================================================================
+   * 3B. LOCAL AUDIO REAL-TIME ANALYZER (INFINITE CUSTOM SONG LIBRARY)
+   * ========================================================================= */
+  const LocalChartAnalyzer = {
+    fmtDur(sec) {
+      const s = Math.max(0, Math.round(sec));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    },
+
+    extractFrames(audioBuffer) {
+      const sr = audioBuffer.sampleRate;
+      const len = audioBuffer.length;
+      const ch0 = audioBuffer.getChannelData(0);
+      const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
+      const dec = Math.max(1, Math.round(sr / 11025));
+      const effSr = sr / dec;
+      const dsLen = Math.floor(len / dec);
+      const hop = Math.max(64, Math.floor(effSr * 0.023)); // ~23ms
+      const nFrames = Math.floor(dsLen / hop);
+
+      const lowE = new Float32Array(nFrames);
+      const highE = new Float32Array(nFrames);
+      const rmsE = new Float32Array(nFrames);
+
+      let lp = 0, hpPrevX = 0, hpY = 0;
+      const lpA = 0.14;
+      for (let f = 0; f < nFrames; f++) {
+        let sl = 0, sh = 0, st = 0;
+        const base = f * hop * dec;
+        for (let i = 0; i < hop; i++) {
+          const idx = base + i * dec;
+          const x = ch1 ? (ch0[idx] + ch1[idx]) * 0.5 : ch0[idx];
+          lp += lpA * (x - lp);
+          hpY = 0.72 * (hpY + x - hpPrevX);
+          hpPrevX = x;
+          sl += lp * lp;
+          sh += hpY * hpY;
+          st += x * x;
+        }
+        lowE[f] = Math.sqrt(sl / hop);
+        highE[f] = Math.sqrt(sh / hop);
+        rmsE[f] = Math.sqrt(st / hop);
+      }
+
+      const lowOn = new Float32Array(nFrames);
+      const highOn = new Float32Array(nFrames);
+      const totOn = new Float32Array(nFrames);
+      for (let i = 1; i < nFrames; i++) {
+        lowOn[i] = Math.max(0, lowE[i] - lowE[i - 1]);
+        highOn[i] = Math.max(0, highE[i] - highE[i - 1]);
+        totOn[i] = 0.58 * lowOn[i] + 0.42 * highOn[i];
+      }
+      return { effSr, hop, nFrames, frameMs: (hop / effSr) * 1000, lowOn, highOn, totOn, rmsE, durSec: audioBuffer.duration };
+    },
+
+    estimateBpm(frames) {
+      const { totOn, frameMs, nFrames } = frames;
+      const startF = Math.min(nFrames, Math.floor(2000 / frameMs));
+      const endF = Math.min(nFrames, startF + Math.floor(75000 / frameMs));
+      const segLen = Math.max(128, endF - startF);
+      let mean = 0;
+      for (let i = 0; i < segLen; i++) mean += totOn[startF + i];
+      mean /= segLen;
+
+      let bestBpm = 128, bestScore = -1;
+      for (let bpm = 86; bpm <= 184; bpm += 1) {
+        const lag1 = Math.round((60000 / bpm) / frameMs);
+        const lag2 = lag1 * 2;
+        if (lag2 >= segLen) continue;
+        let s1 = 0, s2 = 0, cnt = segLen - lag2;
+        for (let i = 0; i < cnt; i++) {
+          const v = totOn[startF + i] - mean;
+          s1 += v * (totOn[startF + i + lag1] - mean);
+          s2 += v * (totOn[startF + i + lag2] - mean);
+        }
+        const score = s1 + 0.45 * s2;
+        if (score > bestScore) { bestScore = score; bestBpm = bpm; }
+      }
+      return bestBpm;
+    },
+
+    buildFromBuffer(name, audioUrl, audioBuffer, forcedBpm = null, existingId = null) {
+      const frames = this.extractFrames(audioBuffer);
+      const bpm = forcedBpm ? Math.max(60, Math.min(240, Math.round(forcedBpm * 10) / 10)) : this.estimateBpm(frames);
+      const beatMs = 60000 / bpm;
+      const barMs = beatMs * 4;
+
+      // Phase alignment
+      let bestPh = 0, bestPhScore = -1;
+      for (let k = 0; k < 48; k++) {
+        const ph = (k / 48) * beatMs;
+        let sc = 0;
+        for (let t = ph; t < frames.durSec * 1000 - 500; t += beatMs) {
+          const fi = Math.min(frames.nFrames - 1, Math.floor(t / frames.frameMs));
+          sc += frames.totOn[fi];
+        }
+        if (sc > bestPhScore) { bestPhScore = sc; bestPh = ph; }
+      }
+      const firstBeatMs = Math.round(bestPh * 10) / 10;
+      const totalBars = Math.max(16, Math.floor((frames.durSec * 1000 - firstBeatMs - 600) / barMs));
+
+      // Normalize 16th-step grids
+      const totalSteps = totalBars * 16;
+      const lowG = new Float32Array(totalSteps);
+      const highG = new Float32Array(totalSteps);
+      const totG = new Float32Array(totalSteps);
+      const rmsG = new Float32Array(totalSteps);
+      let maxT = 1e-6, maxL = 1e-6, maxH = 1e-6;
+      for (let s = 0; s < totalSteps; s++) {
+        const fi = Math.min(frames.nFrames - 1, Math.max(0, Math.round((firstBeatMs + s * (beatMs / 4)) / frames.frameMs)));
+        lowG[s] = frames.lowOn[fi];
+        highG[s] = frames.highOn[fi];
+        totG[s] = frames.totOn[fi];
+        rmsG[s] = frames.rmsE[fi];
+        if (lowG[s] > maxL) maxL = lowG[s];
+        if (highG[s] > maxH) maxH = highG[s];
+        if (totG[s] > maxT) maxT = totG[s];
+      }
+      for (let s = 0; s < totalSteps; s++) {
+        lowG[s] = Math.min(2, lowG[s] / (maxL * 0.48));
+        highG[s] = Math.min(2, highG[s] / (maxH * 0.48));
+        totG[s] = Math.min(2, totG[s] / (maxT * 0.48));
+      }
+
+      const barE = [];
+      let minB = 1e9, maxB = 0;
+      for (let b = 0; b < totalBars; b++) {
+        let sum = 0;
+        for (let k = 0; k < 16; k++) sum += rmsG[b * 16 + k];
+        const v = sum / 16;
+        barE.push(v);
+        if (v < minB) minB = v;
+        if (v > maxB) maxB = v;
+      }
+      const normB = barE.map(v => (v - minB) / Math.max(1e-6, maxB - minB));
+      const emotionCurve = normB.map((_, i) => {
+        const v0 = normB[Math.max(0, i - 1)], v1 = normB[i], v2 = normB[Math.min(totalBars - 1, i + 1)];
+        return Math.round(Math.max(0.1, Math.min(1, 0.22 * v0 + 0.56 * v1 + 0.22 * v2)) * 1000) / 1000;
+      });
+
+      const bossLen = Math.max(10, Math.min(20, Math.round(30000 / barMs)));
+      const s0 = Math.max(6, Math.floor(totalBars * 0.35));
+      const s1 = Math.min(totalBars - 4, Math.floor(totalBars * 0.88));
+      let bossStart = Math.max(6, Math.floor(totalBars * 0.45)), bestSum = -1;
+      for (let i = s0; i <= Math.max(s0, s1 - bossLen); i++) {
+        let sum = 0;
+        for (let k = 0; k < Math.min(bossLen, totalBars - i); k++) sum += emotionCurve[i + k];
+        if (sum > bestSum) { bestSum = sum; bossStart = i; }
+      }
+      const bossEnd = Math.min(totalBars - 3, bossStart + bossLen);
+      const bossWarn = Math.max(4, bossStart - 2);
+      const bossPre = Math.max(2, bossWarn - 3);
+
+      let prevBar = Math.max(2, Math.floor(totalBars * 0.2));
+      let prevMax = -1;
+      for (let i = Math.floor(totalBars * 0.15); i < Math.floor(totalBars * 0.55); i++) {
+        if (emotionCurve[i] > prevMax) { prevMax = emotionCurve[i]; prevBar = i; }
+      }
+      const previewStartSec = Math.max(0, Math.min(frames.durSec - 16, (firstBeatMs + prevBar * barMs) / 1000));
+
+      const sections = [
+        { startBar: 0, endBar: Math.min(6, bossPre), key: 'intro', label: '序章 · 启程', baseMood: 0.24 },
+        { startBar: Math.min(6, bossPre), endBar: bossPre, key: 'drop1', label: '副歌 · 热度攀升', baseMood: 0.65 },
+        { startBar: bossPre, endBar: bossWarn, key: 'buildup', label: '蓄力 · 压迫逼近', baseMood: 0.72 },
+        { startBar: bossWarn, endBar: bossStart, key: 'warning', label: '警戒 · 魔王临近', baseMood: 0.85 },
+        { startBar: bossStart, endBar: bossEnd, key: 'climax', label: '高潮 · 魔王降临', baseMood: 0.96 },
+        { startBar: bossEnd, endBar: totalBars, key: 'outro', label: '尾声 · 收束', baseMood: 0.34 }
+      ].filter(s => s.endBar > s.startBar);
+
+      const charts = {};
+      for (const dk of ['easy', 'normal', 'hard', 'master']) {
+        const raw = [];
+        const guard = [];
+        if (dk !== 'easy') {
+          const spinBar = Math.max(bossStart + 2, bossEnd - 2);
+          raw.push({ beat: spinBar * 4, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: dk === 'normal' ? 2.5 : (dk === 'hard' ? 4.0 : 5.5) });
+          guard.push([spinBar - 0.25, spinBar + 1.5]);
+          const mashBar = bossStart + Math.max(1.5, (bossEnd - bossStart) * 0.3);
+          raw.push({ beat: mashBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: dk === 'normal' ? 7 : (dk === 'hard' ? 11 : 15) });
+          guard.push([mashBar - 0.25, mashBar + 1.25]);
+        }
+        const heartBeat = Math.max(4, bossWarn - 2) * 4 + 2;
+        raw.push({ beat: heartBeat, lane: 0, type: 'heart' });
+        for (let sb = 5; sb < totalBars - 3; sb += (dk === 'easy' ? 14 : 10)) {
+          if (!guard.some(g => sb >= g[0] && sb <= g[1]) && Math.abs(sb * 4 + 1 - heartBeat) > 3) {
+            raw.push({ beat: sb * 4 + 1, lane: (sb % 2), type: 'stick_target' });
+          }
+        }
+        let lastBeat = -99, prevLane = 1;
+        for (let s = 16; s < (totalBars - 1) * 16; s++) {
+          const beat = s * 0.25, bf = s / 16, sib = s % 16;
+          if (guard.some(g => bf >= g[0] && bf <= g[1])) continue;
+          const e = emotionCurve[Math.min(totalBars - 1, Math.floor(bf))];
+          const tv = totG[s], lv = lowG[s], hv = highG[s];
+          const gap = beat - lastBeat;
+          let ok = false, dbl = false, hvy = false;
+          if (dk === 'easy' && sib % 4 === 0 && gap >= (e > 0.65 ? 1 : 2)) ok = sib === 0 || tv > 0.25;
+          else if (dk === 'normal' && sib % 2 === 0 && gap >= 0.5) { ok = sib % 4 === 0 || tv > 0.42; dbl = ok && sib === 0 && e > 0.6 && tv > 0.55; hvy = ok && tv > 0.85; }
+          else if (dk === 'hard' && sib % 2 === 0 && gap >= 0.5) { ok = sib % 4 === 0 || tv > 0.28 || (bf >= bossStart && bf <= bossEnd); dbl = ok && e > 0.55 && lv > 0.45 && hv > 0.4; hvy = ok && tv > 0.72; }
+          else if (dk === 'master' && gap >= 0.24) { ok = (sib % 2 === 0 && (sib % 4 === 0 || tv > 0.22)) || (e > 0.68 && tv > 0.55); dbl = ok && e > 0.55 && lv > 0.42 && hv > 0.38; hvy = ok && tv > 0.64; }
+          if (!ok) continue;
+          const lane = dbl ? 2 : (lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane));
+          const nObj = { beat, lane, type: dbl ? 'double' : 'normal' };
+          if (hvy) nObj.heavy = true;
+          if (bf >= bossStart && bf <= bossEnd) nObj.bossShot = true;
+          raw.push(nObj);
+          lastBeat = beat;
+          if (!dbl) prevLane = lane;
+        }
+        charts[dk] = sanitizeChartNotes(raw);
+      }
+
+      const id = existingId || `local_${Date.now()}`;
+      const cleanName = name.replace(/\.[^.]+$/, '').slice(0, 32);
+      const songObj = {
+        id,
+        title: `♪ ${cleanName}`,
+        artist: '本地音频',
+        genre: '自定义',
+        category: 'local',
+        isCustom: true,
+        durationLabel: this.fmtDur(frames.durSec),
+        subtitle: `${bpm} BPM · 完整版 ${this.fmtDur(frames.durSec)} · 浏览器实时采音`,
+        bpm,
+        firstBeatMs,
+        totalBars,
+        previewStartSec,
+        bossName: '自定义核心 · LOCAL TITAN',
+        audioUrl,
+        sourceUrl: '',
+        levels: { easy: 'Lv.?', normal: 'Lv.?', hard: 'Lv.?', master: 'Lv.?' },
+        theme: { bgTop: '#071b1e', bgMid: '#0f2c36', accent: '#00ffa3', accent2: '#00e5ff' }
+      };
+
+      window.LUMEN_CHARTS = window.LUMEN_CHARTS || {};
+      window.LUMEN_CHARTS[id] = {
+        id, bpm, durationSec: frames.durSec, durationLabel: songObj.durationLabel,
+        firstBeatMs, totalBars, previewStartSec, bossName: songObj.bossName,
+        bossPreBar: bossPre, bossWarnBar: bossWarn, bossStartBar: bossStart, bossEndBar: bossEnd,
+        sections, emotionCurve, charts
+      };
+      return songObj;
+    }
+  };
 
   /* =========================================================================
    * 4. WEB AUDIO ENGINE (ANALYSER + BAKED PERCUSSION SFX + PREVIEW LOOP)
@@ -4035,7 +4485,18 @@
       ctx.fillStyle = '#eef4ff';
       ctx.font = '800 14.5px "Inter", "PingFang SC", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${j.label}判定`, 22, 30);
+      const totalSongMs = eng.track.totalBeats * (60000 / Math.max(60, eng.track.bpm));
+      const curSec = Math.max(0, Math.floor(eng.songTimeMs / 1000));
+      const totSec = Math.max(1, Math.floor(totalSongMs / 1000));
+      const fmtT = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      const prog = Math.max(0, Math.min(1, eng.songTimeMs / Math.max(1, totalSongMs)));
+      // Full-song slim top progress line
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(0, 0, w, 3);
+      ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : '#00e5ff';
+      ctx.fillRect(0, 0, w * prog, 3);
+      ctx.fillStyle = '#eef4ff';
+      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${fmtT(curSec)} / ${fmtT(totSec)}`, 22, 30);
 
       const barW = 210;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -4356,6 +4817,10 @@
     sfxVal: document.getElementById('sfxVal'),
     sfxPackGroup: document.getElementById('sfxPackGroup'),
     btnPreviewToggle: document.getElementById('btnPreviewToggle'),
+    btnImportLocal: document.getElementById('btnImportLocal'),
+    localAudioInput: document.getElementById('localAudioInput'),
+    catBar: document.getElementById('catBar'),
+    dropOverlay: document.getElementById('dropOverlay'),
     rumbleRange: document.getElementById('rumbleRange'),
     rumbleVal: document.getElementById('rumbleVal'),
     offsetRange: document.getElementById('offsetRange'),
@@ -4409,12 +4874,30 @@
     el.diffDesc.textContent = tier.desc;
     el.diffDesc.style.borderLeftColor = tier.color;
 
+    el.catBar.querySelectorAll('.cat-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === activeCategory);
+      if (b.dataset.cat === 'all') b.textContent = `全部 (${ANIME_SONGS.length})`;
+      if (b.dataset.cat === 'local') {
+        const lc = ANIME_SONGS.filter(s => s.isCustom).length;
+        b.textContent = lc > 0 ? `本地导入 (${lc})` : '本地导入';
+      }
+    });
+
     el.trackList.innerHTML = '';
-    for (const song of ANIME_SONGS) {
+    const filtered = activeCategory === 'all'
+      ? ANIME_SONGS
+      : ANIME_SONGS.filter(s => s.category === activeCategory);
+
+    if (filtered.length === 0) {
+      el.trackList.innerHTML = `<div style="padding:26px 14px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed rgba(255,255,255,0.14);border-radius:12px;">点击右上「📂 导入本地歌」或直接将 MP3 / OGG / WAV 拖入页面任意位置，自动测 BPM 并生成 Boss 谱面。</div>`;
+      return;
+    }
+
+    for (const song of filtered) {
       const div = document.createElement('div');
       const isSel = settings.selectedTrackId === song.id;
       const isPrev = audio.previewSongId === song.id && !settings.previewMute;
-      const rec = getRecord(song.id, dk);
+      const rec = !song.isCustom ? getRecord(song.id, dk) : null;
       div.className = 'track-item' + (isSel ? ' selected' : '');
       div.style.borderLeftColor = song.theme.accent;
       let recHtml = '';
@@ -4424,10 +4907,15 @@
         recHtml = `<div class="track-rec-row">
           <span class="rec-badge ${badgeCls}">${rec.bestGrade} ${rec.bestAcc.toFixed(1)}%${tagTxt ? ' · ' + tagTxt : ''}</span>
         </div>`;
+      } else if (song.isCustom) {
+        recHtml = `<div class="track-rec-row">
+          <button class="bpm-adj-btn" data-adj="0.5" type="button">÷2</button>
+          <button class="bpm-adj-btn" data-adj="2" type="button">×2</button>
+        </div>`;
       }
       div.innerHTML = `
         <div class="track-meta">
-          <h4>${song.title} <span class="genre-pill">${song.genre}</span>${isPrev ? '<span class="preview-pill">♪ 试听中</span>' : ''}</h4>
+          <h4>${song.title} <span class="genre-pill">${song.genre}</span><span class="dur-pill">${song.durationLabel || ''}</span>${isPrev ? '<span class="preview-pill">♪ 试听中</span>' : ''}</h4>
           <span class="sub">${song.subtitle}</span>
         </div>
         <div class="track-right">
@@ -4435,6 +4923,20 @@
           ${recHtml}
         </div>
       `;
+      div.querySelectorAll('.bpm-adj-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const mult = Number(btn.dataset.adj);
+          const buf = audio.bufferCache.get(song.audioUrl);
+          if (!buf) return;
+          const nextBpm = Math.max(60, Math.min(240, song.bpm * mult));
+          const updated = LocalChartAnalyzer.buildFromBuffer(song.title.replace(/^♪\s*/, ''), song.audioUrl, buf, nextBpm, song.id);
+          const idx = ANIME_SONGS.findIndex(s => s.id === song.id);
+          if (idx >= 0) ANIME_SONGS[idx] = updated;
+          settings.selectedTrackId = updated.id;
+          renderTrackList();
+        });
+      });
       div.addEventListener('click', () => {
         settings.selectedTrackId = song.id;
         saveSettings();
@@ -4546,7 +5048,8 @@
     else if (acc >= 72) grade = 'B';
 
     let isNewBest = false;
-    if (!eng.track.isTutorial && eng.track.songId) {
+    const isCustomTrack = !!(eng.track.songSpec && eng.track.songSpec.isCustom);
+    if (!eng.track.isTutorial && !isCustomTrack && eng.track.songId) {
       isNewBest = saveRecord(eng.track.songId, eng.track.diffKey, {
         score: eng.score, acc, grade, isFC, isAP
       });
@@ -4695,6 +5198,65 @@
     settings.offsetMs = Number(el.offsetRange.value);
     saveSettings();
     syncSettingsUI();
+  });
+
+  el.catBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    activeCategory = btn.dataset.cat;
+    renderTrackList();
+  });
+
+  async function handleLocalAudioFile(file) {
+    if (!file) return;
+    const prevTxt = el.btnImportLocal.textContent;
+    el.btnImportLocal.disabled = true;
+    el.btnImportLocal.textContent = '解析音轨中...';
+    try {
+      audio.ensureContext();
+      const arr = await file.arrayBuffer();
+      const buf = await audio.ctx.decodeAudioData(arr);
+      const urlKey = `local_blob_${Date.now()}`;
+      audio.bufferCache.set(urlKey, buf);
+      const songObj = LocalChartAnalyzer.buildFromBuffer(file.name, urlKey, buf);
+      ANIME_SONGS.unshift(songObj);
+      settings.selectedTrackId = songObj.id;
+      activeCategory = 'all';
+      renderTrackList();
+      audio.playPreview(songObj);
+    } catch (err) {
+      console.error(err);
+      alert(`无法解析音频文件「${file.name}」：${err.message || err}`);
+    } finally {
+      el.btnImportLocal.disabled = false;
+      el.btnImportLocal.textContent = prevTxt;
+      el.localAudioInput.value = '';
+    }
+  }
+
+  el.btnImportLocal.addEventListener('click', () => el.localAudioInput.click());
+  el.localAudioInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) handleLocalAudioFile(file);
+  });
+
+  let dragDepth = 0;
+  window.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dragDepth++;
+    el.dropOverlay.classList.add('show');
+  });
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('dragleave', () => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) el.dropOverlay.classList.remove('show');
+  });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragDepth = 0;
+    el.dropOverlay.classList.remove('show');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleLocalAudioFile(file);
   });
 
   el.btnStartTutorial.addEventListener('click', () => launchTrack(buildTutorialTrack()));
