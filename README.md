@@ -6,16 +6,22 @@
 
 ---
 
-## 曲库与 4 档难度（v5 PeriTune 实录真曲库 · Game Size）
+## 曲库与 4 档难度（v6 情绪递进采音谱面 + Boss 降临高潮）
 
-已替换为 **4 首真实录制、免费可商用的日系免费曲库 PeriTune** 音轨（裁剪为约 60~68 秒 Game Size，统一响度 `-14 LUFS`，128kbps 44.1kHz MP3，总计约 3.9 MB），采用 `AudioContext.decodeAudioData` 精准对齐首拍相位播放：
+基于 **4 首真实录制、免费可商用的日系免费曲库 PeriTune** 音轨（约 60~68 秒 Game Size，统一响度 `-14 LUFS`，128kbps 44.1kHz MP3，总计约 3.9 MB），配合离线频谱分析生成的 **`charts.js`（16 张专属采音谱面 + 逐小节情绪曲线 `emotionCurve` + 乐段表 `sections`）**：
 
-| 曲目 | 风格 | BPM | 时长 | 作者 / 来源 | 萌新 (Easy) | 进阶 (Normal) | 高手 (Hard) | 大触 (Master) |
+| 曲目 | 风格 | BPM | 时长 | Boss 形态 | 萌新 (Easy) | 进阶 (Normal) | 高手 (Hard) | 大触 (Master) |
 | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Sakuya · 樱花和风** | 和风治愈 | 102 | 67.6s | [PeriTune](https://peritune.com/sakuya/) | Lv.1 | Lv.3 | Lv.6 | Lv.9 |
-| **Sweet · 甜美轻快** | 萌系流行 | 124 | 63.4s | [PeriTune](https://peritune.com/sweet/) | Lv.2 | Lv.5 | Lv.8 | Lv.10 |
-| **Irregular · 赛博电音** | 赛博燃曲 | 165 | 59.8s | [PeriTune](https://peritune.com/irregular/) | Lv.3 | Lv.6 | Lv.9 | Lv.11 |
-| **Rapid · 高速战斗** | 高速 DnB | 170 | 63.8s | [PeriTune](https://peritune.com/rapid/) | Lv.4 | Lv.7 | Lv.10 | Lv.12 |
+| **Sakuya · 樱花和风** | 和风治愈 | 102 | 67.6s | 樱花机甲 · SAKUYA CORE | Lv.1 | Lv.3 | Lv.6 | Lv.9 |
+| **Sweet · 甜美轻快** | 萌系流行 | 124 | 63.4s | 糖霜棱镜 · SWEET PRISM | Lv.2 | Lv.5 | Lv.8 | Lv.10 |
+| **Irregular · 赛博电音** | 赛博燃曲 | 165 | 59.8s | 失控矩阵 · IRREGULAR TITAN | Lv.3 | Lv.6 | Lv.9 | Lv.11 |
+| **Rapid · 高速战斗** | 高速 DnB | 170 | 63.8s | 超频霸主 · RAPID OVERLORD | Lv.4 | Lv.7 | Lv.10 | Lv.12 |
+
+### v6 核心升级（对标 Muse Dash 爽感）
+- **随音乐情绪层层递进**：离线 `emotionCurve` 融合实时 `AnalyserNode` 能量驱动舞台色温、网格滚屏速度、水平霓虹速度线与情绪阶段胶囊（`序章 → 升温 → 警戒 → 魔王降临 → 呼吸间奏 → 终章返场`）。
+- **5 态 Boss 降临高潮演出**：远景漩涡蓄力（`pre_buildup`）→ 红金斜纹警戒（`warning`）→ 右侧机械核心降临并发射弹幕光束 / 玩家击中反击射线（`active`）→ 终结双摇杆爆破奖励 `+2000`（`defeated`）。
+- **真频谱 & 打击乐采样音效**：底部 36 根霓虹频谱柱 + 峰值帽由真实音频频段驱动；内置离线预烘焙 2 套打击音效包（**清脆鼓乐 / 赛博斩击**）及双轨分层音符造型、月牙斩击光弧、燃烧弹跳 Combo、濒死红框预警。
+- **完整游玩闭环**：大厅副歌 16 秒循环试听（带静音开关与竞态防叠音）、独立滚屏流速（`0.7×~1.6×`）、BGM / SFX 双音量条、本地战绩存档（最佳评级 + `FC` / `AP` / `NEW BEST!` 徽章）。
 
 > **音源授权声明**：本仓库 `audio/` 内音轨版权归 **PeriTune**（[https://peritune.com/](https://peritune.com/)）所有，按官方授权免费用于游戏内置游玩；**请勿单独提取或作为素材包二次分发**。
 
