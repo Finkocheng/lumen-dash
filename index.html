@@ -644,6 +644,83 @@
     .stat-cell .k { font-size: 11px; color: var(--muted); }
     .stat-cell .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
 
+    .gp-focus {
+      outline: none !important;
+      box-shadow: 0 0 0 2px var(--cyan), 0 0 14px rgba(0, 229, 255, 0.58) !important;
+    }
+
+    .assist-btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .assist-btns .seg-btn {
+      padding: 3px 6px;
+      font-size: 10.5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .assist-btns .seg-btn.active {
+      border-color: rgba(0, 255, 163, 0.48);
+    }
+
+    .mode-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .mode-group .seg-btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .vs-result-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, rgba(0, 229, 255, 0.11), rgba(179, 102, 255, 0.08) 50%, rgba(255, 61, 129, 0.12));
+      border: 1px solid rgba(255, 214, 10, 0.34);
+    }
+
+    .vs-result-banner.hidden { display: none; }
+
+    .vs-winner-head {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .vs-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .vs-col {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(4, 7, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .vs-col.p1 { border-color: rgba(0, 229, 255, 0.45); }
+    .vs-col.p2 { border-color: rgba(255, 61, 129, 0.45); }
+    .vs-col h4 { margin: 0 0 4px; font-size: 13.5px; }
+
     canvas#telemetryCanvas {
       width: 100%;
       height: 156px;
@@ -735,10 +812,12 @@
             </div>
 
             <div class="setting-row">
-              <span>辅助护栏</span>
-              <div style="display:flex;gap:5px;">
-                <button id="btnNoFail" class="seg-btn active" type="button" style="border:1px solid rgba(0,255,163,0.4);">🛡 不死畅玩</button>
-                <button id="btnOneButton" class="seg-btn" type="button" style="border:1px solid rgba(255,255,255,0.16);">✨ 单键轻松</button>
+              <span>辅助与大招</span>
+              <div class="assist-btns">
+                <button id="btnNoFail" class="seg-btn active" type="button">🛡 不死</button>
+                <button id="btnOneButton" class="seg-btn" type="button">✨ 单键</button>
+                <button id="btnManualFever" class="seg-btn" type="button">🔥 手动大招</button>
+                <button id="btnBeatRumble" class="seg-btn active" type="button">💓 重拍微震</button>
               </div>
             </div>
 
@@ -790,6 +869,7 @@
               <div class="seg-group" id="sfxPackGroup">
                 <button class="seg-btn" data-pack="percussion" type="button">清脆鼓乐</button>
                 <button class="seg-btn" data-pack="cyber" type="button">赛博斩击</button>
+                <button class="seg-btn" data-pack="anime_clap" type="button">二次元铃鼓</button>
               </div>
             </div>
 
@@ -822,10 +902,15 @@
         </div>
 
         <div class="action-bar">
-          <div style="font-size:11.5px;color:var(--muted);">
-            扳机 LT/RT 软件微动 · L3/R3 防误触 · 音源：<a href="https://maou.audio/" target="_blank" rel="noopener" style="color:var(--coral);text-decoration:none;">魔王魂</a> · <a href="https://peritune.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">PeriTune</a> · <a href="https://amachamusic.chagasi.com/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">甘茶の音楽工房</a>（请勿提取再分发）；可拖入本地歌曲离线游玩。
+          <div style="font-size:11px;color:var(--muted);line-height:1.45;">
+            🎮 十字键选歌 · LB/RB 分类 · LT/RT 难度 · A 开打 · Y 试听 · X 切模式 | 音源：<a href="https://maou.audio/" target="_blank" rel="noopener" style="color:var(--coral);text-decoration:none;">魔王魂</a> · <a href="https://peritune.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">PeriTune</a> · <a href="https://amachamusic.chagasi.com/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">甘茶の音楽工房</a>（请勿提取再分发）
           </div>
-          <div style="display:flex;gap:10px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="mode-group" id="playModeGroup">
+              <button class="seg-btn active" data-pmode="solo" type="button">单人</button>
+              <button class="seg-btn" data-pmode="coop" type="button">👥 合奏</button>
+              <button class="seg-btn" data-pmode="versus" type="button">⚔ PK</button>
+            </div>
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
           </div>
         </div>
@@ -880,6 +965,11 @@
           <div id="resGrade" class="grade-big">S</div>
         </div>
 
+        <div id="vsResultBanner" class="vs-result-banner hidden">
+          <div id="vsWinnerHead" class="vs-winner-head">🏆 1P WIN!</div>
+          <div id="vsResultGrid" class="vs-result-grid"></div>
+        </div>
+
         <div class="result-grid">
           <div class="section-box">
             <div class="section-title"><span>演奏结算</span><span id="resAccBig" style="color:var(--cyan);">98.5%</span></div>
@@ -931,7 +1021,7 @@
       en: 'EASY',
       color: '#00ffa3',
       scrollSpeed: 0.30,
-      desc: '萌新档：舒适慢速 · 按绝对时间 ≥740ms 留白 + 成组同轨，无双押/连打/转圈压力，点头就能爽过！'
+      desc: '萌新档：舒适慢速 · 4/4 乐句纯强拍（0 弱拍/反拍）+ 成组同轨 + 波浪冲浪与 Boss 终结连打，点头就能爽过！'
     },
     normal: {
       key: 'normal',
@@ -939,7 +1029,7 @@
       en: 'NORMAL',
       color: '#00e5ff',
       scrollSpeed: 0.39,
-      desc: '进阶档：轻松适中 · 间距 ≥480ms、温和同轨分组与少量双押，低门槛体验连打（5次）与 2 圈旋涡。'
+      desc: '进阶档：轻松适中 · 整拍骨架为主、温和同轨分组与少量双押，含波浪冲浪、连打（5次）与 2 圈终结旋涡。'
     },
     hard: {
       key: 'hard',
@@ -947,7 +1037,7 @@
       en: 'HARD',
       color: '#ffd60a',
       scrollSpeed: 0.49,
-      desc: '高手档：爽快节奏 · 物理间距 ≥255ms 防乱手，丰富双轨交替、连打（9次）与 3.2 圈双摇杆旋涡。'
+      desc: '高手档：爽快节奏 · 4 拍正拍全覆盖 + 限连 8 分半拍燃流，丰富双轨交替、连打（9次）与 3.2 圈终结旋涡。'
     },
     master: {
       key: 'master',
@@ -1017,6 +1107,9 @@
     previewMute: false,
     noFail: true,
     oneButton: false,
+    manualFever: false,
+    beatRumble: true,
+    playMode: 'solo',
     playbackRate: 1.0,
     rumble: 80,
     offsetMs: 0,
@@ -1030,13 +1123,16 @@
       if (raw) Object.assign(settings, JSON.parse(raw));
       if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'casual';
       if (!DIFF_TIERS[settings.diff]) settings.diff = 'easy';
-      if (settings.sfxPack !== 'percussion' && settings.sfxPack !== 'cyber') settings.sfxPack = 'percussion';
+      if (!['percussion', 'cyber', 'anime_clap'].includes(settings.sfxPack)) settings.sfxPack = 'percussion';
+      if (!['solo', 'coop', 'versus'].includes(settings.playMode)) settings.playMode = 'solo';
       settings.speedMult = Math.max(0.7, Math.min(1.6, Number(settings.speedMult) || 1.0));
       settings.bgmVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.bgmVol)) ? Number(settings.bgmVol) : 80));
       settings.sfxVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.sfxVol)) ? Number(settings.sfxVol) : 85));
       settings.previewMute = !!settings.previewMute;
       settings.noFail = settings.noFail !== false;
       settings.oneButton = !!settings.oneButton;
+      settings.manualFever = !!settings.manualFever;
+      settings.beatRumble = settings.beatRumble !== false;
       const r = Number(settings.playbackRate);
       settings.playbackRate = (r === 0.8 || r === 0.9 || r === 1.0) ? r : 1.0;
     } catch (_) {}
@@ -1101,6 +1197,7 @@
       totalBars: 181,
       previewStartSec: 50.2,
       bossName: '星耀歌姬 · SHINING CORE',
+      bossPattern: 'petal',
       audioUrl: 'audio/shining_star.mp3',
       sourceUrl: 'https://maou.audio/14_shining_star/',
       levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
@@ -1119,6 +1216,7 @@
       totalBars: 184,
       previewStartSec: 88.4,
       bossName: '烈焰心核 · BURNING TITAN',
+      bossPattern: 'barrage',
       audioUrl: 'audio/burning_heart.mp3',
       sourceUrl: 'https://maou.audio/08_burning_heart/',
       levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.12' },
@@ -1137,6 +1235,7 @@
       totalBars: 70,
       previewStartSec: 49.9,
       bossName: '樱花机甲 · SAKUYA CORE',
+      bossPattern: 'petal',
       audioUrl: 'audio/sakuya.mp3',
       sourceUrl: 'https://peritune.com/sakuya/',
       levels: { easy: 'Lv.1', normal: 'Lv.3', hard: 'Lv.6', master: 'Lv.9' },
@@ -1155,6 +1254,7 @@
       totalBars: 98,
       previewStartSec: 54.4,
       bossName: '糖霜棱镜 · SWEET PRISM',
+      bossPattern: 'petal',
       audioUrl: 'audio/sweet.mp3',
       sourceUrl: 'https://peritune.com/sweet/',
       levels: { easy: 'Lv.2', normal: 'Lv.5', hard: 'Lv.8', master: 'Lv.10' },
@@ -1173,6 +1273,7 @@
       totalBars: 66,
       previewStartSec: 30.1,
       bossName: '像素魔王 · FAMIPOP BIT',
+      bossPattern: 'phantom',
       audioUrl: 'audio/famipop3.mp3',
       sourceUrl: 'https://amachamusic.chagasi.com/music_famipop3.html',
       levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.9' },
@@ -1191,6 +1292,7 @@
       totalBars: 49,
       previewStartSec: 36.6,
       bossName: '霓虹迪斯科 · PICO DISCO',
+      bossPattern: 'phantom',
       audioUrl: 'audio/picopicodisco.mp3',
       sourceUrl: 'https://amachamusic.chagasi.com/music_picopicodisco.html',
       levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.10' },
@@ -1209,6 +1311,7 @@
       totalBars: 88,
       previewStartSec: 27.2,
       bossName: '午夜魅影 · SPOOK PHANTOM',
+      bossPattern: 'phantom',
       audioUrl: 'audio/spook.mp3',
       sourceUrl: 'https://peritune.com/spook/',
       levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.8', master: 'Lv.11' },
@@ -1227,6 +1330,7 @@
       totalBars: 273,
       previewStartSec: 158.8,
       bossName: '失控矩阵 · IRREGULAR TITAN',
+      bossPattern: 'barrage',
       audioUrl: 'audio/irregular.mp3',
       sourceUrl: 'https://peritune.com/irregular/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
@@ -1245,6 +1349,7 @@
       totalBars: 122,
       previewStartSec: 48.1,
       bossName: '超频霸主 · RAPID OVERLORD',
+      bossPattern: 'barrage',
       audioUrl: 'audio/rapid.mp3',
       sourceUrl: 'https://peritune.com/rapid/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
@@ -1263,6 +1368,7 @@
       totalBars: 109,
       previewStartSec: 67.2,
       bossName: '终焉裁决 · HAVOC EMPEROR',
+      bossPattern: 'barrage',
       audioUrl: 'audio/havoc.mp3',
       sourceUrl: 'https://peritune.com/havoc/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
@@ -1450,13 +1556,26 @@
       for (const dk of ['easy', 'normal', 'hard', 'master']) {
         const raw = [];
         const guard = [];
-        if (dk !== 'easy') {
+        if (dk === 'easy') {
+          const finBar = Math.max(bossStart + 1, bossEnd - 2);
+          raw.push({ beat: finBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: 5, isBossFinisher: true });
+          guard.push([finBar - 0.25, finBar + 1.25]);
+        } else {
           const spinBar = Math.max(bossStart + 2, bossEnd - 2);
-          raw.push({ beat: spinBar * 4, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: dk === 'normal' ? 2.0 : (dk === 'hard' ? 3.2 : 5.5) });
+          raw.push({ beat: spinBar * 4, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: dk === 'normal' ? 2.0 : (dk === 'hard' ? 3.2 : 5.5), isBossFinisher: true });
           guard.push([spinBar - 0.25, spinBar + 1.5]);
           const mashBar = bossStart + Math.max(1.5, (bossEnd - bossStart) * 0.3);
           raw.push({ beat: mashBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: dk === 'normal' ? 5 : (dk === 'hard' ? 9 : 15) });
           guard.push([mashBar - 0.25, mashBar + 1.25]);
+        }
+        const waveDur = totalBars < 56 ? 6.0 : 8.0;
+        const wBar = Math.max(6, Math.floor((6 + bossPre - waveDur / 4 - 2) / 2));
+        if (wBar + waveDur / 4 < bossPre - 1) {
+          raw.push({
+            beat: wBar * 4, lane: 2, type: 'wave_slide', durationBeats: waveDur,
+            cycles: dk === 'easy' ? 1.0 : (dk === 'normal' ? 1.5 : (dk === 'hard' ? 2.0 : 2.5)), phase: 0
+          });
+          guard.push([wBar - 0.25, wBar + waveDur / 4 + 0.5]);
         }
         const fast = bpm >= 138;
         const heartBeat = Math.max(4, bossWarn - 2) * 4 + 2;
@@ -1559,6 +1678,7 @@
         totalBars,
         previewStartSec,
         bossName: '自定义核心 · LOCAL TITAN',
+        bossPattern: bpm >= 145 ? 'barrage' : (bpm >= 120 ? 'phantom' : 'petal'),
         audioUrl,
         sourceUrl: '',
         levels: { easy: 'Lv.?', normal: 'Lv.?', hard: 'Lv.?', master: 'Lv.?' },
@@ -1568,7 +1688,7 @@
       window.LUMEN_CHARTS = window.LUMEN_CHARTS || {};
       window.LUMEN_CHARTS[id] = {
         id, bpm, durationSec: frames.durSec, durationLabel: songObj.durationLabel,
-        firstBeatMs, totalBars, previewStartSec, bossName: songObj.bossName,
+        firstBeatMs, totalBars, previewStartSec, bossName: songObj.bossName, bossPattern: songObj.bossPattern,
         bossPreBar: bossPre, bossWarnBar: bossWarn, bossStartBar: bossStart, bossEndBar: bossEnd,
         sections, emotionCurve, charts
       };
@@ -1590,7 +1710,7 @@
       this.analyser = null;
       this.freqData = new Uint8Array(64);
       this.bufferCache = new Map();
-      this.sfxBuffers = { percussion: {}, cyber: {} };
+      this.sfxBuffers = { percussion: {}, cyber: {}, anime_clap: {} };
       this.sfxReady = false;
       this.currentSource = null;
       this.previewSource = null;
@@ -1893,6 +2013,122 @@
       c.bossWarn = p.bossWarn;
       c.bossBreak = p.bossBreak;
       c.feverStart = p.feverStart;
+
+      // ---- Pack 3: Anime Tambourine & Crisp Handclap ----
+      const a = this.sfxBuffers.anime_clap;
+      a.upper = this._bakeBuffer(0.11, (d, sr) => {
+        const rnd = makeClapSample(311);
+        let hp = 0, prev = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.84 * (hp + n - prev); prev = n;
+          // Crisp double clap + bright tambourine jingle
+          const c1 = Math.exp(-t * 110);
+          const c2 = t > 0.011 ? Math.exp(-(t - 0.011) * 52) : 0;
+          const jingle = (Math.sin(2 * Math.PI * 5230 * t) + 0.65 * Math.sin(2 * Math.PI * 7450 * t)) * Math.exp(-t * 36) * 0.14;
+          const bell = Math.sin(2 * Math.PI * 1760 * t) * Math.exp(-t * 34) * 0.22;
+          d[i] = hp * (c1 * 0.42 + c2 * 0.56) + jingle + bell;
+        }
+      });
+      a.lower = this._bakeBuffer(0.12, (d, sr) => {
+        const rnd = makeClapSample(337);
+        let phase = 0, hp = 0, prev = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.78 * (hp + n - prev); prev = n;
+          const f = 148 + 195 * Math.exp(-t * 42);
+          phase += 2 * Math.PI * f / sr;
+          const body = Math.sin(phase) * Math.exp(-t * 25) * 0.56;
+          const rim = hp * Math.exp(-t * 68) * 0.36;
+          const chime = Math.sin(2 * Math.PI * 880 * t) * Math.exp(-t * 40) * 0.14;
+          d[i] = body + rim + chime;
+        }
+      });
+      a.double = this._bakeBuffer(0.16, (d, sr) => {
+        const rnd = makeClapSample(353);
+        let hp = 0, prev = 0, phase = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.82 * (hp + n - prev); prev = n;
+          phase += 2 * Math.PI * (120 + 220 * Math.exp(-t * 34)) / sr;
+          const clap = hp * Math.exp(-t * 36) * 0.48;
+          const boom = Math.sin(phase) * Math.exp(-t * 20) * 0.42;
+          const spark = (Math.sin(2 * Math.PI * 1318.5 * t) + Math.sin(2 * Math.PI * 1975.5 * t) * 0.7) * Math.exp(-t * 22) * 0.19;
+          d[i] = clap + boom + spark;
+        }
+      });
+      a.heavy = this._bakeBuffer(0.18, (d, sr) => {
+        const rnd = makeClapSample(379);
+        let hp = 0, prev = 0, phase = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.84 * (hp + n - prev); prev = n;
+          phase += 2 * Math.PI * (96 + 240 * Math.exp(-t * 28)) / sr;
+          const kick = Math.tanh(Math.sin(phase) * 1.8) * Math.exp(-t * 18) * 0.56;
+          const tamb = hp * Math.exp(-t * 24) * 0.44 + Math.sin(2 * Math.PI * 6240 * t) * Math.exp(-t * 24) * 0.14;
+          const chord = (Math.sin(2 * Math.PI * 1046.5 * t) + Math.sin(2 * Math.PI * 1568 * t) * 0.6) * Math.exp(-t * 18) * 0.2;
+          d[i] = kick + tamb + chord;
+        }
+      });
+      a.align = p.align;
+      a.heart = p.heart;
+      a.miss = p.miss;
+      a.spinClear = p.spinClear;
+      a.bossWarn = p.bossWarn;
+      a.bossBreak = p.bossBreak;
+      a.feverStart = p.feverStart;
+
+      // ---- Shared v10 SFX: Combo Milestone, Boss Finisher Laser Reflect, Wave Tick ----
+      const sharedMilestone = this._bakeBuffer(0.55, (d, sr) => {
+        const notes = [523.25, 659.25, 783.99, 987.77, 1318.51];
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          let sum = 0;
+          for (let k = 0; k < notes.length; k++) {
+            const dt = t - k * 0.042;
+            if (dt >= 0) sum += (Math.sin(2 * Math.PI * notes[k] * dt) * 0.24 + Math.sin(2 * Math.PI * notes[k] * 2 * dt) * 0.08) * Math.exp(-dt * 5.2);
+          }
+          d[i] = sum;
+        }
+      });
+      const sharedFinisher = this._bakeBuffer(0.88, (d, sr) => {
+        const rnd = makeClapSample(509);
+        let phase = 0, hp = 0, prev = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.78 * (hp + n - prev); prev = n;
+          if (t < 0.14) {
+            const f = 180 + (t / 0.14) * 1450;
+            phase += 2 * Math.PI * f / sr;
+            d[i] = Math.tanh(Math.sin(phase) * 1.5) * (0.28 + 0.45 * (t / 0.14));
+          } else {
+            const bt = t - 0.14;
+            const f = 42 + 240 * Math.exp(-bt * 8.5);
+            phase += 2 * Math.PI * f / sr;
+            const boom = Math.tanh(Math.sin(phase) * 2.2) * Math.exp(-bt * 4.8) * 0.72;
+            const beam = hp * Math.exp(-bt * 5.2) * 0.46;
+            const bell = (Math.sin(2 * Math.PI * 1046.5 * bt) + Math.sin(2 * Math.PI * 1568 * bt) * 0.5) * Math.exp(-bt * 4.2) * 0.24;
+            d[i] = boom + beam + bell;
+          }
+        }
+      });
+      const sharedWave = this._bakeBuffer(0.085, (d, sr) => {
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const f = 680 + 420 * (t / 0.085);
+          d[i] = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 36) * 0.34;
+        }
+      });
+      for (const pk of ['percussion', 'cyber', 'anime_clap']) {
+        this.sfxBuffers[pk].milestone = sharedMilestone;
+        this.sfxBuffers[pk].bossFinisher = sharedFinisher;
+        this.sfxBuffers[pk].waveTick = sharedWave;
+      }
     }
 
     async loadTrackBuffer(track) {
@@ -2039,11 +2275,11 @@
       src.buffer = buf;
       const g = this.ctx.createGain();
 
-      if (type === 'mash' || type === 'spin') {
-        src.playbackRate.value = Math.min(2.1, 0.92 + Math.min(pitchStep, 18) * 0.055);
-        g.gain.value = type === 'spin' ? 0.65 : 0.72;
-      } else if (type === 'bossWarn' || type === 'bossBreak' || type === 'feverStart') {
-        g.gain.value = 0.85;
+      if (type === 'mash' || type === 'spin' || type === 'waveTick') {
+        src.playbackRate.value = Math.min(2.1, 0.90 + Math.min(pitchStep, 18) * 0.055);
+        g.gain.value = type === 'waveTick' ? 0.52 : (type === 'spin' ? 0.65 : 0.72);
+      } else if (type === 'bossWarn' || type === 'bossBreak' || type === 'feverStart' || type === 'milestone' || type === 'bossFinisher') {
+        g.gain.value = type === 'bossFinisher' ? 0.96 : 0.86;
       } else if (type === 'heavy') {
         g.gain.value = 0.95;
       } else if (type === 'miss') {
@@ -2093,6 +2329,7 @@
         sections: chartPack.sections || [],
         bossConfig: {
           name: chartPack.bossName || song.bossName || 'OVERCLOCK TITAN',
+          pattern: chartPack.bossPattern || song.bossPattern || 'barrage',
           preMs: (chartPack.bossPreBar ?? Math.max(4, totalBars * 0.35)) * 4 * msPerBeat,
           warnStartMs: (chartPack.bossWarnBar ?? Math.max(6, totalBars * 0.45)) * 4 * msPerBeat,
           startMs: (chartPack.bossStartBar ?? Math.max(8, totalBars * 0.5)) * 4 * msPerBeat,
@@ -2144,22 +2381,23 @@
   }
 
   function sanitizeChartNotes(notes) {
+    const isSpec = n => n.type === 'mash' || n.type === 'spin' || n.type === 'wave_slide';
     const specialZones = notes
-      .filter(n => n.type === 'mash' || n.type === 'spin')
+      .filter(isSpec)
       .map(n => ({ start: n.beat - 0.75, end: n.beat + (n.durationBeats || 0) + 1.25, ref: n }));
 
     const filtered = [];
-    const sorted = [...notes].sort((a, b) => a.beat - b.beat);
+    const sorted = [...notes].sort((a, b) => a.beat - b.beat || (isSpec(a) ? -1 : 1));
     let activeHoldEnd = -1;
     let lastBeat = -999;
 
     for (const n of sorted) {
-      if (n.type !== 'mash' && n.type !== 'spin') {
+      if (!isSpec(n)) {
         const blockedBySpecial = specialZones.some(z => n.beat >= z.start && n.beat <= z.end);
         if (blockedBySpecial) continue;
         if (n.beat <= activeHoldEnd + 0.35) continue;
+        if (Math.abs(n.beat - lastBeat) < 0.08) continue;
       }
-      if (Math.abs(n.beat - lastBeat) < 0.08) continue;
 
       filtered.push(n);
       lastBeat = n.beat;
@@ -2201,9 +2439,11 @@
    * ========================================================================= */
   class InputManager {
     constructor() {
-      this.prevBtnState = new Array(20).fill(false);
-      this.heldUpperCount = 0;
-      this.heldLowerCount = 0;
+      this.padIndices = [null, null];
+      this.padNames = ['', ''];
+      this.prevBtnStates = [new Array(20).fill(false), new Array(20).fill(false)];
+      this.heldUpperCounts = [0, 0];
+      this.heldLowerCounts = [0, 0];
       this.kbHeld = new Set();
       this.queue = [];
       this.activeGamepadIndex = null;
@@ -2211,9 +2451,12 @@
       this.pollTimer = null;
       this.mashAltToggle = false;
       this.spinRumbleToggle = false;
+      this.lastRumblePerf = [0, 0];
       this.onConnectChange = null;
       this.onPauseTrigger = null;
       this.onAnyCalPress = null;
+      this.onFeverTrigger = null;
+      this.onUiNav = null;
       this.mode = 'lobby';
 
       this.stickL = { x: 0, y: 0, mag: 0 };
@@ -2222,25 +2465,50 @@
       this.stickYRaw = 0;
       this.stickActive = false;
 
-      this.prevAngL = null;
-      this.prevAngR = null;
+      this.p2StickL = { x: 0, y: 0, mag: 0 };
+      this.p2StickR = { x: 0, y: 0, mag: 0 };
+      this.p2StickYNorm = 0.5;
+      this.p2StickYRaw = 0;
+      this.p2StickActive = false;
+
+      this.prevAngL = [null, null];
+      this.prevAngR = [null, null];
       this.spinDeltaL = 0;
       this.spinDeltaR = 0;
+      this.p2SpinDeltaL = 0;
+      this.p2SpinDeltaR = 0;
       this.spinHistory = [];
       this.currentSpinRps = 0;
       this.peakSpinRps = 0;
       this.lastPollPerf = performance.now();
 
+      this.navDirHeld = null;
+      this.navHoldStart = 0;
+      this.navLastFire = 0;
+
       window.addEventListener('gamepadconnected', (e) => this._handleConnect(e.gamepad));
       window.addEventListener('gamepaddisconnected', (e) => {
-        if (this.activeGamepadIndex === e.gamepad.index) {
-          this.activeGamepadIndex = null;
-          this.gamepadName = '';
-          this.prevBtnState.fill(false);
-          this.prevAngL = null;
-          this.prevAngR = null;
-          this._notifyConnect();
+        for (let s = 0; s < 2; s++) {
+          if (this.padIndices[s] === e.gamepad.index) {
+            this.padIndices[s] = null;
+            this.padNames[s] = '';
+            this.prevBtnStates[s].fill(false);
+            this.prevAngL[s] = null;
+            this.prevAngR[s] = null;
+          }
         }
+        // Compact slot 1 into slot 0 if slot 0 disconnected
+        if (this.padIndices[0] === null && this.padIndices[1] !== null) {
+          this.padIndices[0] = this.padIndices[1];
+          this.padNames[0] = this.padNames[1];
+          this.prevBtnStates[0] = this.prevBtnStates[1];
+          this.padIndices[1] = null;
+          this.padNames[1] = '';
+          this.prevBtnStates[1] = new Array(20).fill(false);
+        }
+        this.activeGamepadIndex = this.padIndices[0];
+        this.gamepadName = this.padNames[0];
+        this._notifyConnect();
       });
 
       window.addEventListener('keydown', (e) => this._handleKeyDown(e));
@@ -2251,9 +2519,17 @@
 
     _handleConnect(gp) {
       if (!gp) return;
-      this.activeGamepadIndex = gp.index;
-      this.gamepadName = gp.id;
-      this._autoDetectGlyph(gp.id);
+      if (this.padIndices[0] === gp.index || this.padIndices[1] === gp.index) return;
+      if (this.padIndices[0] === null) {
+        this.padIndices[0] = gp.index;
+        this.padNames[0] = gp.id;
+        this._autoDetectGlyph(gp.id);
+      } else if (this.padIndices[1] === null) {
+        this.padIndices[1] = gp.index;
+        this.padNames[1] = gp.id;
+      }
+      this.activeGamepadIndex = this.padIndices[0];
+      this.gamepadName = this.padNames[0];
       this._notifyConnect();
     }
 
@@ -2271,28 +2547,43 @@
     }
 
     _notifyConnect() {
-      if (this.onConnectChange) this.onConnectChange(this.activeGamepadIndex !== null, this.gamepadName);
+      const count = (this.padIndices[0] !== null ? 1 : 0) + (this.padIndices[1] !== null ? 1 : 0);
+      if (this.onConnectChange) this.onConnectChange(count > 0, this.padNames[0], count, this.padNames[1]);
     }
 
     _getAllPads() {
       return navigator.getGamepads ? navigator.getGamepads() : [];
     }
 
-    _getActiveGamepad() {
+    _getPadSlot(slot = 0) {
       const pads = this._getAllPads();
-      if (this.activeGamepadIndex !== null && pads[this.activeGamepadIndex]) {
-        return pads[this.activeGamepadIndex];
-      }
+      const idx = this.padIndices[slot];
+      if (idx !== null && pads[idx] && pads[idx].connected) return pads[idx];
+      return null;
+    }
+
+    _getActiveGamepad() {
+      const p0 = this._getPadSlot(0);
+      if (p0) return p0;
+      const pads = this._getAllPads();
       for (let i = 0; i < pads.length; i++) {
-        if (pads[i] && pads[i].connected) {
-          const anyBtn = pads[i].buttons.some(b => b.pressed || b.value > 0.2);
-          if (anyBtn || this.activeGamepadIndex === null) {
-            this._handleConnect(pads[i]);
-            return pads[i];
-          }
+        if (pads[i] && pads[i].connected && pads[i].index !== this.padIndices[1]) {
+          this._handleConnect(pads[i]);
+          return pads[i];
         }
       }
       return null;
+    }
+
+    _discoverSecondPad() {
+      if (this.padIndices[1] !== null) return;
+      const pads = this._getAllPads();
+      for (let i = 0; i < pads.length; i++) {
+        if (pads[i] && pads[i].connected && pads[i].index !== this.padIndices[0]) {
+          this._handleConnect(pads[i]);
+          break;
+        }
+      }
     }
 
     _pollAll() {
@@ -2300,69 +2591,96 @@
       const dtMs = Math.min(40, Math.max(1, nowPerf - this.lastPollPerf));
       this.lastPollPerf = nowPerf;
 
-      const gp = this._getActiveGamepad();
-      let rawLx = 0, rawLy = 0, rawRx = 0, rawRy = 0;
-      let hasGpSticks = false;
+      this._getActiveGamepad();
+      this._discoverSecondPad();
 
-      if (gp) {
-        this._pollButtons(gp, nowPerf);
-        rawLx = gp.axes[0] || 0;
-        rawLy = gp.axes[1] || 0;
-        if (gp.axes.length >= 4) {
-          rawRx = gp.axes[2] || 0;
-          rawRy = gp.axes[3] || 0;
-        } else {
-          const pads = this._getAllPads();
-          const p2 = Array.from(pads).find(p => p && p.connected && p.index !== gp.index);
-          if (p2) {
-            rawRx = p2.axes[0] || 0;
-            rawRy = p2.axes[1] || 0;
-          } else {
-            rawRx = rawLx;
-            rawRy = rawLy;
-          }
-        }
-        hasGpSticks = true;
+      const gp0 = this._getPadSlot(0);
+      const gp1 = this._getPadSlot(1);
+
+      let rawLx = 0, rawLy = 0, rawRx = 0, rawRy = 0;
+      let rawLx2 = 0, rawLy2 = 0, rawRx2 = 0, rawRy2 = 0;
+
+      if (gp0) {
+        this._pollButtons(gp0, 0, nowPerf);
+        rawLx = gp0.axes[0] || 0;
+        rawLy = gp0.axes[1] || 0;
+        rawRx = gp0.axes.length >= 4 ? (gp0.axes[2] || 0) : rawLx;
+        rawRy = gp0.axes.length >= 4 ? (gp0.axes[3] || 0) : rawLy;
+        if (this.mode !== 'playing') this._pollUiNavigation(gp0, rawLy, nowPerf);
+      }
+      if (gp1) {
+        this._pollButtons(gp1, 1, nowPerf);
+        rawLx2 = gp1.axes[0] || 0;
+        rawLy2 = gp1.axes[1] || 0;
+        rawRx2 = gp1.axes.length >= 4 ? (gp1.axes[2] || 0) : rawLx2;
+        rawRy2 = gp1.axes.length >= 4 ? (gp1.axes[3] || 0) : rawLy2;
       }
 
-      let kbY = 0;
-      for (const k of KB_STICK_UP) if (this.kbHeld.has(k)) kbY -= 1;
-      for (const k of KB_STICK_DOWN) if (this.kbHeld.has(k)) kbY += 1;
+      // Keyboard stick simulation (split in coop/versus)
+      const pm = (engine && engine.playMode) || settings.playMode || 'solo';
+      let kbY1 = 0, kbY2 = 0;
+      if (pm === 'solo') {
+        for (const k of KB_STICK_UP) if (this.kbHeld.has(k)) kbY1 -= 1;
+        for (const k of KB_STICK_DOWN) if (this.kbHeld.has(k)) kbY1 += 1;
+      } else {
+        if (this.kbHeld.has('KeyW')) kbY1 -= 1;
+        if (this.kbHeld.has('KeyS')) kbY1 += 1;
+        if (this.kbHeld.has('ArrowUp')) kbY2 -= 1;
+        if (this.kbHeld.has('ArrowDown')) kbY2 += 1;
+      }
 
-      const gpY = Math.abs(rawLy) >= Math.abs(rawRy) ? rawLy : rawRy;
-      const gpMagY = Math.abs(gpY) > HW.STICK_DEADZONE ? gpY : 0;
-      this.stickYRaw = kbY !== 0 ? kbY : gpMagY;
+      const gpY1 = Math.abs(rawLy) >= Math.abs(rawRy) ? rawLy : rawRy;
+      const gpMagY1 = Math.abs(gpY1) > HW.STICK_DEADZONE ? gpY1 : 0;
+      this.stickYRaw = kbY1 !== 0 ? kbY1 : gpMagY1;
       this.stickActive = Math.abs(this.stickYRaw) > HW.STICK_DEADZONE;
-      const targetNorm = (this.stickYRaw + 1) * 0.5;
-      this.stickYNorm += (targetNorm - this.stickYNorm) * 0.35;
+      this.stickYNorm += ((this.stickYRaw + 1) * 0.5 - this.stickYNorm) * 0.35;
 
-      let frameDeltaL = 0;
-      let frameDeltaR = 0;
+      const gpY2 = Math.abs(rawLy2) >= Math.abs(rawRy2) ? rawLy2 : rawRy2;
+      const gpMagY2 = Math.abs(gpY2) > HW.STICK_DEADZONE ? gpY2 : 0;
+      this.p2StickYRaw = kbY2 !== 0 ? kbY2 : gpMagY2;
+      this.p2StickActive = Math.abs(this.p2StickYRaw) > HW.STICK_DEADZONE;
+      this.p2StickYNorm += ((this.p2StickYRaw + 1) * 0.5 - this.p2StickYNorm) * 0.35;
+
+      let frameDeltaL = 0, frameDeltaR = 0;
+      let frameDeltaL2 = 0, frameDeltaR2 = 0;
 
       if (this.kbHeld.has('Space')) {
         const angNow = nowPerf * 0.014;
-        rawLx = Math.cos(angNow);
-        rawLy = Math.sin(angNow);
-        rawRx = Math.cos(-angNow);
-        rawRy = Math.sin(-angNow);
+        rawLx = Math.cos(angNow); rawLy = Math.sin(angNow);
+        rawRx = Math.cos(-angNow); rawRy = Math.sin(-angNow);
         frameDeltaL = 0.014 * dtMs;
         frameDeltaR = 0.014 * dtMs;
-        this.prevAngL = null;
-        this.prevAngR = null;
-      } else if (hasGpSticks) {
-        frameDeltaL = this._calcStickDelta(rawLx, rawLy, 'L');
-        frameDeltaR = this._calcStickDelta(rawRx, rawRy, 'R');
+        this.prevAngL[0] = null; this.prevAngR[0] = null;
+      } else if (gp0) {
+        frameDeltaL = this._calcStickDelta(rawLx, rawLy, 'L', 0);
+        frameDeltaR = this._calcStickDelta(rawRx, rawRy, 'R', 0);
+      }
+
+      if (this.kbHeld.has('Slash') || this.kbHeld.has('Numpad0')) {
+        const angNow = nowPerf * 0.014;
+        rawLx2 = Math.cos(angNow); rawLy2 = Math.sin(angNow);
+        rawRx2 = Math.cos(-angNow); rawRy2 = Math.sin(-angNow);
+        frameDeltaL2 = 0.014 * dtMs;
+        frameDeltaR2 = 0.014 * dtMs;
+        this.prevAngL[1] = null; this.prevAngR[1] = null;
+      } else if (gp1) {
+        frameDeltaL2 = this._calcStickDelta(rawLx2, rawLy2, 'L', 1);
+        frameDeltaR2 = this._calcStickDelta(rawRx2, rawRy2, 'R', 1);
       }
 
       this.stickL = { x: rawLx, y: rawLy, mag: Math.hypot(rawLx, rawLy) };
       this.stickR = { x: rawRx, y: rawRy, mag: Math.hypot(rawRx, rawRy) };
+      this.p2StickL = { x: rawLx2, y: rawLy2, mag: Math.hypot(rawLx2, rawLy2) };
+      this.p2StickR = { x: rawRx2, y: rawRy2, mag: Math.hypot(rawRx2, rawRy2) };
 
       if (this.mode === 'playing') {
         this.spinDeltaL += frameDeltaL;
         this.spinDeltaR += frameDeltaR;
+        this.p2SpinDeltaL += frameDeltaL2;
+        this.p2SpinDeltaR += frameDeltaR2;
       }
 
-      const combinedRad = (frameDeltaL + frameDeltaR) * 0.5;
+      const combinedRad = (frameDeltaL + frameDeltaR + frameDeltaL2 + frameDeltaR2) * 0.5;
       if (combinedRad > 0) this.spinHistory.push({ t: nowPerf, rad: combinedRad });
       while (this.spinHistory.length > 0 && nowPerf - this.spinHistory[0].t > 500) {
         this.spinHistory.shift();
@@ -2374,16 +2692,37 @@
       }
     }
 
-    _calcStickDelta(x, y, side) {
+    _pollUiNavigation(gp, rawLy, nowPerf) {
+      if (!this.onUiNav) return;
+      const dUp = !!(gp.buttons[12] && gp.buttons[12].pressed) || rawLy < -0.58;
+      const dDown = !!(gp.buttons[13] && gp.buttons[13].pressed) || rawLy > 0.58;
+      const dir = dUp ? 'up' : (dDown ? 'down' : null);
+      if (!dir) {
+        this.navDirHeld = null;
+        return;
+      }
+      if (this.mode === 'calibrating') return;
+      if (this.navDirHeld !== dir) {
+        this.navDirHeld = dir;
+        this.navHoldStart = nowPerf;
+        this.navLastFire = nowPerf;
+        this.onUiNav(dir);
+      } else if (nowPerf - this.navHoldStart >= 260 && nowPerf - this.navLastFire >= 130) {
+        this.navLastFire = nowPerf;
+        this.onUiNav(dir);
+      }
+    }
+
+    _calcStickDelta(x, y, side, slot = 0) {
       const mag = Math.hypot(x, y);
-      const prevKey = side === 'L' ? 'prevAngL' : 'prevAngR';
+      const arr = side === 'L' ? this.prevAngL : this.prevAngR;
       if (mag < HW.SPIN_MIN_MAG) {
-        this[prevKey] = null;
+        arr[slot] = null;
         return 0;
       }
       const ang = Math.atan2(y, x);
-      const prev = this[prevKey];
-      this[prevKey] = ang;
+      const prev = arr[slot];
+      arr[slot] = ang;
       if (prev === null) return 0;
 
       let delta = ang - prev;
@@ -2393,20 +2732,20 @@
       return absD <= 1.6 ? absD : 0;
     }
 
-    _pollButtons(gp, nowPerf) {
+    _pollButtons(gp, slot, nowPerf) {
       const upperSet = new Set(KEYMAP.upper);
       const lowerSet = new Set(KEYMAP.lower);
+      const prevArr = this.prevBtnStates[slot];
 
       let upHeld = 0;
       let downHeld = 0;
       const songMs = engine.getCurrentTimeMs();
-
       const maxIdx = Math.min(gp.buttons.length, 18);
+
       for (let i = 0; i < maxIdx; i++) {
         const b = gp.buttons[i];
-        const prev = this.prevBtnState[i];
+        const prev = prevArr[i];
         let curr;
-
         if (i === 6 || i === 7) {
           const val = b.value;
           curr = prev ? (val > HW.TRIGGER_RELEASE) : (val >= HW.TRIGGER_PRESS);
@@ -2420,32 +2759,45 @@
         }
 
         if (curr && !prev) {
-          if (i === 9) {
-            if (this.onPauseTrigger) this.onPauseTrigger();
+          if (this.mode === 'playing') {
+            if (i === 9) {
+              if (this.onPauseTrigger) this.onPauseTrigger();
+            } else if (i === 10 || i === 11 || i === 8) {
+              if (this.onFeverTrigger) this.onFeverTrigger(slot);
+            } else if (upperSet.has(i)) {
+              this.queue.push({ lane: 0, player: slot, timeMs: songMs, perfNow: nowPerf, source: 'gp', btn: i });
+            } else if (lowerSet.has(i)) {
+              this.queue.push({ lane: 1, player: slot, timeMs: songMs, perfNow: nowPerf, source: 'gp', btn: i });
+            }
           } else if (this.mode === 'calibrating') {
-            if (upperSet.has(i) || lowerSet.has(i)) {
+            if (i === 1 && slot === 0 && this.onUiNav) {
+              this.onUiNav('cancel');
+            } else if (upperSet.has(i) || lowerSet.has(i)) {
               if (this.onAnyCalPress) this.onAnyCalPress(nowPerf);
             }
-          } else if (this.mode === 'playing') {
-            if (upperSet.has(i)) {
-              this.queue.push({ lane: 0, timeMs: songMs, perfNow: nowPerf, source: 'gp', btn: i });
-            } else if (lowerSet.has(i)) {
-              this.queue.push({ lane: 1, timeMs: songMs, perfNow: nowPerf, source: 'gp', btn: i });
-            }
+          } else if (slot === 0 && this.onUiNav) {
+            if (i === 0 || i === 9) this.onUiNav('confirm');
+            else if (i === 1) this.onUiNav('cancel');
+            else if (i === 2) this.onUiNav('toggleMode');
+            else if (i === 3) this.onUiNav('togglePreview');
+            else if (i === 4) this.onUiNav('catPrev');
+            else if (i === 5) this.onUiNav('catNext');
+            else if (i === 6) this.onUiNav('diffPrev');
+            else if (i === 7) this.onUiNav('diffNext');
+            else if (i === 8) this.onUiNav('openCal');
           }
         }
-
-        this.prevBtnState[i] = curr;
+        prevArr[i] = curr;
       }
 
-      this.heldUpperCount = upHeld;
-      this.heldLowerCount = downHeld;
+      this.heldUpperCounts[slot] = upHeld;
+      this.heldLowerCounts[slot] = downHeld;
     }
 
     _handleKeyDown(e) {
-      if (e.code === 'Space') {
+      if (e.code === 'Space' || e.code === 'Slash' || e.code === 'Numpad0') {
         e.preventDefault();
-        this.kbHeld.add('Space');
+        this.kbHeld.add(e.code);
         return;
       }
       if (KB_STICK_UP.has(e.code) || KB_STICK_DOWN.has(e.code)) {
@@ -2458,10 +2810,29 @@
         if (this.onPauseTrigger) this.onPauseTrigger();
         return;
       }
+      if (this.mode === 'playing' && (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Enter')) {
+        e.preventDefault();
+        if (this.onFeverTrigger) this.onFeverTrigger(e.code === 'ShiftRight' ? 1 : 0);
+        return;
+      }
 
-      const isUp = KB_UPPER.has(e.code);
-      const isDown = KB_LOWER.has(e.code);
-      if (!isUp && !isDown) return;
+      const pm = (engine && engine.playMode) || settings.playMode || 'solo';
+      let hit = null;
+
+      if (this.mode === 'playing' && pm === 'versus') {
+        if (e.code === 'KeyQ' || e.code === 'KeyE') hit = { player: 0, lane: 0 };
+        else if (e.code === 'KeyD' || e.code === 'KeyF') hit = { player: 0, lane: 1 };
+        else if (e.code === 'KeyU' || e.code === 'KeyI') hit = { player: 1, lane: 0 };
+        else if (e.code === 'KeyJ' || e.code === 'KeyK') hit = { player: 1, lane: 1 };
+      } else if (this.mode === 'playing' && pm === 'coop') {
+        if (KB_UPPER.has(e.code)) hit = { player: 0, lane: 0 };
+        else if (KB_LOWER.has(e.code)) hit = { player: 1, lane: 1 };
+      } else {
+        if (KB_UPPER.has(e.code)) hit = { player: 0, lane: 0 };
+        else if (KB_LOWER.has(e.code)) hit = { player: 0, lane: 1 };
+      }
+
+      if (!hit) return;
 
       e.preventDefault();
       this.kbHeld.add(e.code);
@@ -2474,7 +2845,8 @@
 
       if (this.mode === 'playing') {
         this.queue.push({
-          lane: isUp ? 0 : 1,
+          lane: hit.lane,
+          player: hit.player,
           timeMs: engine.getCurrentTimeMs(),
           perfNow: nowPerf,
           source: 'kb',
@@ -2487,13 +2859,26 @@
       this.kbHeld.delete(e.code);
     }
 
-    isLaneHeld(lane) {
+    isLaneHeld(lane, playerIdx = -1) {
+      const pm = (engine && engine.playMode) || settings.playMode || 'solo';
+      if (pm === 'versus' && (playerIdx === 0 || playerIdx === 1)) {
+        if (lane === 0) {
+          if (this.heldUpperCounts[playerIdx] > 0) return true;
+          return playerIdx === 0
+            ? (this.kbHeld.has('KeyQ') || this.kbHeld.has('KeyE'))
+            : (this.kbHeld.has('KeyU') || this.kbHeld.has('KeyI'));
+        }
+        if (this.heldLowerCounts[playerIdx] > 0) return true;
+        return playerIdx === 0
+          ? (this.kbHeld.has('KeyD') || this.kbHeld.has('KeyF'))
+          : (this.kbHeld.has('KeyJ') || this.kbHeld.has('KeyK'));
+      }
       if (lane === 0) {
-        if (this.heldUpperCount > 0) return true;
+        if (this.heldUpperCounts[0] > 0 || (pm === 'coop' && this.heldUpperCounts[1] > 0)) return true;
         for (const k of KB_UPPER) if (this.kbHeld.has(k)) return true;
         return false;
       }
-      if (this.heldLowerCount > 0) return true;
+      if (this.heldLowerCounts[0] > 0 || (pm === 'coop' && this.heldLowerCounts[1] > 0)) return true;
       for (const k of KB_LOWER) if (this.kbHeld.has(k)) return true;
       return false;
     }
@@ -2506,25 +2891,31 @@
     }
 
     drainSpinDeltas() {
-      const d = { dL: this.spinDeltaL, dR: this.spinDeltaR };
-      this.spinDeltaL = 0;
-      this.spinDeltaR = 0;
+      const d = {
+        dL: this.spinDeltaL + this.p2SpinDeltaL,
+        dR: this.spinDeltaR + this.p2SpinDeltaR,
+        p1L: this.spinDeltaL, p1R: this.spinDeltaR,
+        p2L: this.p2SpinDeltaL, p2R: this.p2SpinDeltaR
+      };
+      this.spinDeltaL = 0; this.spinDeltaR = 0;
+      this.p2SpinDeltaL = 0; this.p2SpinDeltaR = 0;
       return d;
     }
 
     resetPeakMetrics() {
-      this.spinDeltaL = 0;
-      this.spinDeltaR = 0;
+      this.spinDeltaL = 0; this.spinDeltaR = 0;
+      this.p2SpinDeltaL = 0; this.p2SpinDeltaR = 0;
       this.spinHistory = [];
       this.currentSpinRps = 0;
       this.peakSpinRps = 0;
     }
 
-    rumble(kind) {
+    rumble(kind, playerIdx = 0) {
       const scale = settings.rumble / 100;
       if (scale <= 0) return;
-      const gp = this._getActiveGamepad();
-      if (!gp || !gp.vibrationActuator || typeof gp.vibrationActuator.playEffect !== 'function') return;
+
+      const slots = playerIdx === 'both' ? [0, 1] : [playerIdx === 1 ? 1 : 0];
+      const now = performance.now();
 
       let params = null;
       if (kind === 'upper') {
@@ -2535,6 +2926,10 @@
         params = { duration: 42, weakMagnitude: 0.65 * scale, strongMagnitude: 0.65 * scale };
       } else if (kind === 'align') {
         params = { duration: 24, weakMagnitude: 0.50 * scale, strongMagnitude: 0.18 * scale };
+      } else if (kind === 'waveTick') {
+        params = { duration: 16, weakMagnitude: 0.22 * scale, strongMagnitude: 0.08 * scale };
+      } else if (kind === 'beatPulse') {
+        params = { duration: 36, weakMagnitude: 0.06 * scale, strongMagnitude: 0.24 * scale };
       } else if (kind === 'mash') {
         this.mashAltToggle = !this.mashAltToggle;
         params = this.mashAltToggle
@@ -2557,13 +2952,22 @@
         params = { duration: 48, weakMagnitude: 0.52 * scale, strongMagnitude: 0.82 * scale };
       } else if (kind === 'fever') {
         params = { duration: 110, weakMagnitude: 0.85 * scale, strongMagnitude: 0.58 * scale };
+      } else if (kind === 'milestone') {
+        params = { duration: 95, weakMagnitude: 0.72 * scale, strongMagnitude: 0.55 * scale };
       } else if (kind === 'bossWarn') {
         params = { duration: 140, weakMagnitude: 0.35 * scale, strongMagnitude: 0.72 * scale };
       } else if (kind === 'bossBreak') {
         params = { duration: 200, weakMagnitude: 0.95 * scale, strongMagnitude: 1.0 * scale };
+      } else if (kind === 'bossFinisher') {
+        params = { duration: 240, weakMagnitude: 1.0 * scale, strongMagnitude: 1.0 * scale };
       }
 
-      if (params) {
+      if (!params) return;
+      for (const s of slots) {
+        if (kind === 'beatPulse' && now - this.lastRumblePerf[s] < 55) continue;
+        const gp = this._getPadSlot(s);
+        if (!gp || !gp.vibrationActuator || typeof gp.vibrationActuator.playEffect !== 'function') continue;
+        this.lastRumblePerf[s] = now;
         try {
           gp.vibrationActuator.playEffect('dual-rumble', { startDelay: 0, ...params }).catch(() => {});
         } catch (_) {}
@@ -2593,6 +2997,14 @@
       this.maxHp = 100;
       this.fever = 0;
       this.feverActiveMs = 0;
+      this.feverReady = false;
+      this.feverShieldMs = 0;
+      this.visualHitStopMs = 0;
+      this.lastDownbeatBar = -1;
+      this.lastMilestone = 0;
+      this.milestoneTier = 0;
+      this.milestoneBanner = null;
+      this.playMode = 'solo';
       this.perfectCount = 0;
       this.greatCount = 0;
       this.missCount = 0;
@@ -2602,8 +3014,12 @@
       this.pressTimestamps = [];
       this.peakMashHz = 0;
       this.recentOffsets = [];
+      this.avgTimingMs = 0;
+      this.waveActive = null;
 
       this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
+      this.core2 = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
+      this.pStats = [this._newPlayerStat(), this._newPlayerStat()];
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
       this.noteInPerfect = [false, false];
@@ -2623,20 +3039,26 @@
       this.lastFramePerf = performance.now();
     }
 
+    _newPlayerStat() {
+      return { score: 0, combo: 0, maxCombo: 0, perfect: 0, great: 0, miss: 0, align: 0, hitOffsets: [] };
+    }
+
     _createEmptyBoss(cfg, totalBossNotes) {
       if (!cfg) {
         return {
-          enabled: false, phase: 'idle', name: '', preMs: 0, warnStartMs: 0, startMs: 0, endMs: 0,
+          enabled: false, phase: 'idle', name: '', pattern: 'barrage', preMs: 0, warnStartMs: 0, startMs: 0, endMs: 0,
           hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0,
+          shieldActive: false, shieldTriggered: false, reflectBeamLife: 0,
           shotBeams: [], counterBeams: [], bossNotesTotal: 0, bossNotesHit: 0,
           triggeredPre: false, triggeredWarn: false, triggeredStart: false, triggeredDefeat: false,
           rewarded: false
         };
       }
       return {
-        enabled: true, phase: 'idle', name: cfg.name,
+        enabled: true, phase: 'idle', name: cfg.name, pattern: cfg.pattern || 'barrage',
         preMs: cfg.preMs, warnStartMs: cfg.warnStartMs, startMs: cfg.startMs, endMs: cfg.endMs,
         hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0,
+        shieldActive: false, shieldTriggered: false, reflectBeamLife: 0,
         shotBeams: [], counterBeams: [], bossNotesTotal: Math.max(1, totalBossNotes), bossNotesHit: 0,
         triggeredPre: false, triggeredWarn: false, triggeredStart: false, triggeredDefeat: false,
         rewarded: false
@@ -2650,6 +3072,7 @@
 
     start(track, preloadedBuffer = null) {
       this.track = track;
+      this.playMode = track.isTutorial ? 'solo' : (settings.playMode || 'solo');
       this.state = 'playing';
       input.mode = 'playing';
       input.drainQueue();
@@ -2666,17 +3089,30 @@
           durationMs,
           endTimeMs: timeMs + durationMs,
           judged: false,
+          judged1: false,
+          judged2: false,
           holding: false,
+          holding1: false,
+          holding2: false,
           holdBroken: false,
           holdReleaseElapsedMs: 0,
+          holdRel1: 0,
+          holdRel2: 0,
           lastHoldTickMs: timeMs,
           lastHoldRumbleMs: 0,
           pendingDouble: null,
+          pendingDouble1: null,
+          pendingDouble2: null,
           hits: 0,
           recoil: 0,
           leftRad: 0,
           rightRad: 0,
           lastSpinTickStep: 0,
+          waveTickMs: timeMs,
+          waveTotalTicks: 0,
+          waveHitTicks: 0,
+          waveHitTicks1: 0,
+          waveHitTicks2: 0,
           tutTriggered: false
         };
       });
@@ -2694,6 +3130,13 @@
       this.hp = 100;
       this.fever = 0;
       this.feverActiveMs = 0;
+      this.feverReady = false;
+      this.feverShieldMs = 0;
+      this.visualHitStopMs = 0;
+      this.lastDownbeatBar = -1;
+      this.lastMilestone = 0;
+      this.milestoneTier = 0;
+      this.milestoneBanner = null;
       this.perfectCount = 0;
       this.greatCount = 0;
       this.missCount = 0;
@@ -2703,8 +3146,12 @@
       this.pressTimestamps = [];
       this.peakMashHz = 0;
       this.recentOffsets = [];
+      this.avgTimingMs = 0;
+      this.waveActive = null;
 
-      this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
+      this.core = { lane: this.playMode === 'coop' ? 0 : 1, yNorm: this.playMode === 'coop' ? 0 : 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
+      this.core2 = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
+      this.pStats = [this._newPlayerStat(), this._newPlayerStat()];
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
       this.noteInPerfect = [false, false];
@@ -2778,6 +3225,23 @@
         this.feverActiveMs = Math.max(0, this.feverActiveMs - dtMs);
         this.fever = (this.feverActiveMs / 8000) * 100;
       }
+      if (this.feverShieldMs > 0) this.feverShieldMs = Math.max(0, this.feverShieldMs - dtMs);
+      if (this.visualHitStopMs > 0) this.visualHitStopMs = Math.max(0, this.visualHitStopMs - dtMs);
+      if (this.milestoneBanner) {
+        this.milestoneBanner.life -= dtMs * 0.00055;
+        if (this.milestoneBanner.life <= 0) this.milestoneBanner = null;
+      }
+
+      // Optional gentle downbeat heartbeat rumble on chorus / Boss / high-mood bars
+      const msPerBeatNow = 60000 / Math.max(60, this.track.bpm);
+      const curBarNow = Math.floor(this.songTimeMs / (msPerBeatNow * 4));
+      if (!this.track.isTutorial && curBarNow > this.lastDownbeatBar && curBarNow >= 0) {
+        this.lastDownbeatBar = curBarNow;
+        const bossOn = this.boss && this.boss.enabled && this.boss.phase === 'active';
+        if (settings.beatRumble && (this.mood >= 0.50 || bossOn)) {
+          input.rumble('beatPulse', this.playMode === 'solo' ? 0 : 'both');
+        }
+      }
 
       // Continuous emotional progression (offline emotionCurve + live audio + combo heat)
       this._updateEmotionAndBoss(dtMs);
@@ -2791,25 +3255,30 @@
       const spinD = input.drainSpinDeltas();
       this._processStickActions(spinD);
 
-      if (!this.tutFreeze && this.core.airLeftMs > 0) {
-        this.core.airLeftMs = Math.max(0, this.core.airLeftMs - dtMs);
-        if (this.core.airLeftMs === 0) this.core.lane = 1;
-      }
-      const targetY = this.core.lane === 0 ? 0 : 1;
-      this.core.vy += (targetY - this.core.yNorm) * 0.045 * dtMs;
-      this.core.vy *= Math.pow(0.72, dtMs / 16.67);
-      this.core.yNorm += this.core.vy;
-      if (Math.abs(targetY - this.core.yNorm) < 0.005 && Math.abs(this.core.vy) < 0.005) {
-        this.core.yNorm = targetY;
-        this.core.vy = 0;
-      }
+      const updateCorePhys = (c, restLane) => {
+        if (!this.tutFreeze && c.airLeftMs > 0) {
+          c.airLeftMs = Math.max(0, c.airLeftMs - dtMs);
+          if (c.airLeftMs === 0) c.lane = restLane;
+        }
+        const targetY = c.lane === 0 ? 0 : 1;
+        c.vy += (targetY - c.yNorm) * 0.045 * dtMs;
+        c.vy *= Math.pow(0.72, dtMs / 16.67);
+        c.yNorm += c.vy;
+        if (Math.abs(targetY - c.yNorm) < 0.005 && Math.abs(c.vy) < 0.005) {
+          c.yNorm = targetY;
+          c.vy = 0;
+        }
+      };
+      updateCorePhys(this.core, this.playMode === 'coop' ? 0 : 1);
+      updateCorePhys(this.core2, 1);
 
       if (!this.tutFreeze) {
+        this._updateWaveSlides(dtMs);
         this._updateNotesLifecycle(dtMs);
       }
 
       this._updateZoneHints();
-      this._updateAmbientVfx(dtMs);
+      this._updateAmbientVfx(this.visualHitStopMs > 0 ? dtMs * 0.08 : dtMs);
 
       const endMs = this.track.totalBeats * (60000 / this.track.bpm);
       const allDone = this.track.isTutorial
@@ -2914,6 +3383,13 @@
 
       if (b.phase === 'active') {
         b.enterProg = Math.min(1, b.enterProg + dtMs * 0.0042);
+        // Boss shield + laser lock-on trigger at 35% HP or 6 beats before Boss end
+        if (!b.shieldTriggered && (b.hp <= 35 || t >= b.endMs - 6 * msPerBeat)) {
+          b.shieldTriggered = true;
+          b.shieldActive = true;
+          this.screenShake = Math.max(this.screenShake, 5);
+          this._spawnFloatText(0, '🛡 BOSS 护盾展开！击破终结核弹反激光！', '#ffd60a');
+        }
         // Boss cannon fire beams when bossShot notes enter sightline
         const pxPerMs = renderer.getPxPerMs(this.track);
         const sightMs = Math.max(700, (renderer.w - 130 - renderer.judgeX) / Math.max(0.2, pxPerMs));
@@ -2933,6 +3409,7 @@
       }
 
       b.hitFlash = Math.max(0, b.hitFlash - dtMs * 0.009);
+      b.reflectBeamLife = Math.max(0, b.reflectBeamLife - dtMs * 0.0014);
       b.fireFlash[0] = Math.max(0, b.fireFlash[0] - dtMs * 0.007);
       b.fireFlash[1] = Math.max(0, b.fireFlash[1] - dtMs * 0.007);
       for (let i = b.shotBeams.length - 1; i >= 0; i--) {
@@ -2945,13 +3422,51 @@
       }
     }
 
+    _triggerBossFinisher() {
+      const b = this.boss;
+      if (!b || !b.enabled || b.triggeredDefeat) return;
+      b.shieldActive = false;
+      b.shieldTriggered = true;
+      b.reflectBeamLife = 1.0;
+      b.hp = 0;
+      b.triggeredDefeat = true;
+      b.phase = 'defeated';
+      b.defeatAnimMs = 2600;
+      b.rewarded = true;
+      this.visualHitStopMs = 120;
+      this.screenShake = 18;
+      this.screenFlash = 0.85;
+      const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+      const bonus = 3000 * feverMult;
+      this.score += bonus;
+      this.hp = Math.min(this.maxHp, this.hp + 20);
+      audio.playHitSfx('bossFinisher');
+      input.rumble('bossFinisher', 'both');
+      const bx = renderer.w - 118;
+      const by = (renderer.laneY[0] + renderer.laneY[1]) / 2;
+      for (let i = 0; i < 4; i++) {
+        this.shockwaves.push({ x: bx, y: by, r: 24 + i * 28, maxR: 460 + i * 110, color: i % 2 === 0 ? '#ffd60a' : '#00e5ff', alpha: 1.0 });
+      }
+      for (let i = 0; i < 72; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 4.0 + Math.random() * 14.0;
+        this.particles.push({
+          x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          size: 4 + Math.random() * 7.5,
+          color: i % 3 === 0 ? '#ffd60a' : (i % 3 === 1 ? '#ff3d81' : '#00e5ff'),
+          life: 1.0, decay: 0.012 + Math.random() * 0.014
+        });
+      }
+      this._spawnFloatText(0, `⚡ LASER REFLECT · BOSS 斩杀! +${bonus}`, '#ffd60a');
+    }
+
     _damageBoss(lane, amt = 1) {
       const b = this.boss;
       if (!b || !b.enabled || b.phase !== 'active') return;
       b.hitFlash = 1.0;
       b.bossNotesHit += amt;
       const drop = (100 / Math.max(8, b.bossNotesTotal)) * amt;
-      b.hp = Math.max(4, b.hp - drop);
+      b.hp = Math.max(b.shieldActive ? 6 : 4, b.hp - drop);
       const fromY = renderer.laneY[lane === 2 ? 0 : lane] ?? renderer.laneY[1];
       b.counterBeams.push({
         x0: renderer.judgeX + 12, y0: fromY,
@@ -3027,15 +3542,19 @@
         const feverMult = this.feverActiveMs > 0 ? 2 : 1;
         this.score += 1500 * feverMult;
         this.comboPop = 1.0;
-        this._damageBoss(2, 4);
-        audio.playHitSfx('spinClear');
-        input.rumble('spinClear');
-        this._spawnHitBurst(0, '#ffd60a', 26);
-        this._spawnHitBurst(1, '#00e5ff', 26);
-        this._spawnShatteredNote(0, '#ffd60a', true);
-        this._spawnShatteredNote(1, '#ff3d81', true);
-        this._spawnFloatText(0, 'DUAL SPIN OVERDRIVE! +1500', '#ffd60a');
-        this.screenShake = 11;
+        if (note.isBossFinisher) {
+          this._triggerBossFinisher();
+        } else {
+          this._damageBoss(2, 4);
+          audio.playHitSfx('spinClear');
+          input.rumble('spinClear', 'both');
+          this._spawnHitBurst(0, '#ffd60a', 26);
+          this._spawnHitBurst(1, '#00e5ff', 26);
+          this._spawnShatteredNote(0, '#ffd60a', true);
+          this._spawnShatteredNote(1, '#ff3d81', true);
+          this._spawnFloatText(0, 'DUAL SPIN OVERDRIVE! +1500', '#ffd60a');
+          this.screenShake = 11;
+        }
       }
     }
 
@@ -3121,43 +3640,48 @@
 
     _processHitEvent(ev) {
       const j = getJudge();
-      const lane = ev.lane;
+      const player = ev.player === 1 ? 1 : 0;
+      const pm = this.playMode;
+      // In co-op mode: 1P strictly drives lane 0 (upper), 2P strictly drives lane 1 (lower)
+      const lane = pm === 'coop' ? player : ev.lane;
+      const activeCore = (pm === 'versus' || pm === 'coop') && player === 1 ? this.core2 : this.core;
+
       this.ringPulse[lane] = 1.0;
-      this.core.pulse = 1.0;
+      activeCore.pulse = 1.0;
 
       if (lane === 0) {
-        this.core.lane = 0;
-        this.core.airLeftMs = j.airHangMs;
+        activeCore.lane = 0;
+        activeCore.airLeftMs = pm === 'coop' ? 9999 : j.airHangMs;
       } else {
-        this.core.lane = 1;
-        this.core.airLeftMs = 0;
+        activeCore.lane = 1;
+        activeCore.airLeftMs = 0;
       }
 
       if (this.tutFreeze && this.tutActiveNote) {
         const tn = this.tutActiveNote;
         if (tn.tutNeed === 'upper' && lane === 0) {
           this.tutFreeze = false; this.tutActiveNote = null;
-          this._scoreNoteHit(tn, 0, lane); return;
+          this._scoreNoteHit(tn, 0, lane, false, player); return;
         }
         if (tn.tutNeed === 'lower' && lane === 1) {
           this.tutFreeze = false; this.tutActiveNote = null;
-          this._scoreNoteHit(tn, 0, lane); return;
+          this._scoreNoteHit(tn, 0, lane, false, player); return;
         }
         if (tn.tutNeed === 'double') {
           if (lane === 0) this.tutDoubleFlags.up = true;
           if (lane === 1) this.tutDoubleFlags.down = true;
           audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
-          input.rumble(lane === 0 ? 'upper' : 'lower');
+          input.rumble(lane === 0 ? 'upper' : 'lower', player);
           if (this.tutDoubleFlags.up && this.tutDoubleFlags.down) {
             this.tutFreeze = false; this.tutActiveNote = null;
-            this._scoreNoteHit(tn, 0, 2);
+            this._scoreNoteHit(tn, 0, 2, false, player);
           }
           return;
         }
         if (tn.tutNeed === 'hold_upper' && lane === 0) {
           this.tutFreeze = false; this.tutActiveNote = null;
           tn.holding = true; tn.holdReleaseElapsedMs = 0; tn.lastHoldTickMs = this.songTimeMs;
-          this._scoreNoteHit(tn, 0, 0, true); return;
+          this._scoreNoteHit(tn, 0, 0, true, player); return;
         }
         if (tn.tutNeed === 'mash') {
           this._hitMashNote(tn);
@@ -3170,7 +3694,7 @@
       for (const n of this.notes) {
         if (n.judged || n.type !== 'mash') continue;
         if (ev.timeMs >= n.timeMs - j.greatMs && ev.timeMs <= n.endTimeMs + 40) {
-          this._hitMashNote(n);
+          this._hitMashNote(n, player);
           return;
         }
       }
@@ -3179,9 +3703,15 @@
       let bestAbs = Infinity;
       let bestDiff = 0;
 
-      const oneBtn = !this.track.isTutorial && settings.oneButton;
+      const oneBtn = !this.track.isTutorial && pm === 'solo' && settings.oneButton;
+      const isVs = pm === 'versus';
       for (const n of this.notes) {
-        if (n.judged || n.holding || n.type === 'stick_target' || n.type === 'mash' || n.type === 'spin') continue;
+        if (n.type === 'stick_target' || n.type === 'mash' || n.type === 'spin' || n.type === 'wave_slide') continue;
+        if (isVs) {
+          if (player === 0 ? (n.judged1 || n.holding1) : (n.judged2 || n.holding2)) continue;
+        } else {
+          if (n.judged || n.holding) continue;
+        }
         const laneMatch = oneBtn || (n.type === 'double') || (n.lane === lane);
         if (!laneMatch) continue;
 
@@ -3189,7 +3719,8 @@
         const abs = Math.abs(diff);
 
         if (abs <= j.greatMs && abs < bestAbs) {
-          if (!oneBtn && n.type === 'double' && n.pendingDouble && n.pendingDouble.lane === lane) continue;
+          const pend = isVs ? (player === 0 ? n.pendingDouble1 : n.pendingDouble2) : n.pendingDouble;
+          if (!oneBtn && n.type === 'double' && pend && pend.lane === lane) continue;
           bestAbs = abs;
           bestDiff = diff;
           bestNote = n;
@@ -3206,18 +3737,24 @@
           if (oneBtn) {
             this.ringPulse[0] = 1.0;
             this.ringPulse[1] = 1.0;
-            this._scoreNoteHit(bestNote, bestDiff, 2);
-          } else if (!bestNote.pendingDouble) {
-            bestNote.pendingDouble = { lane, timeMs: ev.timeMs, diff: bestDiff };
-            audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
-            input.rumble(lane === 0 ? 'upper' : 'lower');
+            this._scoreNoteHit(bestNote, bestDiff, 2, false, player);
           } else {
-            const pairGap = Math.abs(ev.timeMs - bestNote.pendingDouble.timeMs);
-            if (pairGap <= j.doublePairMs) {
-              const avgDiff = (bestDiff + bestNote.pendingDouble.diff) / 2;
-              this._scoreNoteHit(bestNote, avgDiff, 2);
+            const pKey = isVs ? (player === 0 ? 'pendingDouble1' : 'pendingDouble2') : 'pendingDouble';
+            const pend = bestNote[pKey];
+            const pairWin = pm === 'coop' ? Math.max(140, j.doublePairMs) : j.doublePairMs;
+            if (!pend) {
+              bestNote[pKey] = { lane, player, timeMs: ev.timeMs, diff: bestDiff };
+              audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
+              input.rumble(lane === 0 ? 'upper' : 'lower', player);
             } else {
-              this._missNote(bestNote, '双押不同步');
+              const pairGap = Math.abs(ev.timeMs - pend.timeMs);
+              if (pairGap <= pairWin) {
+                const avgDiff = (bestDiff + pend.diff) / 2;
+                const coopBonus = (pm === 'coop' && pend.player !== player);
+                this._scoreNoteHit(bestNote, avgDiff, 2, false, player, coopBonus);
+              } else {
+                this._missNote(bestNote, '双押不同步', player);
+              }
             }
           }
           return;
@@ -3225,23 +3762,61 @@
 
         if (bestNote.type === 'hold') {
           const hitLane = oneBtn ? bestNote.lane : lane;
-          bestNote.holding = true;
-          bestNote.holdReleaseElapsedMs = 0;
-          bestNote.lastHoldTickMs = ev.timeMs;
-          this._scoreNoteHit(bestNote, bestDiff, hitLane, true);
+          if (isVs) {
+            if (player === 0) { bestNote.holding1 = true; bestNote.holdRel1 = 0; }
+            else { bestNote.holding2 = true; bestNote.holdRel2 = 0; }
+          } else {
+            bestNote.holding = true;
+            bestNote.holdReleaseElapsedMs = 0;
+            bestNote.lastHoldTickMs = ev.timeMs;
+          }
+          this._scoreNoteHit(bestNote, bestDiff, hitLane, true, player);
           return;
         }
 
-        this._scoreNoteHit(bestNote, bestDiff, oneBtn ? bestNote.lane : lane);
+        this._scoreNoteHit(bestNote, bestDiff, oneBtn ? bestNote.lane : lane, false, player);
         return;
       }
 
       audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
-      input.rumble(lane === 0 ? 'upper' : 'lower');
+      input.rumble(lane === 0 ? 'upper' : 'lower', player);
     }
 
-    _scoreNoteHit(note, diffMs, lane, keepOpenForHold = false) {
-      if (!keepOpenForHold) note.judged = true;
+    _recordTimingOffset(diffMs) {
+      if (this.track.isTutorial) return;
+      this.hitOffsets.push(diffMs);
+      this.recentOffsets.push({ off: diffMs, t: performance.now() });
+      if (this.recentOffsets.length > 20) this.recentOffsets.shift();
+      this.avgTimingMs += (diffMs - this.avgTimingMs) * 0.22;
+    }
+
+    _checkMilestone(comboVal) {
+      const tiers = [50, 100, 200, 300, 500];
+      for (let i = tiers.length - 1; i >= 0; i--) {
+        if (comboVal >= tiers[i] && this.lastMilestone < tiers[i]) {
+          this.lastMilestone = tiers[i];
+          this.milestoneTier = i + 1;
+          this.milestoneBanner = { text: `✦ ${tiers[i]} COMBO! ✦`, life: 1.0, tier: i + 1 };
+          this.screenFlash = Math.max(this.screenFlash, 0.28);
+          this.shockwaves.push({ x: renderer.judgeX, y: (renderer.laneY[0] + renderer.laneY[1]) / 2, r: 28, maxR: 460, color: i >= 2 ? '#ffd60a' : '#00ffa3', alpha: 0.92 });
+          audio.playHitSfx('milestone');
+          input.rumble('milestone', this.playMode === 'solo' ? 0 : 'both');
+          break;
+        }
+      }
+    }
+
+    _scoreNoteHit(note, diffMs, lane, keepOpenForHold = false, player = 0, coopSync = false) {
+      const isVs = this.playMode === 'versus';
+      if (!keepOpenForHold) {
+        if (isVs) {
+          if (player === 0) note.judged1 = true;
+          else note.judged2 = true;
+          if (note.judged1 && note.judged2) note.judged = true;
+        } else {
+          note.judged = true;
+        }
+      }
 
       const j = getJudge();
       const abs = Math.abs(diffMs);
@@ -3250,43 +3825,61 @@
 
       if (note.type === 'heart') {
         this.hp = Math.min(this.maxHp, this.hp + 18);
-        this.score += 300 * feverMult;
-        this.combo++;
-        this.maxCombo = Math.max(this.maxCombo, this.combo);
-        this.perfectCount++;
+        const pts = 300 * feverMult;
+        if (isVs) {
+          const ps = this.pStats[player];
+          ps.score += pts; ps.combo++; ps.maxCombo = Math.max(ps.maxCombo, ps.combo); ps.perfect++;
+        } else {
+          this.score += pts; this.combo++; this.maxCombo = Math.max(this.maxCombo, this.combo); this.perfectCount++;
+        }
         audio.playHitSfx('heart');
-        input.rumble('upper');
+        input.rumble('upper', player);
         this._spawnHitBurst(lane, '#00ffa3', 18);
         this._spawnFloatText(lane, 'HP +18', '#00ffa3');
         return;
       }
 
-      if (!this.track.isTutorial) {
-        this.hitOffsets.push(diffMs);
-        this.recentOffsets.push(diffMs);
-        if (this.recentOffsets.length > 16) this.recentOffsets.shift();
-      }
-
-      if (isPerfect) {
-        this.perfectCount++;
-        this.score += (note.type === 'double' ? 400 : 250) * feverMult + (note.heavy ? 50 * feverMult : 0);
-        this._spawnFloatText(lane === 2 ? 0 : lane, note.heavy ? 'PERFECT ★' : 'PERFECT', note.heavy ? '#ffd60a' : '#00e5ff');
+      if (isVs) {
+        const ps = this.pStats[player];
+        ps.hitOffsets.push(diffMs);
+        const pts = (isPerfect
+          ? (note.type === 'double' ? 400 : 250) * feverMult + (note.heavy ? 50 * feverMult : 0)
+          : (note.type === 'double' ? 260 : 160) * feverMult + (note.heavy ? 30 * feverMult : 0));
+        ps.score += pts;
+        ps.combo++;
+        ps.maxCombo = Math.max(ps.maxCombo, ps.combo);
+        if (isPerfect) ps.perfect++; else ps.great++;
+        if (player === 0) {
+          this._recordTimingOffset(diffMs);
+          this.score = ps.score; this.combo = ps.combo; this.maxCombo = ps.maxCombo;
+          this.perfectCount = ps.perfect; this.greatCount = ps.great;
+        }
+        this._checkMilestone(ps.combo);
+        this._spawnFloatText(lane === 2 ? 0 : lane, `${player + 1}P ${isPerfect ? 'PERFECT' : 'GREAT'}`, player === 0 ? '#00e5ff' : '#ff3d81');
       } else {
-        this.greatCount++;
-        this.score += (note.type === 'double' ? 260 : 160) * feverMult + (note.heavy ? 30 * feverMult : 0);
-        const dir = diffMs < 0 ? 'GREAT · EARLY' : 'GREAT · LATE';
-        this._spawnFloatText(lane === 2 ? 0 : lane, dir, '#ffd60a');
+        this._recordTimingOffset(diffMs);
+        if (isPerfect) {
+          this.perfectCount++;
+          this.score += (note.type === 'double' ? 400 : 250) * feverMult + (note.heavy ? 50 * feverMult : 0) + (coopSync ? 120 * feverMult : 0);
+          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : (note.heavy ? 'PERFECT ★' : 'PERFECT'), (coopSync || note.heavy) ? '#ffd60a' : '#00e5ff');
+        } else {
+          this.greatCount++;
+          this.score += (note.type === 'double' ? 260 : 160) * feverMult + (note.heavy ? 30 * feverMult : 0) + (coopSync ? 120 * feverMult : 0);
+          const dir = diffMs < 0 ? 'GREAT · EARLY' : 'GREAT · LATE';
+          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : dir, '#ffd60a');
+        }
+        this.combo++;
+        this.comboPop = 1.0;
+        this.maxCombo = Math.max(this.maxCombo, this.combo);
+        this._checkMilestone(this.combo);
       }
 
-      this.combo++;
-      this.comboPop = 1.0;
-      this.maxCombo = Math.max(this.maxCombo, this.combo);
       this._addFever(note.type === 'double' ? 9 : (note.heavy ? 7 : 5));
       this._damageBoss(lane, note.type === 'double' ? 1.5 : 1);
 
       if (note.type === 'double') {
         audio.playHitSfx('double');
-        input.rumble('double');
+        input.rumble('double', this.playMode === 'coop' ? 'both' : player);
         this._spawnHitBurst(0, '#ffd60a', 18);
         this._spawnHitBurst(1, '#ffd60a', 18);
         this._spawnSlashArc(0, '#ffd60a', true);
@@ -3296,7 +3889,7 @@
         this.screenShake = Math.max(this.screenShake, 6);
       } else if (note.heavy) {
         audio.playHitSfx('heavy');
-        input.rumble('heavy');
+        input.rumble('heavy', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
         this._spawnHitBurst(lane, '#ffd60a', 22);
         this._spawnSlashArc(lane, '#ffd60a', true);
@@ -3304,7 +3897,7 @@
         this.screenShake = Math.max(this.screenShake, 5.5);
       } else {
         audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
-        input.rumble(lane === 0 ? 'upper' : 'lower');
+        input.rumble(lane === 0 ? 'upper' : 'lower', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
         this._spawnHitBurst(lane, col, isPerfect ? 16 : 10);
         this._spawnSlashArc(lane, col, false);
@@ -3312,16 +3905,21 @@
       }
     }
 
-    _hitMashNote(note) {
+    _hitMashNote(note, player = 0) {
       note.hits++;
       note.recoil = 1.0;
       const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+      if (this.playMode === 'versus') {
+        this.pStats[player].score += 120 * feverMult;
+        this.pStats[player].combo++;
+        this.pStats[player].maxCombo = Math.max(this.pStats[player].maxCombo, this.pStats[player].combo);
+      }
       this.score += 120 * feverMult;
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
       this._addFever(3.5);
       audio.playHitSfx('mash', note.hits);
-      input.rumble('mash');
+      input.rumble('mash', this.playMode === 'coop' ? 'both' : player);
       this._spawnHitBurst(1, '#ffd60a', 9);
       this.screenShake = Math.max(this.screenShake, 4);
 
@@ -3329,17 +3927,41 @@
         note.judged = true;
         this.perfectCount++;
         this.score += 1000 * feverMult;
+        if (this.playMode === 'versus') { this.pStats[player].score += 1000 * feverMult; this.pStats[player].perfect++; }
         this.comboPop = 1.0;
-        this._damageBoss(2, 2.5);
-        this._spawnHitBurst(0, '#ffd60a', 26);
-        this._spawnHitBurst(1, '#ff3d81', 26);
-        this._spawnShatteredNote(1, '#ffd60a', true);
-        this._spawnFloatText(0, 'CORE SHATTERED! +1000', '#ffd60a');
-        this.screenShake = 10;
+        if (note.isBossFinisher) {
+          this._triggerBossFinisher();
+        } else {
+          this._damageBoss(2, 2.5);
+          this._spawnHitBurst(0, '#ffd60a', 26);
+          this._spawnHitBurst(1, '#ff3d81', 26);
+          this._spawnShatteredNote(1, '#ffd60a', true);
+          this._spawnFloatText(0, 'CORE SHATTERED! +1000', '#ffd60a');
+          this.screenShake = 10;
+        }
       }
     }
 
-    _missNote(note, label = 'MISS') {
+    _missNote(note, label = 'MISS', player = -1) {
+      if (this.feverShieldMs > 0 && !this.track.isTutorial) {
+        note.judged = true;
+        note.holding = false;
+        return;
+      }
+      if (this.playMode === 'versus' && (player === 0 || player === 1)) {
+        if (player === 0) { note.judged1 = true; note.holding1 = false; }
+        else { note.judged2 = true; note.holding2 = false; }
+        if (note.judged1 && note.judged2) note.judged = true;
+        const ps = this.pStats[player];
+        ps.combo = 0;
+        ps.miss++;
+        if (player === 0) { this.combo = 0; this.missCount = ps.miss; }
+        audio.playHitSfx('miss');
+        input.rumble('damage', player);
+        this._spawnFloatText(note.lane === 2 ? 1 : note.lane, `${player + 1}P ${label}`, '#ff453a');
+        return;
+      }
+
       note.judged = true;
       note.holding = false;
       this.combo = 0;
@@ -3350,22 +3972,118 @@
         this.hp = Math.max(minHp, this.hp - dmg);
       }
       audio.playHitSfx('miss');
-      input.rumble('damage');
+      input.rumble('damage', this.playMode === 'coop' ? 'both' : 0);
       this.screenShake = Math.max(this.screenShake, 7);
       this._spawnFloatText(note.lane === 2 ? 1 : note.lane, label, '#ff453a');
     }
 
+    _activateFeverNow() {
+      this.feverReady = false;
+      this.fever = 100;
+      this.feverActiveMs = 8000;
+      this.screenFlash = Math.max(this.screenFlash, 0.56);
+      this.screenShake = Math.max(this.screenShake, 8);
+      audio.playHitSfx('feverStart');
+      input.rumble('fever', this.playMode === 'solo' ? 0 : 'both');
+      this._spawnFloatText(0, '★ FEVER OVERDRIVE ×2! ★', '#ffd60a');
+      this.shockwaves.push({ x: renderer.judgeX, y: (renderer.laneY[0] + renderer.laneY[1]) / 2, r: 24, maxR: 460, color: '#ffd60a', alpha: 0.95 });
+    }
+
+    triggerManualFever() {
+      if (this.state !== 'playing' || !settings.manualFever || !this.feverReady || this.feverActiveMs > 0) return false;
+      const t = this.songTimeMs;
+      const j = getJudge();
+      this._activateFeverNow();
+      this.feverShieldMs = 1200;
+      this.hp = Math.min(this.maxHp, this.hp + 15);
+      // Clear incoming notes within [t - greatMs, t + 320ms] as instant Perfect
+      let cleared = 0;
+      for (const n of this.notes) {
+        if (n.judged || (n.type !== 'normal' && n.type !== 'double')) continue;
+        if (n.timeMs >= t - j.greatMs && n.timeMs <= t + 320) {
+          this._scoreNoteHit(n, 0, n.type === 'double' ? 2 : n.lane, false, 0);
+          if (this.playMode === 'versus' && !n.judged2) {
+            this._scoreNoteHit(n, 0, n.type === 'double' ? 2 : n.lane, false, 1);
+          }
+          cleared++;
+        }
+      }
+      this._spawnFloatText(0, cleared > 0 ? `🔥 大招爆发! HP+15 · 瞬清×${cleared}` : '🔥 大招爆发! HP+15', '#ffd60a');
+      return true;
+    }
+
     _addFever(amount) {
-      if (this.feverActiveMs > 0) return;
+      if (this.feverActiveMs > 0 || this.feverReady) return;
       this.fever = Math.min(100, this.fever + amount);
       if (this.fever >= 100) {
-        this.feverActiveMs = 8000;
-        this.screenFlash = Math.max(this.screenFlash, 0.52);
-        this.screenShake = Math.max(this.screenShake, 7);
-        audio.playHitSfx('feverStart');
-        input.rumble('fever');
-        this._spawnFloatText(0, '★ FEVER OVERDRIVE ×2! ★', '#ffd60a');
-        this.shockwaves.push({ x: renderer.judgeX, y: (renderer.laneY[0] + renderer.laneY[1]) / 2, r: 24, maxR: 420, color: '#ffd60a', alpha: 0.95 });
+        if (settings.manualFever && !this.track.isTutorial) {
+          this.feverReady = true;
+          this._spawnFloatText(0, '⚡ 大招已就绪！按 L3/R3/Shift 引爆', '#ffd60a');
+        } else {
+          this._activateFeverNow();
+        }
+      }
+    }
+
+    _updateWaveSlides(dtMs) {
+      const t = this.songTimeMs;
+      this.waveActive = null;
+      const feverMult = this.feverActiveMs > 0 ? 2 : 1;
+
+      for (const n of this.notes) {
+        if (n.judged || n.type !== 'wave_slide') continue;
+        if (t < n.timeMs) continue;
+        if (t <= n.endTimeMs) {
+          this.waveActive = n;
+          const u = Math.max(0, Math.min(1, (t - n.timeMs) / Math.max(1, n.durationMs)));
+          const targetY = 0.5 - 0.44 * Math.sin(2 * Math.PI * (n.cycles || 1.5) * u + (n.phase || 0));
+          const y1 = input.stickYNorm;
+          const y2 = input.p2StickYNorm;
+          while (t >= n.waveTickMs) {
+            n.waveTickMs += 110;
+            n.waveTotalTicks++;
+            if (this.playMode === 'versus') {
+              const hit1 = Math.abs(y1 - targetY) <= 0.28;
+              const hit2 = Math.abs(y2 - targetY) <= 0.28;
+              if (hit1) { n.waveHitTicks1++; this.pStats[0].score += 45 * feverMult; this.pStats[0].combo++; this.pStats[0].maxCombo = Math.max(this.pStats[0].maxCombo, this.pStats[0].combo); }
+              if (hit2) { n.waveHitTicks2++; this.pStats[1].score += 45 * feverMult; this.pStats[1].combo++; this.pStats[1].maxCombo = Math.max(this.pStats[1].maxCombo, this.pStats[1].combo); }
+              if (hit1 || hit2) {
+                n.waveHitTicks++;
+                audio.playHitSfx('waveTick', n.waveHitTicks);
+                this._spawnHitBurst(targetY < 0.5 ? 0 : 1, hit1 ? '#00ffa3' : '#ff3d81', 3);
+              }
+            } else {
+              const dist = this.playMode === 'coop' ? Math.min(Math.abs(y1 - targetY), Math.abs(y2 - targetY)) : Math.abs(y1 - targetY);
+              if (dist <= 0.28) {
+                n.waveHitTicks++;
+                this.score += 45 * feverMult;
+                this.combo++;
+                this.maxCombo = Math.max(this.maxCombo, this.combo);
+                this._checkMilestone(this.combo);
+                audio.playHitSfx('waveTick', n.waveHitTicks);
+                input.rumble('waveTick', this.playMode === 'coop' ? 'both' : 0);
+                const sy = renderer.laneY[0] + (renderer.laneY[1] - renderer.laneY[0]) * targetY;
+                this.particles.push({
+                  x: renderer.judgeX + 4, y: sy,
+                  vx: -2.2 - Math.random() * 2.5, vy: (Math.random() - 0.5) * 4.2,
+                  size: 3.5 + Math.random() * 3.5, color: '#00ffa3', life: 0.95, decay: 0.04
+                });
+              }
+            }
+          }
+        } else {
+          n.judged = true;
+          const ratio = n.waveHitTicks / Math.max(1, n.waveTotalTicks);
+          if (ratio >= 0.55) {
+            this.perfectCount++; this.score += 600 * feverMult;
+            this._spawnFloatText(0, `WAVE PERFECT! +${600 * feverMult}`, '#00ffa3');
+          } else if (ratio >= 0.25) {
+            this.greatCount++; this.score += 300 * feverMult;
+            this._spawnFloatText(0, `WAVE CLEAR +${300 * feverMult}`, '#ffd60a');
+          } else {
+            this._missNote(n, '冲浪偏离');
+          }
+        }
       }
     }
 
@@ -3388,8 +4106,39 @@
       const msPerBeat = 60000 / this.track.bpm;
 
       for (const n of this.notes) {
-        if (n.judged) continue;
+        if (n.judged || n.type === 'wave_slide') continue;
         if (n.recoil > 0) n.recoil = Math.max(0, n.recoil - dtMs * 0.008);
+
+        if (this.playMode === 'versus' && n.type !== 'mash' && n.type !== 'spin' && n.type !== 'stick_target') {
+          for (let p = 0; p < 2; p++) {
+            const jKey = p === 0 ? 'judged1' : 'judged2';
+            const hKey = p === 0 ? 'holding1' : 'holding2';
+            const rKey = p === 0 ? 'holdRel1' : 'holdRel2';
+            const pdKey = p === 0 ? 'pendingDouble1' : 'pendingDouble2';
+            if (n[jKey]) continue;
+            if (n.type === 'double' && n[pdKey] && (t > n[pdKey].timeMs + j.doublePairMs + 15 || t > n.timeMs + j.greatMs)) {
+              this._missNote(n, 'MISS', p); continue;
+            }
+            if (n.type === 'hold' && n[hKey]) {
+              const held = input.isLaneHeld(n.lane, p);
+              if (t >= n.endTimeMs - j.holdReleaseMs) {
+                n[jKey] = true; n[hKey] = false;
+                this.pStats[p].score += 250 * (this.feverActiveMs > 0 ? 2 : 1);
+                if (n.judged1 && n.judged2) n.judged = true;
+                this._spawnHitBurst(n.lane, p === 0 ? '#00e5ff' : '#ff3d81', 10);
+              } else if (!held) {
+                n[rKey] += dtMs;
+                if (n[rKey] > HW.HOLD_SWAP_GRACE_MS) this._missNote(n, '松手过早', p);
+              } else { n[rKey] = 0; }
+              continue;
+            }
+            if (t > n.timeMs + j.greatMs) {
+              if (n.type === 'heart') { n[jKey] = true; if (n.judged1 && n.judged2) n.judged = true; }
+              else this._missNote(n, 'MISS', p);
+            }
+          }
+          continue;
+        }
 
         if (n.type === 'double' && n.pendingDouble) {
           if (t > n.pendingDouble.timeMs + j.doublePairMs + 15 || t > n.timeMs + j.greatMs) {
@@ -3513,9 +4262,18 @@
     }
 
     _spawnFloatText(lane, text, color) {
+      const baseX = renderer.judgeX + (text.startsWith('2P ') ? 96 : 24);
+      let baseY = (renderer.laneY[lane] ?? renderer.laneY[1]) - 54;
+      for (const f of this.floatTexts) {
+        if (Math.abs(f.x - baseX) < 80 && Math.abs(f.y - baseY) < 22) {
+          baseY -= 24;
+        }
+      }
+      if (baseY < 130) baseY = Math.max(130, (renderer.laneY[lane] ?? renderer.laneY[1]) - 54);
+      if (this.floatTexts.length >= 12) this.floatTexts.shift();
       this.floatTexts.push({
-        x: renderer.judgeX + 24,
-        y: (renderer.laneY[lane] ?? renderer.laneY[1]) - 54,
+        x: baseX,
+        y: baseY,
         text,
         color,
         life: 1.0
@@ -3871,6 +4629,39 @@
         ctx.restore();
       }
 
+      // Boss shield charge lock-on laser & hexagonal barrier
+      if (b.phase === 'active' && b.shieldActive) {
+        const pulse = 0.5 + 0.5 * Math.sin(nowPerf * 0.016);
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 214, 10, ${0.28 + pulse * 0.36})`;
+        ctx.lineWidth = 6 + pulse * 5;
+        ctx.shadowColor = '#ffd60a';
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.moveTo(bx - 52, by);
+        ctx.lineTo(this.judgeX + 55, by);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Giant Boss-finisher laser reflect beam (Player -> Boss)
+      if (b.reflectBeamLife > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, b.reflectBeamLife * 1.15);
+        const beamH = 22 + b.reflectBeamLife * 52;
+        const rg = ctx.createLinearGradient(0, midY - beamH / 2, 0, midY + beamH / 2);
+        rg.addColorStop(0, 'rgba(0, 229, 255, 0)');
+        rg.addColorStop(0.28, 'rgba(0, 229, 255, 0.85)');
+        rg.addColorStop(0.5, '#ffffff');
+        rg.addColorStop(0.72, 'rgba(255, 214, 10, 0.92)');
+        rg.addColorStop(1, 'rgba(255, 61, 129, 0)');
+        ctx.fillStyle = rg;
+        ctx.shadowColor = '#ffd60a';
+        ctx.shadowBlur = 32;
+        ctx.fillRect(this.judgeX, midY - beamH / 2, w - this.judgeX, beamH);
+        ctx.restore();
+      }
+
       // Counter beams (Player -> Boss)
       for (const cb of b.counterBeams) {
         ctx.save();
@@ -3952,6 +4743,28 @@
         ctx.beginPath();
         ctx.arc(-44, cy, 9 + fl * 6, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // Hexagonal energy barrier when Boss shield is active
+      if (b.phase === 'active' && b.shieldActive) {
+        ctx.save();
+        ctx.rotate(nowPerf * 0.0022);
+        ctx.strokeStyle = '#00e5ff';
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.lineWidth = 3.5;
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 22;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2;
+          const r = 82;
+          if (i === 0) ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r);
+          else ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
 
@@ -4124,6 +4937,7 @@
     _drawNotes(ctx, eng, nowPerf) {
       const pxPerMs = this.getPxPerMs(eng.track);
       const t = eng.songTimeMs;
+      const bossPat = (eng.boss && eng.boss.enabled) ? (eng.boss.pattern || 'barrage') : 'barrage';
 
       for (const n of eng.notes) {
         if (n.judged) continue;
@@ -4132,6 +4946,11 @@
         const endX = this.judgeX + (n.endTimeMs - t) * pxPerMs;
 
         if (x > this.w + 130 || (n.durationMs > 0 ? endX < -130 : x < -110)) continue;
+
+        if (n.type === 'wave_slide') {
+          this._drawWaveSlide(ctx, eng, n, pxPerMs, t, nowPerf);
+          continue;
+        }
 
         if (n.type === 'double') {
           const y0 = this.laneY[0];
@@ -4147,8 +4966,8 @@
           ctx.stroke();
           ctx.restore();
 
-          this._drawPrismNote(ctx, x, y0, '#00e5ff', '#ffd60a', nowPerf, 0, n.heavy, n.bossShot, dt);
-          this._drawPrismNote(ctx, x, y1, '#ff3d81', '#ffd60a', nowPerf, 1, n.heavy, n.bossShot, dt);
+          this._drawPrismNote(ctx, x, y0, '#00e5ff', '#ffd60a', nowPerf, 0, n.heavy, n.bossShot, dt, bossPat);
+          this._drawPrismNote(ctx, x, y1, '#ff3d81', '#ffd60a', nowPerf, 1, n.heavy, n.bossShot, dt, bossPat);
         } else if (n.type === 'hold') {
           const y = this.laneY[n.lane];
           const col = n.lane === 0 ? '#00e5ff' : '#ff3d81';
@@ -4181,7 +5000,7 @@
           ctx.fill();
           ctx.restore();
 
-          this._drawPrismNote(ctx, headX, y, col, '#ffffff', nowPerf, n.lane, false, n.bossShot);
+          this._drawPrismNote(ctx, headX, y, col, '#ffffff', nowPerf, n.lane, false, n.bossShot, dt, bossPat);
         } else if (n.type === 'stick_target') {
           this._drawStickTarget(ctx, x, this.laneY[n.lane], n.lane, nowPerf);
         } else if (n.type === 'mash') {
@@ -4196,14 +5015,104 @@
           this._drawHeartCrystal(ctx, x, this.laneY[n.lane], nowPerf);
         } else {
           const col = n.lane === 0 ? '#00e5ff' : '#ff3d81';
-          this._drawPrismNote(ctx, x, this.laneY[n.lane], col, '#ffffff', nowPerf, n.lane, n.heavy, n.bossShot, dt);
+          this._drawPrismNote(ctx, x, this.laneY[n.lane], col, '#ffffff', nowPerf, n.lane, n.heavy, n.bossShot, dt, bossPat);
         }
       }
     }
 
-    _drawPrismNote(ctx, x, y, color, rimColor, nowPerf, lane = 0, heavy = false, bossShot = false, dtMs = 999) {
+    _drawWaveSlide(ctx, eng, note, pxPerMs, t, nowPerf) {
+      const y0 = this.laneY[0];
+      const y1 = this.laneY[1];
+      const spanY = y1 - y0;
+      const samples = 48;
+      const cycles = note.cycles || 1.5;
+      const phase = note.phase || 0;
+
       ctx.save();
-      ctx.translate(x, y);
+      // Ribbon glow path
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const u = i / samples;
+        const nt = note.timeMs + u * note.durationMs;
+        const sx = this.judgeX + (nt - t) * pxPerMs;
+        const yn = 0.5 - 0.44 * Math.sin(2 * Math.PI * cycles * u + phase);
+        const sy = y0 + spanY * yn;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.strokeStyle = 'rgba(0, 255, 163, 0.25)';
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      ctx.strokeStyle = '#00ffa3';
+      ctx.lineWidth = 6;
+      ctx.shadowColor = '#00ffa3';
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+
+      // Glowing wave guide beads
+      const beads = 12;
+      for (let i = 0; i <= beads; i++) {
+        const u = i / beads;
+        const nt = note.timeMs + u * note.durationMs;
+        const sx = this.judgeX + (nt - t) * pxPerMs;
+        if (sx < this.judgeX - 30 || sx > this.w + 40) continue;
+        const yn = 0.5 - 0.44 * Math.sin(2 * Math.PI * cycles * u + phase);
+        const sy = y0 + spanY * yn;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      }
+
+      // First-time wave prompt
+      const startX = this.judgeX + (note.timeMs - t) * pxPerMs;
+      if (startX > this.judgeX - 180 && startX < this.w - 40) {
+        ctx.shadowBlur = 0;
+        ctx.font = '800 13px "PingFang SC", sans-serif';
+        ctx.fillStyle = '#00ffa3';
+        ctx.textAlign = 'left';
+        ctx.fillText('〰 推左摇杆 / W·S 顺波冲浪', Math.max(this.judgeX, startX), y0 - 44);
+      }
+
+      // Active surf cursor indicator on judge line
+      if (t >= note.timeMs && t <= note.endTimeMs) {
+        const uNow = Math.max(0, Math.min(1, (t - note.timeMs) / Math.max(1, note.durationMs)));
+        const targetY = y0 + spanY * (0.5 - 0.44 * Math.sin(2 * Math.PI * cycles * uNow + phase));
+        const curY = y0 + spanY * input.stickYNorm;
+        const aligned = Math.abs(input.stickYNorm - (0.5 - 0.44 * Math.sin(2 * Math.PI * cycles * uNow + phase))) <= 0.28;
+        ctx.beginPath();
+        ctx.moveTo(this.judgeX, targetY);
+        ctx.lineTo(this.judgeX, curY);
+        ctx.strokeStyle = aligned ? '#ffd60a' : 'rgba(255,61,129,0.6)';
+        ctx.lineWidth = aligned ? 4 : 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.judgeX, targetY, 13 + Math.sin(nowPerf * 0.02) * 3, 0, Math.PI * 2);
+        ctx.fillStyle = aligned ? '#ffd60a' : '#00ffa3';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    _drawPrismNote(ctx, x, y, color, rimColor, nowPerf, lane = 0, heavy = false, bossShot = false, dtMs = 999, bossPattern = 'barrage') {
+      ctx.save();
+      // Boss signature barrage visuals (all converge accurately onto exact lane Y before dt=240ms!)
+      let drawY = y;
+      let alpha = 1.0;
+      if (bossShot && dtMs > 0) {
+        if (bossPattern === 'petal' && dtMs > 240) {
+          const factor = Math.min(1, (dtMs - 240) / 520);
+          drawY += Math.sin(nowPerf * 0.008 + x * 0.03) * 18 * factor;
+        } else if (bossPattern === 'phantom' && dtMs > 360) {
+          alpha = 0.28 + 0.72 * Math.abs(Math.sin(nowPerf * 0.015 + x * 0.05));
+        }
+      }
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, drawY);
 
       // Approach shrink timing ring so hitting on beat feels intuitive
       if (dtMs > 0 && dtMs <= 420) {
@@ -4218,11 +5127,19 @@
       }
 
       if (bossShot) {
-        const tg = ctx.createLinearGradient(0, 0, 52, 0);
-        tg.addColorStop(0, heavy ? 'rgba(255,214,10,0.68)' : 'rgba(255,51,102,0.58)');
-        tg.addColorStop(1, 'rgba(0,0,0,0)');
+        const tg = ctx.createLinearGradient(0, 0, 56, 0);
+        if (bossPattern === 'petal') {
+          tg.addColorStop(0, 'rgba(255, 126, 182, 0.72)');
+          tg.addColorStop(1, 'rgba(255, 214, 10, 0)');
+        } else if (bossPattern === 'phantom') {
+          tg.addColorStop(0, 'rgba(179, 102, 255, 0.72)');
+          tg.addColorStop(1, 'rgba(0, 229, 255, 0)');
+        } else {
+          tg.addColorStop(0, heavy ? 'rgba(255,214,10,0.78)' : 'rgba(255,51,102,0.72)');
+          tg.addColorStop(1, 'rgba(255, 159, 10, 0)');
+        }
         ctx.fillStyle = tg;
-        ctx.fillRect(0, heavy ? -14 : -9, 52, heavy ? 28 : 18);
+        ctx.fillRect(0, heavy ? -15 : -10, 56, heavy ? 30 : 20);
       }
 
       const sc = heavy ? 1.26 : 1.0;
@@ -4397,7 +5314,13 @@
       ctx.font = '900 18px "Inter", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`连打 ×${remain}`, 0, 0);
+      ctx.fillText(note.isBossFinisher ? `终结 ×${remain}` : `连打 ×${remain}`, 0, 0);
+      if (note.isBossFinisher) {
+        ctx.shadowBlur = 0;
+        ctx.font = '900 13px "PingFang SC", sans-serif';
+        ctx.fillStyle = '#ffd60a';
+        ctx.fillText('⚡ 击破弹反斩杀 BOSS!', 0, -60);
+      }
       ctx.restore();
     }
 
@@ -4488,7 +5411,7 @@
       ctx.font = '900 14px "PingFang SC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd60a';
-      let msg = '左右双摇杆一起疯狂转圈！';
+      let msg = note.isBossFinisher ? '⚡ 终结旋涡！转满弹反激光斩杀 BOSS！' : '左右双摇杆一起疯狂转圈！';
       if (progL >= 1 && progR < 1) msg = '左摇杆完成！快继续转【右摇杆 R】!';
       else if (progR >= 1 && progL < 1) msg = '右摇杆完成！快继续转【左摇杆 L】!';
       ctx.fillText(msg, 0, -r - 22);
@@ -4518,58 +5441,73 @@
     }
 
     _drawLightCore(ctx, eng, nowPerf, isFever) {
-      const x = this.judgeX - 2;
-      const y = this.laneY[0] + (this.laneY[1] - this.laneY[0]) * eng.core.yNorm;
-      const col = isFever ? '#ffd60a' : (eng.core.yNorm < 0.5 ? '#00e5ff' : '#ff3d81');
+      const drawSingle = (core, fixedCol, tagText) => {
+        const x = this.judgeX - 2;
+        const y = this.laneY[0] + (this.laneY[1] - this.laneY[0]) * core.yNorm;
+        const col = isFever ? '#ffd60a' : (fixedCol || (core.yNorm < 0.5 ? '#00e5ff' : '#ff3d81'));
 
-      eng.core.trail.unshift({ x, y, col });
-      if (eng.core.trail.length > 22) eng.core.trail.pop();
-      for (let i = 0; i < eng.core.trail.length; i++) eng.core.trail[i].x -= 9.5;
+        core.trail.unshift({ x, y, col });
+        if (core.trail.length > 22) core.trail.pop();
+        for (let i = 0; i < core.trail.length; i++) core.trail[i].x -= 9.5;
 
-      if (eng.core.trail.length > 2) {
-        ctx.save();
-        for (let i = 0; i < eng.core.trail.length - 1; i++) {
-          const p0 = eng.core.trail[i];
-          const p1 = eng.core.trail[i + 1];
-          const ratio = 1 - i / eng.core.trail.length;
-          ctx.strokeStyle = p0.col;
-          ctx.globalAlpha = ratio * 0.58;
-          ctx.lineWidth = ratio * 16;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.stroke();
+        if (core.trail.length > 2) {
+          ctx.save();
+          for (let i = 0; i < core.trail.length - 1; i++) {
+            const p0 = core.trail[i];
+            const p1 = core.trail[i + 1];
+            const ratio = 1 - i / core.trail.length;
+            ctx.strokeStyle = p0.col;
+            ctx.globalAlpha = ratio * 0.58;
+            ctx.lineWidth = ratio * 16;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
+
+        ctx.save();
+        ctx.translate(x, y);
+        const pulse = core.pulse;
+
+        const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, 40 + pulse * 14);
+        aura.addColorStop(0, '#ffffff');
+        aura.addColorStop(0.32, col);
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, 40 + pulse * 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.rotate(nowPerf * 0.005);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 16;
+        const d = 18 + pulse * 5;
+        ctx.strokeRect(-d / 2, -d / 2, d, d);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 9 + pulse * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
         ctx.restore();
-      }
 
-      ctx.save();
-      ctx.translate(x, y);
-      const pulse = eng.core.pulse;
+        if (tagText) {
+          ctx.save();
+          ctx.font = '900 11px "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = col;
+          ctx.fillText(tagText, x, y - 34);
+          ctx.restore();
+        }
+      };
 
-      const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, 40 + pulse * 14);
-      aura.addColorStop(0, '#ffffff');
-      aura.addColorStop(0.32, col);
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, 0, 40 + pulse * 14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.rotate(nowPerf * 0.005);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.shadowColor = col;
-      ctx.shadowBlur = 16;
-      const d = 18 + pulse * 5;
-      ctx.strokeRect(-d / 2, -d / 2, d, d);
-
-      ctx.beginPath();
-      ctx.arc(0, 0, 9 + pulse * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.restore();
+      const isDual = eng.playMode === 'coop' || eng.playMode === 'versus';
+      drawSingle(eng.core, isDual ? '#00e5ff' : null, isDual ? '1P' : '');
+      if (isDual) drawSingle(eng.core2, '#ff3d81', '2P');
     }
 
     _drawVfx(ctx, eng) {
@@ -4655,7 +5593,8 @@
         if (Number(settings.playbackRate) < 1) assistTags.push(`${settings.playbackRate}×`);
       }
       const assistSuffix = assistTags.length ? `  ·  [${assistTags.join('/')}]` : '';
-      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${fmtT(curSec)} / ${fmtT(totSec)}${assistSuffix}`, 22, 30);
+      const titleMaxW = eng.playMode === 'versus' ? Math.max(260, w * 0.36) : Math.max(380, w * 0.45);
+      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${fmtT(curSec)} / ${fmtT(totSec)}${assistSuffix}`, 22, 26, titleMaxW);
 
       const barW = 210;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -4668,15 +5607,15 @@
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       this._roundRect(ctx, 22, 58, barW, 8, 4);
       ctx.fill();
-      ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : '#00e5ff';
+      ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : (eng.feverReady ? '#ff9f0a' : '#00e5ff');
       this._roundRect(ctx, 22, 58, barW * (eng.fever / 100), 8, 4);
       ctx.fill();
 
       ctx.font = '700 11px "Inter", sans-serif';
       ctx.fillStyle = '#8ea0c8';
       ctx.fillText(`HP ${Math.ceil(eng.hp)}`, 240, 51);
-      ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : '#00e5ff';
-      ctx.fillText(eng.feverActiveMs > 0 ? 'FEVER ×2!' : `FEVER ${Math.floor(eng.fever)}%`, 240, 66);
+      ctx.fillStyle = (eng.feverActiveMs > 0 || eng.feverReady) ? '#ffd60a' : '#00e5ff';
+      ctx.fillText(eng.feverActiveMs > 0 ? 'FEVER ×2!' : (eng.feverReady ? '⚡ 大招就绪 (L3/R3/Shift)' : `FEVER ${Math.floor(eng.fever)}%`), 240, 66);
 
       // Section & continuous emotion pill
       const sec = eng.currentSection || { label: '序章' };
@@ -4713,58 +5652,116 @@
         ctx.restore();
       }
 
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 28px "Inter", monospace';
-      ctx.fillText(String(Math.floor(eng.score)).padStart(7, '0'), w / 2, 42);
+      if (eng.playMode === 'versus') {
+        const s1 = Math.floor(eng.pStats[0].score);
+        const s2 = Math.floor(eng.pStats[1].score);
+        const totalS = Math.max(1, s1 + s2);
+        const barW2 = Math.min(260, Math.max(180, w * 0.22));
+        const bx2 = w / 2 - barW2 / 2;
+        const by2 = 46;
+        ctx.fillStyle = '#00e5ff';
+        ctx.font = '900 18px "Inter", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(`1P ${String(s1).padStart(6, '0')}`, bx2 - 12, by2 + 12);
+        ctx.fillStyle = '#ff3d81';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${String(s2).padStart(6, '0')} 2P`, bx2 + barW2 + 12, by2 + 12);
+        ctx.fillStyle = 'rgba(255,61,129,0.78)';
+        this._roundRect(ctx, bx2, by2, barW2, 12, 6);
+        ctx.fill();
+        ctx.fillStyle = '#00e5ff';
+        this._roundRect(ctx, bx2, by2, barW2 * (s1 / totalS), 12, 6);
+        ctx.fill();
+        ctx.font = '800 12px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#eef4ff';
+        ctx.fillText(`1P ${eng.pStats[0].combo}C   ⚔   ${eng.pStats[1].combo}C 2P`, w / 2, by2 + 28);
+      } else {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 28px "Inter", monospace';
+        ctx.fillText(String(Math.floor(eng.score)).padStart(7, '0'), w / 2, 42);
 
-      if (eng.combo >= 2) {
-        const sc = 1 + beatKick * 0.06 + eng.comboPop * 0.34;
-        const hot = eng.feverActiveMs > 0 || eng.combo >= 50;
+        if (eng.combo >= 2) {
+          const sc = 1 + beatKick * 0.06 + eng.comboPop * 0.34;
+          const hot = eng.feverActiveMs > 0 || eng.combo >= 50;
+          ctx.save();
+          ctx.translate(w / 2, 78);
+          ctx.scale(sc, sc);
+          ctx.font = '900 26px "Inter", sans-serif';
+          ctx.fillStyle = hot ? '#ffd60a' : '#00e5ff';
+          ctx.shadowColor = hot ? '#ff3366' : '#00e5ff';
+          ctx.shadowBlur = hot ? 22 : 12;
+          ctx.fillText(`${eng.combo} COMBO`, 0, 0);
+          ctx.restore();
+        }
+      }
+
+      if (eng.milestoneBanner) {
+        const mb = eng.milestoneBanner;
         ctx.save();
-        ctx.translate(w / 2, 78);
-        ctx.scale(sc, sc);
-        ctx.font = '900 26px "Inter", sans-serif';
-        ctx.fillStyle = hot ? '#ffd60a' : '#00e5ff';
-        ctx.shadowColor = hot ? '#ff3366' : '#00e5ff';
-        ctx.shadowBlur = hot ? 22 : 12;
-        ctx.fillText(`${eng.combo} COMBO`, 0, 0);
+        ctx.globalAlpha = Math.max(0, Math.min(1, mb.life * 1.4));
+        ctx.textAlign = 'center';
+        ctx.font = '900 24px "Inter", "PingFang SC", sans-serif';
+        ctx.fillStyle = '#ffd60a';
+        ctx.shadowColor = '#ff3d81';
+        ctx.shadowBlur = 22;
+        ctx.fillText(mb.text, w / 2, 114 - (1 - mb.life) * 20);
         ctx.restore();
       }
 
       if (settings.showEarlyLate && !eng.track.isTutorial) {
-        const bw = 260;
+        const bw = 300;
         const bx = w / 2 - bw / 2;
         const by = h - 38;
-        ctx.fillStyle = 'rgba(8, 13, 30, 0.78)';
+        ctx.fillStyle = 'rgba(8, 13, 30, 0.84)';
         this._roundRect(ctx, bx, by, bw, 16, 8);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
         const perfW = (j.perfectMs / j.greatMs) * bw;
-        ctx.fillStyle = 'rgba(0, 229, 255, 0.22)';
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.24)';
         ctx.fillRect(w / 2 - perfW / 2, by + 1, perfW, 14);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(w / 2 - 1, by, 2, 16);
 
-        eng.recentOffsets.forEach((off, idx) => {
+        const nowT = performance.now();
+        for (const item of eng.recentOffsets) {
+          const off = typeof item === 'number' ? item : item.off;
+          const age = typeof item === 'number' ? 0 : (nowT - item.t);
+          if (age > 2400) continue;
+          const fade = Math.max(0.12, 1 - age / 2400);
           const clamped = Math.max(-j.greatMs, Math.min(j.greatMs, off));
           const px = w / 2 + (clamped / j.greatMs) * (bw / 2);
-          const alpha = 0.25 + (idx / eng.recentOffsets.length) * 0.75;
           ctx.fillStyle = Math.abs(off) <= j.perfectMs
-            ? `rgba(0, 229, 255, ${alpha})`
-            : `rgba(255, 214, 10, ${alpha})`;
+            ? `rgba(0, 229, 255, ${fade})`
+            : `rgba(255, 214, 10, ${fade})`;
           ctx.fillRect(px - 1.5, by + 2, 3, 12);
-        });
+        }
+
+        // Dynamic smoothed average timing triangle marker on top of Timing Bar
+        const avgClamped = Math.max(-j.greatMs, Math.min(j.greatMs, eng.avgTimingMs || 0));
+        const avgX = w / 2 + (avgClamped / j.greatMs) * (bw / 2);
+        ctx.fillStyle = Math.abs(eng.avgTimingMs || 0) <= j.perfectMs * 0.65 ? '#00ffa3' : '#ffd60a';
+        ctx.beginPath();
+        ctx.moveTo(avgX, by - 1);
+        ctx.lineTo(avgX - 5, by - 8);
+        ctx.lineTo(avgX + 5, by - 8);
+        ctx.closePath();
+        ctx.fill();
 
         ctx.font = '700 10px "Inter", sans-serif';
         ctx.fillStyle = '#8ea0c8';
         ctx.textAlign = 'right';
-        ctx.fillText(`EARLY -${j.greatMs}ms`, bx - 8, by + 12);
+        ctx.fillText(`偏早 -${j.greatMs}ms`, bx - 8, by + 12);
         ctx.textAlign = 'left';
-        ctx.fillText(`LATE +${j.greatMs}ms`, bx + bw + 8, by + 12);
+        ctx.fillText(`偏晚 +${j.greatMs}ms`, bx + bw + 8, by + 12);
+        ctx.textAlign = 'center';
+        const avgR = Math.round(eng.avgTimingMs || 0);
+        ctx.fillStyle = '#cde0ff';
+        ctx.fillText(`均 ${avgR >= 0 ? '+' : ''}${avgR}ms`, w / 2, by - 11);
       }
 
       if (eng.track.isTutorial && eng.tutFreeze && eng.tutActiveNote) {
@@ -4968,6 +5965,9 @@
     judgeModeGroup: document.getElementById('judgeModeGroup'),
     btnNoFail: document.getElementById('btnNoFail'),
     btnOneButton: document.getElementById('btnOneButton'),
+    btnManualFever: document.getElementById('btnManualFever'),
+    btnBeatRumble: document.getElementById('btnBeatRumble'),
+    playModeGroup: document.getElementById('playModeGroup'),
     rateGroup: document.getElementById('rateGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
     elBarGroup: document.getElementById('elBarGroup'),
@@ -5002,6 +6002,9 @@
     resSubtitle: document.getElementById('resSubtitle'),
     resTitle: document.getElementById('resTitle'),
     resBadges: document.getElementById('resBadges'),
+    vsResultBanner: document.getElementById('vsResultBanner'),
+    vsWinnerHead: document.getElementById('vsWinnerHead'),
+    vsResultGrid: document.getElementById('vsResultGrid'),
     resGrade: document.getElementById('resGrade'),
     resAccBig: document.getElementById('resAccBig'),
     resScore: document.getElementById('resScore'),
@@ -5114,9 +6117,16 @@
       b.classList.toggle('active', b.dataset.jmode === settings.judgeMode);
     });
     el.btnNoFail.classList.toggle('active', !!settings.noFail);
-    el.btnNoFail.textContent = settings.noFail ? '🛡 不死畅玩' : '🛡 不死关闭';
+    el.btnNoFail.textContent = settings.noFail ? '🛡 不死' : '🛡 关不死';
     el.btnOneButton.classList.toggle('active', !!settings.oneButton);
-    el.btnOneButton.textContent = settings.oneButton ? '✨ 单键已开' : '✨ 单键轻松';
+    el.btnOneButton.textContent = settings.oneButton ? '✨ 单键开' : '✨ 单键';
+    el.btnManualFever.classList.toggle('active', !!settings.manualFever);
+    el.btnManualFever.textContent = settings.manualFever ? '🔥 手动大招' : '🔥 自动大招';
+    el.btnBeatRumble.classList.toggle('active', !!settings.beatRumble);
+    el.btnBeatRumble.textContent = settings.beatRumble ? '💓 重拍微震' : '💓 关微震';
+    el.playModeGroup.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.pmode === settings.playMode);
+    });
     el.rateGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', Number(b.dataset.rate) === Number(settings.playbackRate));
     });
@@ -5187,21 +6197,53 @@
     }
   }
 
+  let pauseFocusIdx = 0;
+  let resultFocusIdx = 0;
+  const pauseBtns = [el.btnResume, el.btnRestart, el.btnQuit];
+  const resultBtns = [el.btnResRetry, el.btnResLobby];
+
+  function updateModalFocus() {
+    pauseBtns.forEach((b, i) => b.classList.toggle('gp-focus', engine.state === 'paused' && i === pauseFocusIdx));
+    resultBtns.forEach((b, i) => b.classList.toggle('gp-focus', !el.resultOverlay.classList.contains('hidden') && i === resultFocusIdx));
+  }
+
   function showLobby() {
     engine.stopToLobby();
+    input.mode = 'lobby';
     calWizard.stop();
     el.hudActions.classList.add('hidden');
     el.pauseOverlay.classList.add('hidden');
     el.calOverlay.classList.add('hidden');
     el.resultOverlay.classList.add('hidden');
     el.lobbyOverlay.classList.remove('hidden');
+    updateModalFocus();
     renderTrackList();
   }
 
   function showResultScreen(eng) {
+    input.mode = 'result';
+    resultFocusIdx = 0;
     const j = getJudge();
     el.hudActions.classList.add('hidden');
     el.resultOverlay.classList.remove('hidden');
+    updateModalFocus();
+
+    const isVs = eng.playMode === 'versus';
+    if (isVs) {
+      const p1 = eng.pStats[0], p2 = eng.pStats[1];
+      const t1 = Math.max(1, p1.perfect + p1.great + p1.miss);
+      const t2 = Math.max(1, p2.perfect + p2.great + p2.miss);
+      const acc1 = ((p1.perfect + p1.great * 0.65) / t1) * 100;
+      const acc2 = ((p2.perfect + p2.great * 0.65) / t2) * 100;
+      el.vsResultBanner.classList.remove('hidden');
+      el.vsWinnerHead.textContent = p1.score > p2.score ? '🏆 1P WIN!' : (p2.score > p1.score ? '🏆 2P WIN!' : '🤝 DRAW 平局!');
+      el.vsResultGrid.innerHTML = `
+        <div class="vs-col p1"><h4 style="color:#00e5ff;">1P · 青核</h4>得分：<b>${Math.floor(p1.score).toLocaleString()}</b> · 准度：<b>${acc1.toFixed(1)}%</b><br/>最大连击：<b>${p1.maxCombo}</b> · P ${p1.perfect} / G ${p1.great} / M ${p1.miss}</div>
+        <div class="vs-col p2"><h4 style="color:#ff3d81;">2P · 粉核</h4>得分：<b>${Math.floor(p2.score).toLocaleString()}</b> · 准度：<b>${acc2.toFixed(1)}%</b><br/>最大连击：<b>${p2.maxCombo}</b> · P ${p2.perfect} / G ${p2.great} / M ${p2.miss}</div>
+      `;
+    } else {
+      el.vsResultBanner.classList.add('hidden');
+    }
 
     const total = Math.max(1, eng.perfectCount + eng.greatCount + eng.missCount);
     const acc = ((eng.perfectCount + eng.greatCount * 0.65) / total) * 100;
@@ -5232,7 +6274,9 @@
     if (isNewBest && !eng.track.isTutorial) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">NEW BEST!</span>';
     if (eng.boss && eng.boss.rewarded) el.resBadges.innerHTML += '<span class="res-badge-chip ap">BOSS DEFEATED</span>';
     if (!eng.track.isTutorial && settings.noFail) el.resBadges.innerHTML += '<span class="res-badge-chip fc">NO-FAIL</span>';
-    if (!eng.track.isTutorial && settings.oneButton) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">单键辅助</span>';
+    if (!eng.track.isTutorial && eng.playMode === 'coop') el.resBadges.innerHTML += '<span class="res-badge-chip ap">双人合奏</span>';
+    if (!eng.track.isTutorial && eng.playMode === 'versus') el.resBadges.innerHTML += '<span class="res-badge-chip newbest">双人 PK</span>';
+    if (!eng.track.isTutorial && settings.oneButton && eng.playMode === 'solo') el.resBadges.innerHTML += '<span class="res-badge-chip newbest">单键辅助</span>';
     if (!eng.track.isTutorial && Number(settings.playbackRate) < 1) el.resBadges.innerHTML += `<span class="res-badge-chip fc">${settings.playbackRate}× 慢练</span>`;
     el.resGrade.textContent = grade;
     el.resAccBig.textContent = `${acc.toFixed(1)}%`;
@@ -5265,20 +6309,94 @@
     renderTelemetryChart(offs);
   }
 
-  input.onConnectChange = (connected, name) => {
+  input.onConnectChange = (connected, name, count = 1, name2 = '') => {
     el.gpStatusPill.classList.toggle('connected', connected);
-    el.gpStatusText.textContent = connected
-      ? `已连接手柄：${name.slice(0, 34)}`
-      : '未检测到手柄（按手柄任意键连接 / 键盘也可调试）';
+    if (!connected) {
+      el.gpStatusText.textContent = '未检测到手柄（按手柄任意键连接 / 键盘也可调试）';
+    } else if (count >= 2) {
+      el.gpStatusText.textContent = `已连双柄 1P:${name.slice(0, 14)} · 2P:${name2.slice(0, 14)}`;
+    } else {
+      el.gpStatusText.textContent = `已连接手柄：${name.slice(0, 34)}`;
+    }
   };
 
   input.onPauseTrigger = () => {
     if (engine.state === 'playing') {
       engine.pause();
+      pauseFocusIdx = 0;
       el.pauseOverlay.classList.remove('hidden');
+      updateModalFocus();
     } else if (engine.state === 'paused') {
       el.pauseOverlay.classList.add('hidden');
       engine.resume();
+      updateModalFocus();
+    }
+  };
+
+  input.onFeverTrigger = () => {
+    engine.triggerManualFever();
+  };
+
+  const CAT_ORDER = ['all', 'vocal', 'cute', 'boss', 'local'];
+  const DIFF_ORDER = ['easy', 'normal', 'hard', 'master'];
+  const MODE_ORDER = ['solo', 'coop', 'versus'];
+
+  input.onUiNav = (action) => {
+    if (engine.state === 'paused') {
+      if (action === 'up') { pauseFocusIdx = (pauseFocusIdx + pauseBtns.length - 1) % pauseBtns.length; updateModalFocus(); }
+      else if (action === 'down') { pauseFocusIdx = (pauseFocusIdx + 1) % pauseBtns.length; updateModalFocus(); }
+      else if (action === 'confirm') { pauseBtns[pauseFocusIdx].click(); }
+      else if (action === 'cancel') { el.btnResume.click(); }
+      return;
+    }
+    if (!el.resultOverlay.classList.contains('hidden')) {
+      if (action === 'up' || action === 'down') { resultFocusIdx = (resultFocusIdx + 1) % resultBtns.length; updateModalFocus(); }
+      else if (action === 'confirm') { resultBtns[resultFocusIdx].click(); }
+      else if (action === 'cancel') { el.btnResLobby.click(); }
+      return;
+    }
+    if (!el.calOverlay.classList.contains('hidden')) {
+      if (action === 'cancel') showLobby();
+      else if (action === 'confirm') {
+        if (!el.btnCalApply.classList.contains('hidden')) el.btnCalApply.click();
+        else el.btnCalStart.click();
+      }
+      return;
+    }
+    // Lobby navigation
+    const filtered = activeCategory === 'all' ? ANIME_SONGS : ANIME_SONGS.filter(s => s.category === activeCategory);
+    if (action === 'up' || action === 'down') {
+      if (filtered.length === 0) return;
+      const curIdx = filtered.findIndex(s => s.id === settings.selectedTrackId);
+      const nextIdx = action === 'down'
+        ? (curIdx < 0 ? 0 : (curIdx + 1) % filtered.length)
+        : (curIdx <= 0 ? filtered.length - 1 : curIdx - 1);
+      settings.selectedTrackId = filtered[nextIdx].id;
+      saveSettings();
+      renderTrackList();
+      const selEl = el.trackList.querySelector('.track-item.selected');
+      if (selEl && selEl.scrollIntoView) selEl.scrollIntoView({ block: 'nearest' });
+      audio.playPreview(filtered[nextIdx]);
+    } else if (action === 'catPrev' || action === 'catNext') {
+      const ci = CAT_ORDER.indexOf(activeCategory);
+      activeCategory = CAT_ORDER[(ci + (action === 'catNext' ? 1 : CAT_ORDER.length - 1)) % CAT_ORDER.length];
+      renderTrackList();
+    } else if (action === 'diffPrev' || action === 'diffNext') {
+      const di = DIFF_ORDER.indexOf(settings.diff);
+      settings.diff = DIFF_ORDER[(di + (action === 'diffNext' ? 1 : DIFF_ORDER.length - 1)) % DIFF_ORDER.length];
+      saveSettings();
+      renderTrackList();
+    } else if (action === 'togglePreview') {
+      el.btnPreviewToggle.click();
+    } else if (action === 'toggleMode') {
+      const mi = MODE_ORDER.indexOf(settings.playMode);
+      settings.playMode = MODE_ORDER[(mi + 1) % MODE_ORDER.length];
+      saveSettings();
+      syncSettingsUI();
+    } else if (action === 'openCal') {
+      el.btnOpenCal.click();
+    } else if (action === 'confirm') {
+      el.btnStartGame.click();
     }
   };
 
@@ -5308,6 +6426,27 @@
 
   el.btnOneButton.addEventListener('click', () => {
     settings.oneButton = !settings.oneButton;
+    saveSettings();
+    syncSettingsUI();
+  });
+
+  el.btnManualFever.addEventListener('click', () => {
+    settings.manualFever = !settings.manualFever;
+    saveSettings();
+    syncSettingsUI();
+  });
+
+  el.btnBeatRumble.addEventListener('click', () => {
+    settings.beatRumble = !settings.beatRumble;
+    saveSettings();
+    syncSettingsUI();
+    if (settings.beatRumble) input.rumble('beatPulse');
+  });
+
+  el.playModeGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    settings.playMode = btn.dataset.pmode || 'solo';
     saveSettings();
     syncSettingsUI();
   });
