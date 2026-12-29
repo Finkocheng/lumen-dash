@@ -196,7 +196,7 @@
       background: rgba(8, 12, 26, 0.64);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius);
-      padding: 15px 17px;
+      padding: 11px 16px;
     }
 
     .section-title {
@@ -205,7 +205,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 11px;
+      margin: 0 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -401,8 +401,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
-      font-size: 12.5px;
+      margin-bottom: 5px;
+      font-size: 12px;
     }
 
     .rec-badge {
@@ -497,13 +497,13 @@
     }
 
     .keymap-preview {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
+      margin-top: 7px;
+      padding: 7px 11px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px dashed rgba(255, 255, 255, 0.14);
-      font-size: 12px;
-      line-height: 1.72;
+      font-size: 11px;
+      line-height: 1.48;
     }
 
     .tag-up { color: var(--cyan); font-weight: 700; }
@@ -727,9 +727,27 @@
             <div class="setting-row">
               <span>判定范围</span>
               <div class="seg-group" id="judgeModeGroup">
+                <button class="seg-btn" data-jmode="casual">休闲</button>
                 <button class="seg-btn" data-jmode="relaxed">宽松</button>
                 <button class="seg-btn" data-jmode="standard">标准</button>
                 <button class="seg-btn" data-jmode="strict">严格</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <span>辅助护栏</span>
+              <div style="display:flex;gap:5px;">
+                <button id="btnNoFail" class="seg-btn active" type="button" style="border:1px solid rgba(0,255,163,0.4);">🛡 不死畅玩</button>
+                <button id="btnOneButton" class="seg-btn" type="button" style="border:1px solid rgba(255,255,255,0.16);">✨ 单键轻松</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <span>音乐速度</span>
+              <div class="seg-group" id="rateGroup">
+                <button class="seg-btn" data-rate="0.8" type="button">0.8×</button>
+                <button class="seg-btn" data-rate="0.9" type="button">0.9×</button>
+                <button class="seg-btn" data-rate="1.0" type="button">1.0×</button>
               </div>
             </div>
 
@@ -912,24 +930,24 @@
       name: '萌新',
       en: 'EASY',
       color: '#00ffa3',
-      scrollSpeed: 0.33,
-      desc: '萌新档：慢速滚屏 · 纯 1~2 拍单点 + 少量摇杆光点，无双押/连打/转圈压力，零门槛爽过！'
+      scrollSpeed: 0.30,
+      desc: '萌新档：舒适慢速 · 按绝对时间 ≥740ms 留白 + 成组同轨，无双押/连打/转圈压力，点头就能爽过！'
     },
     normal: {
       key: 'normal',
       name: '进阶',
       en: 'NORMAL',
       color: '#00e5ff',
-      scrollSpeed: 0.42,
-      desc: '进阶档：适中速度 · 加入温和双押、长按光带、低次数连打（7次）与 2.5 圈双摇杆旋涡。'
+      scrollSpeed: 0.39,
+      desc: '进阶档：轻松适中 · 间距 ≥480ms、温和同轨分组与少量双押，低门槛体验连打（5次）与 2 圈旋涡。'
     },
     hard: {
       key: 'hard',
       name: '高手',
       en: 'HARD',
       color: '#ffd60a',
-      scrollSpeed: 0.52,
-      desc: '高手档：偏快节奏 · 完整双轨 8 分音符交替、摇杆对齐、连打（12次）与 4 圈双摇杆旋涡。'
+      scrollSpeed: 0.49,
+      desc: '高手档：爽快节奏 · 物理间距 ≥255ms 防乱手，丰富双轨交替、连打（9次）与 3.2 圈双摇杆旋涡。'
     },
     master: {
       key: 'master',
@@ -937,14 +955,15 @@
       en: 'MASTER',
       color: '#ff3d81',
       scrollSpeed: 0.60,
-      desc: '大触档：高速冲刺 · 8 分/16 分密集连段、高频双押、连打（16~18次）与 5.5 圈双摇杆狂转！'
+      desc: '大触档（原味硬核不降难）：高速冲刺 · 8/16 分密集连段、高频双押、连打（15~16次）与 5.5 圈狂转！'
     }
   };
 
   const JUDGE_MODES = {
-    relaxed:  { label: '宽松', perfectMs: 75, greatMs: 160, doublePairMs: 95, holdReleaseMs: 160, airHangMs: 300, stickAlignMs: 190 },
-    standard: { label: '标准', perfectMs: 50, greatMs: 120, doublePairMs: 70, holdReleaseMs: 130, airHangMs: 260, stickAlignMs: 145 },
-    strict:   { label: '严格', perfectMs: 35, greatMs: 85,  doublePairMs: 45, holdReleaseMs: 100, airHangMs: 220, stickAlignMs: 110 }
+    casual:   { label: '休闲', perfectMs: 110, greatMs: 220, doublePairMs: 135, holdReleaseMs: 200, airHangMs: 320, stickAlignMs: 240 },
+    relaxed:  { label: '宽松', perfectMs: 75,  greatMs: 160, doublePairMs: 95,  holdReleaseMs: 160, airHangMs: 300, stickAlignMs: 190 },
+    standard: { label: '标准', perfectMs: 50,  greatMs: 120, doublePairMs: 70,  holdReleaseMs: 130, airHangMs: 260, stickAlignMs: 145 },
+    strict:   { label: '严格', perfectMs: 35,  greatMs: 85,  doublePairMs: 45,  holdReleaseMs: 100, airHangMs: 220, stickAlignMs: 110 }
   };
 
   const HW = {
@@ -977,18 +996,18 @@
   const KB_STICK_DOWN = new Set(['KeyS', 'ArrowDown']);
 
   function getJudge() {
-    return JUDGE_MODES[settings.judgeMode] || JUDGE_MODES.relaxed;
+    return JUDGE_MODES[settings.judgeMode] || JUDGE_MODES.casual;
   }
 
   /* =========================================================================
-   * 2. SETTINGS & LOCAL STORAGE (v6 defaults to Easy + Sakuya + Records)
+   * 2. SETTINGS & LOCAL STORAGE (v8 defaults to Casual + No-Fail + Shining Star)
    * ========================================================================= */
   const STORAGE_KEY = 'lumen_dash_settings_v4';
   const RECORDS_KEY = 'lumen_dash_records_v1';
   const GRADE_ORDER = { F: 0, C: 1, B: 2, A: 3, S: 4, 'S+': 5 };
 
   const settings = {
-    judgeMode: 'relaxed',
+    judgeMode: 'casual',
     diff: 'easy',
     glyph: 'xbox',
     speedMult: 1.0,
@@ -996,6 +1015,9 @@
     sfxVol: 85,
     sfxPack: 'percussion',
     previewMute: false,
+    noFail: true,
+    oneButton: false,
+    playbackRate: 1.0,
     rumble: 80,
     offsetMs: 0,
     showEarlyLate: true,
@@ -1006,13 +1028,17 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) Object.assign(settings, JSON.parse(raw));
-      if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'relaxed';
+      if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'casual';
       if (!DIFF_TIERS[settings.diff]) settings.diff = 'easy';
       if (settings.sfxPack !== 'percussion' && settings.sfxPack !== 'cyber') settings.sfxPack = 'percussion';
       settings.speedMult = Math.max(0.7, Math.min(1.6, Number(settings.speedMult) || 1.0));
       settings.bgmVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.bgmVol)) ? Number(settings.bgmVol) : 80));
       settings.sfxVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.sfxVol)) ? Number(settings.sfxVol) : 85));
       settings.previewMute = !!settings.previewMute;
+      settings.noFail = settings.noFail !== false;
+      settings.oneButton = !!settings.oneButton;
+      const r = Number(settings.playbackRate);
+      settings.playbackRate = (r === 0.8 || r === 0.9 || r === 1.0) ? r : 1.0;
     } catch (_) {}
   }
 
@@ -1426,39 +1452,62 @@
         const guard = [];
         if (dk !== 'easy') {
           const spinBar = Math.max(bossStart + 2, bossEnd - 2);
-          raw.push({ beat: spinBar * 4, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: dk === 'normal' ? 2.5 : (dk === 'hard' ? 4.0 : 5.5) });
+          raw.push({ beat: spinBar * 4, lane: 2, type: 'spin', durationBeats: 4.5, targetRevs: dk === 'normal' ? 2.0 : (dk === 'hard' ? 3.2 : 5.5) });
           guard.push([spinBar - 0.25, spinBar + 1.5]);
           const mashBar = bossStart + Math.max(1.5, (bossEnd - bossStart) * 0.3);
-          raw.push({ beat: mashBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: dk === 'normal' ? 7 : (dk === 'hard' ? 11 : 15) });
+          raw.push({ beat: mashBar * 4, lane: 1, type: 'mash', durationBeats: 3.5, targetHits: dk === 'normal' ? 5 : (dk === 'hard' ? 9 : 15) });
           guard.push([mashBar - 0.25, mashBar + 1.25]);
         }
         const heartBeat = Math.max(4, bossWarn - 2) * 4 + 2;
         raw.push({ beat: heartBeat, lane: 0, type: 'heart' });
-        for (let sb = 5; sb < totalBars - 3; sb += (dk === 'easy' ? 14 : 10)) {
+        for (let sb = 5; sb < totalBars - 3; sb += (dk === 'easy' ? 20 : (dk === 'normal' ? 15 : 10))) {
           if (!guard.some(g => sb >= g[0] && sb <= g[1]) && Math.abs(sb * 4 + 1 - heartBeat) > 3) {
             raw.push({ beat: sb * 4 + 1, lane: (sb % 2), type: 'stick_target' });
           }
         }
-        let lastBeat = -99, prevLane = 1;
+        let lastBeat = -99, prevLane = 1, groupLeft = dk === 'easy' ? 3 : 2;
         for (let s = 16; s < (totalBars - 1) * 16; s++) {
           const beat = s * 0.25, bf = s / 16, sib = s % 16;
           if (guard.some(g => bf >= g[0] && bf <= g[1])) continue;
           const e = emotionCurve[Math.min(totalBars - 1, Math.floor(bf))];
           const tv = totG[s], lv = lowG[s], hv = highG[s];
           const gap = beat - lastBeat;
+          const gapMs = gap * beatMs;
+          const isBoss = bf >= bossStart && bf <= bossEnd;
           let ok = false, dbl = false, hvy = false;
-          if (dk === 'easy' && sib % 4 === 0 && gap >= (e > 0.65 ? 1 : 2)) ok = sib === 0 || tv > 0.25;
-          else if (dk === 'normal' && sib % 2 === 0 && gap >= 0.5) { ok = sib % 4 === 0 || tv > 0.42; dbl = ok && sib === 0 && e > 0.6 && tv > 0.55; hvy = ok && tv > 0.85; }
-          else if (dk === 'hard' && sib % 2 === 0 && gap >= 0.5) { ok = sib % 4 === 0 || tv > 0.28 || (bf >= bossStart && bf <= bossEnd); dbl = ok && e > 0.55 && lv > 0.45 && hv > 0.4; hvy = ok && tv > 0.72; }
-          else if (dk === 'master' && gap >= 0.24) { ok = (sib % 2 === 0 && (sib % 4 === 0 || tv > 0.22)) || (e > 0.68 && tv > 0.55); dbl = ok && e > 0.55 && lv > 0.42 && hv > 0.38; hvy = ok && tv > 0.64; }
+          if (dk === 'easy' && sib % 4 === 0 && gapMs >= (isBoss ? 740 : (e > 0.35 ? 860 : 1150))) {
+            ok = sib === 0 || sib === 8 || tv > 0.30;
+          } else if (dk === 'normal' && sib % 2 === 0 && gapMs >= (isBoss ? 480 : (e > 0.35 ? 540 : 820))) {
+            ok = sib % 4 === 0 || tv > 0.44;
+            dbl = ok && isBoss && sib === 0 && tv > 0.62;
+            hvy = ok && tv > 0.85;
+          } else if (dk === 'hard' && sib % 2 === 0 && gapMs >= (isBoss ? 255 : (e > 0.35 ? 290 : 490))) {
+            ok = sib % 4 === 0 || tv > 0.28 || isBoss;
+            dbl = ok && e > 0.54 && lv > 0.46 && hv > 0.42;
+            hvy = ok && tv > 0.72;
+          } else if (dk === 'master' && gap >= 0.24) {
+            ok = (sib % 2 === 0 && (sib % 4 === 0 || tv > 0.22)) || (e > 0.68 && tv > 0.55);
+            dbl = ok && e > 0.55 && lv > 0.42 && hv > 0.38;
+            hvy = ok && tv > 0.64;
+          }
           if (!ok) continue;
-          const lane = dbl ? 2 : (lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane));
+          let lane;
+          if (dbl) { lane = 2; groupLeft = 2; }
+          else if (dk === 'easy') {
+            if (groupLeft <= 0) { prevLane = 1 - prevLane; groupLeft = isBoss ? 2 : 3; }
+            lane = prevLane; groupLeft--;
+          } else if (dk === 'normal') {
+            if (groupLeft <= 0) { prevLane = lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane); groupLeft = 2; }
+            lane = prevLane; groupLeft--;
+          } else {
+            lane = lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane);
+            prevLane = lane;
+          }
           const nObj = { beat, lane, type: dbl ? 'double' : 'normal' };
           if (hvy) nObj.heavy = true;
-          if (bf >= bossStart && bf <= bossEnd) nObj.bossShot = true;
+          if (isBoss) nObj.bossShot = true;
           raw.push(nObj);
           lastBeat = beat;
-          if (!dbl) prevLane = lane;
         }
         charts[dk] = sanitizeChartNotes(raw);
       }
@@ -1517,6 +1566,7 @@
       this.previewSongId = null;
       this.previewToken = 0;
       this.songStartCtxTime = 0;
+      this.activePlaybackRate = 1.0;
       this.activeTrack = null;
       this.isPlaying = false;
       this.isPaused = false;
@@ -1879,7 +1929,7 @@
 
     getSongTimeMs() {
       if (!this.ctx || !this.isPlaying) return 0;
-      return (this.ctx.currentTime - this.songStartCtxTime) * 1000 - settings.offsetMs;
+      return ((this.ctx.currentTime - this.songStartCtxTime) * this.activePlaybackRate) * 1000 - settings.offsetMs;
     }
 
     startTrack(track, preloadedBuffer = null) {
@@ -1890,14 +1940,17 @@
       this.isPlaying = true;
       this.isPaused = false;
 
+      const rate = track.isTutorial ? 1.0 : (Number(settings.playbackRate) || 1.0);
+      this.activePlaybackRate = rate;
       const leadInSec = 0.18;
       const playAt = this.ctx.currentTime + leadInSec;
       const firstBeatSec = (track.firstBeatMs || 0) / 1000;
-      this.songStartCtxTime = playAt + firstBeatSec;
+      this.songStartCtxTime = playAt + (firstBeatSec / rate);
 
       if (!track.isTutorial && preloadedBuffer) {
         const src = this.ctx.createBufferSource();
         src.buffer = preloadedBuffer;
+        src.playbackRate.value = rate;
         src.connect(this.musicGain);
         src.start(playAt);
         this.currentSource = src;
@@ -2522,6 +2575,7 @@
       this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
+      this.noteInPerfect = [false, false];
       this.stickTargetApproaching = false;
       this.particles = [];
       this.shockwaves = [];
@@ -2622,6 +2676,7 @@
       this.core = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.ringPulse = [0, 0];
       this.noteInZone = [false, false];
+      this.noteInPerfect = [false, false];
       this.stickTargetApproaching = false;
       this.particles = [];
       this.shockwaves = [];
@@ -2974,29 +3029,35 @@
       const t = this.songTimeMs;
       let z0 = false;
       let z1 = false;
+      let p0 = false;
+      let p1 = false;
       let stickNear = false;
       for (const n of this.notes) {
         if (n.judged || n.holding) continue;
         if (n.type === 'stick_target') {
           if (n.timeMs - t <= 1800 && t <= n.timeMs + j.stickAlignMs) stickNear = true;
           if (Math.abs(t - n.timeMs) <= j.stickAlignMs) {
-            if (n.lane === 0) z0 = true;
-            else z1 = true;
+            if (n.lane === 0) { z0 = true; p0 = true; }
+            else { z1 = true; p1 = true; }
           }
           continue;
         }
         if (n.type === 'mash' || n.type === 'spin') {
-          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) { z0 = true; z1 = true; }
+          if (t >= n.timeMs - j.greatMs && t <= n.endTimeMs) { z0 = true; z1 = true; p0 = true; p1 = true; }
           continue;
         }
-        if (Math.abs(t - n.timeMs) <= j.greatMs) {
-          if (n.type === 'double') { z0 = true; z1 = true; }
-          else if (n.lane === 0) z0 = true;
-          else if (n.lane === 1) z1 = true;
+        const ad = Math.abs(t - n.timeMs);
+        if (ad <= j.greatMs) {
+          const inPerf = ad <= j.perfectMs;
+          if (n.type === 'double') { z0 = true; z1 = true; if (inPerf) { p0 = true; p1 = true; } }
+          else if (n.lane === 0) { z0 = true; if (inPerf) p0 = true; }
+          else if (n.lane === 1) { z1 = true; if (inPerf) p1 = true; }
         }
       }
       this.noteInZone[0] = z0;
       this.noteInZone[1] = z1;
+      this.noteInPerfect[0] = p0;
+      this.noteInPerfect[1] = p1;
       this.stickTargetApproaching = stickNear;
     }
 
@@ -3087,16 +3148,17 @@
       let bestAbs = Infinity;
       let bestDiff = 0;
 
+      const oneBtn = !this.track.isTutorial && settings.oneButton;
       for (const n of this.notes) {
         if (n.judged || n.holding || n.type === 'stick_target' || n.type === 'mash' || n.type === 'spin') continue;
-        const laneMatch = (n.type === 'double') || (n.lane === lane);
+        const laneMatch = oneBtn || (n.type === 'double') || (n.lane === lane);
         if (!laneMatch) continue;
 
         const diff = ev.timeMs - n.timeMs;
         const abs = Math.abs(diff);
 
         if (abs <= j.greatMs && abs < bestAbs) {
-          if (n.type === 'double' && n.pendingDouble && n.pendingDouble.lane === lane) continue;
+          if (!oneBtn && n.type === 'double' && n.pendingDouble && n.pendingDouble.lane === lane) continue;
           bestAbs = abs;
           bestDiff = diff;
           bestNote = n;
@@ -3104,8 +3166,17 @@
       }
 
       if (bestNote) {
+        if (oneBtn && bestNote.type !== 'double') {
+          this.core.lane = bestNote.lane;
+          this.core.airLeftMs = bestNote.lane === 0 ? j.airHangMs : 0;
+          this.ringPulse[bestNote.lane] = 1.0;
+        }
         if (bestNote.type === 'double') {
-          if (!bestNote.pendingDouble) {
+          if (oneBtn) {
+            this.ringPulse[0] = 1.0;
+            this.ringPulse[1] = 1.0;
+            this._scoreNoteHit(bestNote, bestDiff, 2);
+          } else if (!bestNote.pendingDouble) {
             bestNote.pendingDouble = { lane, timeMs: ev.timeMs, diff: bestDiff };
             audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
             input.rumble(lane === 0 ? 'upper' : 'lower');
@@ -3122,14 +3193,15 @@
         }
 
         if (bestNote.type === 'hold') {
+          const hitLane = oneBtn ? bestNote.lane : lane;
           bestNote.holding = true;
           bestNote.holdReleaseElapsedMs = 0;
           bestNote.lastHoldTickMs = ev.timeMs;
-          this._scoreNoteHit(bestNote, bestDiff, lane, true);
+          this._scoreNoteHit(bestNote, bestDiff, hitLane, true);
           return;
         }
 
-        this._scoreNoteHit(bestNote, bestDiff, lane);
+        this._scoreNoteHit(bestNote, bestDiff, oneBtn ? bestNote.lane : lane);
         return;
       }
 
@@ -3242,8 +3314,9 @@
       this.combo = 0;
       this.missCount++;
       if (!this.track.isTutorial) {
-        const dmg = this.track.diffKey === 'easy' ? 6 : 10;
-        this.hp = Math.max(0, this.hp - dmg);
+        const dmg = this.track.diffKey === 'easy' ? 5 : (this.track.diffKey === 'normal' ? 7 : 10);
+        const minHp = settings.noFail ? 1 : 0;
+        this.hp = Math.max(minHp, this.hp - dmg);
       }
       audio.playHitSfx('miss');
       input.rumble('damage');
@@ -3310,7 +3383,9 @@
         }
 
         if (n.type === 'hold' && n.holding) {
-          const held = input.isLaneHeld(n.lane);
+          const held = (!this.track.isTutorial && settings.oneButton)
+            ? (input.isLaneHeld(0) || input.isLaneHeld(1))
+            : input.isLaneHeld(n.lane);
           if (t >= n.endTimeMs - j.holdReleaseMs) {
             n.judged = true;
             n.holding = false;
@@ -3560,7 +3635,7 @@
 
       this._drawBackgroundGrid(ctx, w, h, dtRender, beatKick, isFever, theme, mood, telem, bossActive);
       this._drawBossAtmosphere(ctx, eng, w, h, nowPerf, telem);
-      this._drawLanes(ctx, w, beatKick, isFever);
+      this._drawLanes(ctx, eng, w, beatKick, isFever);
       this._drawJudgeRings(ctx, eng, beatKick);
 
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
@@ -3874,7 +3949,31 @@
       }
     }
 
-    _drawLanes(ctx, w, beatKick, isFever) {
+    _drawLanes(ctx, eng, w, beatKick, isFever) {
+      // Scrolling beat & measure reference lines synchronized to BPM
+      if (eng && eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
+        const beatMs = 60000 / Math.max(60, eng.track.bpm);
+        const pxPerMs = this.getPxPerMs(eng.track);
+        const t = eng.songTimeMs;
+        const firstBeat = Math.max(0, Math.floor((t - this.judgeX / Math.max(0.1, pxPerMs)) / beatMs));
+        const lastBeat = Math.ceil((t + (w - this.judgeX) / Math.max(0.1, pxPerMs)) / beatMs);
+        const yTop = this.laneY[0] - 42;
+        const yBot = this.laneY[1] + 42;
+        ctx.save();
+        for (let b = firstBeat; b <= lastBeat; b++) {
+          const bx = this.judgeX + (b * beatMs - t) * pxPerMs;
+          if (bx < 0 || bx > w) continue;
+          const isBar = (b % 4 === 0);
+          ctx.strokeStyle = isBar ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.055)';
+          ctx.lineWidth = isBar ? 1.6 : 1;
+          ctx.beginPath();
+          ctx.moveTo(bx, yTop);
+          ctx.lineTo(bx, yBot);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       for (let i = 0; i < 2; i++) {
         const y = this.laneY[i];
         const grad = ctx.createLinearGradient(this.judgeX - 90, y, w, y);
@@ -3917,7 +4016,8 @@
         const y = this.laneY[i];
         const pulse = eng.ringPulse[i];
         const inZone = eng.noteInZone[i];
-        const r = 46 + pulse * 9 + (inZone ? 3 : 0) + beatKick * 2.5;
+        const inPerf = eng.noteInPerfect && eng.noteInPerfect[i];
+        const r = 46 + pulse * 9 + (inPerf ? 5 : (inZone ? 3 : 0)) + beatKick * 2.5;
         const col = ringColors[i];
 
         ctx.save();
@@ -3947,11 +4047,20 @@
 
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.strokeStyle = (pulse > 0.2 || inZone) ? '#ffffff' : col;
-        ctx.lineWidth = 3.2 + pulse * 2.5 + (inZone ? 0.8 : 0);
-        ctx.shadowColor = col;
-        ctx.shadowBlur = 18 + pulse * 20 + (inZone ? 14 : 0);
+        ctx.strokeStyle = (pulse > 0.2 || inZone || inPerf) ? '#ffffff' : col;
+        ctx.lineWidth = 3.2 + pulse * 2.5 + (inPerf ? 1.6 : (inZone ? 0.8 : 0));
+        ctx.shadowColor = inPerf ? '#ffffff' : col;
+        ctx.shadowBlur = 18 + pulse * 20 + (inPerf ? 24 : (inZone ? 14 : 0));
         ctx.stroke();
+
+        // Crisp white hit-now outer halo when a note enters the Perfect window!
+        if (inPerf) {
+          ctx.beginPath();
+          ctx.arc(x, y, r + 11, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+        }
 
         ctx.shadowBlur = 0;
         ctx.beginPath();
@@ -3961,7 +4070,7 @@
         ctx.stroke();
 
         ctx.font = '800 11.5px "Inter", "PingFang SC", sans-serif';
-        const tagText = ringTexts[i];
+        const tagText = (!eng.track?.isTutorial && settings.oneButton) ? '任意键 (单键)' : ringTexts[i];
         const tw = ctx.measureText(tagText).width + 16;
         const bx = Math.max(8, x - Math.max(greatHalfW, 56) - 10 - tw);
         const by = y - 13;
@@ -4007,8 +4116,8 @@
           ctx.stroke();
           ctx.restore();
 
-          this._drawPrismNote(ctx, x, y0, '#00e5ff', '#ffd60a', nowPerf, 0, n.heavy, n.bossShot);
-          this._drawPrismNote(ctx, x, y1, '#ff3d81', '#ffd60a', nowPerf, 1, n.heavy, n.bossShot);
+          this._drawPrismNote(ctx, x, y0, '#00e5ff', '#ffd60a', nowPerf, 0, n.heavy, n.bossShot, dt);
+          this._drawPrismNote(ctx, x, y1, '#ff3d81', '#ffd60a', nowPerf, 1, n.heavy, n.bossShot, dt);
         } else if (n.type === 'hold') {
           const y = this.laneY[n.lane];
           const col = n.lane === 0 ? '#00e5ff' : '#ff3d81';
@@ -4056,14 +4165,26 @@
           this._drawHeartCrystal(ctx, x, this.laneY[n.lane], nowPerf);
         } else {
           const col = n.lane === 0 ? '#00e5ff' : '#ff3d81';
-          this._drawPrismNote(ctx, x, this.laneY[n.lane], col, '#ffffff', nowPerf, n.lane, n.heavy, n.bossShot);
+          this._drawPrismNote(ctx, x, this.laneY[n.lane], col, '#ffffff', nowPerf, n.lane, n.heavy, n.bossShot, dt);
         }
       }
     }
 
-    _drawPrismNote(ctx, x, y, color, rimColor, nowPerf, lane = 0, heavy = false, bossShot = false) {
+    _drawPrismNote(ctx, x, y, color, rimColor, nowPerf, lane = 0, heavy = false, bossShot = false, dtMs = 999) {
       ctx.save();
       ctx.translate(x, y);
+
+      // Approach shrink timing ring so hitting on beat feels intuitive
+      if (dtMs > 0 && dtMs <= 420) {
+        const prog = dtMs / 420;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, 24 + prog * 30, 0, Math.PI * 2);
+        ctx.strokeStyle = prog < 0.25 ? '#ffffff' : 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = prog < 0.25 ? 2.6 : 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
 
       if (bossShot) {
         const tg = ctx.createLinearGradient(0, 0, 52, 0);
@@ -4496,7 +4617,14 @@
       ctx.fillStyle = eng.feverActiveMs > 0 ? '#ffd60a' : '#00e5ff';
       ctx.fillRect(0, 0, w * prog, 3);
       ctx.fillStyle = '#eef4ff';
-      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${fmtT(curSec)} / ${fmtT(totSec)}`, 22, 30);
+      const assistTags = [];
+      if (!eng.track.isTutorial) {
+        if (settings.noFail) assistTags.push('不死');
+        if (settings.oneButton) assistTags.push('单键');
+        if (Number(settings.playbackRate) < 1) assistTags.push(`${settings.playbackRate}×`);
+      }
+      const assistSuffix = assistTags.length ? `  ·  [${assistTags.join('/')}]` : '';
+      ctx.fillText(`${eng.track.title}  ·  ${eng.track.diffName} ${eng.track.level}  ·  ${fmtT(curSec)} / ${fmtT(totSec)}${assistSuffix}`, 22, 30);
 
       const barW = 210;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -4807,6 +4935,9 @@
     diffDesc: document.getElementById('diffDesc'),
     trackList: document.getElementById('trackList'),
     judgeModeGroup: document.getElementById('judgeModeGroup'),
+    btnNoFail: document.getElementById('btnNoFail'),
+    btnOneButton: document.getElementById('btnOneButton'),
+    rateGroup: document.getElementById('rateGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
     elBarGroup: document.getElementById('elBarGroup'),
     speedRange: document.getElementById('speedRange'),
@@ -4951,6 +5082,13 @@
     el.judgeModeGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.jmode === settings.judgeMode);
     });
+    el.btnNoFail.classList.toggle('active', !!settings.noFail);
+    el.btnNoFail.textContent = settings.noFail ? '🛡 不死畅玩' : '🛡 不死关闭';
+    el.btnOneButton.classList.toggle('active', !!settings.oneButton);
+    el.btnOneButton.textContent = settings.oneButton ? '✨ 单键已开' : '✨ 单键轻松';
+    el.rateGroup.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.rate) === Number(settings.playbackRate));
+    });
     el.glyphGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.glyph === settings.glyph);
     });
@@ -5062,6 +5200,9 @@
     else if (isFC) el.resBadges.innerHTML += '<span class="res-badge-chip fc">FULL COMBO</span>';
     if (isNewBest && !eng.track.isTutorial) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">NEW BEST!</span>';
     if (eng.boss && eng.boss.rewarded) el.resBadges.innerHTML += '<span class="res-badge-chip ap">BOSS DEFEATED</span>';
+    if (!eng.track.isTutorial && settings.noFail) el.resBadges.innerHTML += '<span class="res-badge-chip fc">NO-FAIL</span>';
+    if (!eng.track.isTutorial && settings.oneButton) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">单键辅助</span>';
+    if (!eng.track.isTutorial && Number(settings.playbackRate) < 1) el.resBadges.innerHTML += `<span class="res-badge-chip fc">${settings.playbackRate}× 慢练</span>`;
     el.resGrade.textContent = grade;
     el.resAccBig.textContent = `${acc.toFixed(1)}%`;
     el.resScore.textContent = Math.floor(eng.score).toLocaleString();
@@ -5124,6 +5265,26 @@
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
     settings.judgeMode = btn.dataset.jmode;
+    saveSettings();
+    syncSettingsUI();
+  });
+
+  el.btnNoFail.addEventListener('click', () => {
+    settings.noFail = !settings.noFail;
+    saveSettings();
+    syncSettingsUI();
+  });
+
+  el.btnOneButton.addEventListener('click', () => {
+    settings.oneButton = !settings.oneButton;
+    saveSettings();
+    syncSettingsUI();
+  });
+
+  el.rateGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    settings.playbackRate = Number(btn.dataset.rate) || 1.0;
     saveSettings();
     syncSettingsUI();
   });
