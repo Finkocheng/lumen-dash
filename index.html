@@ -1193,9 +1193,9 @@
       durationLabel: '4:37',
       subtitle: '158 BPM · 完整版 · 音乐：魔王魂 · 经典元气少女主唱代表曲',
       bpm: 158,
-      firstBeatMs: 59.3,
+      firstBeatMs: 814.0,
       totalBars: 181,
-      previewStartSec: 50.2,
+      previewStartSec: 49.4,
       bossName: '星耀歌姬 · SHINING CORE',
       bossPattern: 'petal',
       audioUrl: 'audio/shining_star.mp3',
@@ -1212,9 +1212,9 @@
       durationLabel: '5:13',
       subtitle: '142 BPM · 完整版 · 音乐：魔王魂 · 热血摇滚电子动漫 OP 感',
       bpm: 142,
-      firstBeatMs: 478.0,
+      firstBeatMs: 901.0,
       totalBars: 184,
-      previewStartSec: 88.4,
+      previewStartSec: 87.1,
       bossName: '烈焰心核 · BURNING TITAN',
       bossPattern: 'barrage',
       audioUrl: 'audio/burning_heart.mp3',
@@ -1231,7 +1231,7 @@
       durationLabel: '2:48',
       subtitle: '102 BPM · 完整版 · Music by PeriTune · 古筝长笛萌新首推',
       bpm: 102,
-      firstBeatMs: 474.3,
+      firstBeatMs: 482.0,
       totalBars: 70,
       previewStartSec: 49.9,
       bossName: '樱花机甲 · SAKUYA CORE',
@@ -1250,7 +1250,7 @@
       durationLabel: '3:12',
       subtitle: '124 BPM · 完整版 · Music by PeriTune · 拨弦钟琴甜蜜起伏',
       bpm: 124,
-      firstBeatMs: 248.0,
+      firstBeatMs: 252.0,
       totalBars: 98,
       previewStartSec: 54.4,
       bossName: '糖霜棱镜 · SWEET PRISM',
@@ -1269,9 +1269,9 @@
       durationLabel: '2:14',
       subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 轻快萌系红白机电子',
       bpm: 120,
-      firstBeatMs: 125.0,
+      firstBeatMs: 626.0,
       totalBars: 66,
-      previewStartSec: 30.1,
+      previewStartSec: 30.6,
       bossName: '像素魔王 · FAMIPOP BIT',
       bossPattern: 'phantom',
       audioUrl: 'audio/famipop3.mp3',
@@ -1288,7 +1288,7 @@
       durationLabel: '1:41',
       subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 俏皮跳动电子舞曲',
       bpm: 120,
-      firstBeatMs: 571.9,
+      firstBeatMs: 575.5,
       totalBars: 49,
       previewStartSec: 36.6,
       bossName: '霓虹迪斯科 · PICO DISCO',
@@ -1307,9 +1307,9 @@
       durationLabel: '2:13',
       subtitle: '160 BPM · 完整版 · Music by PeriTune · 可爱诡谲快节奏律动',
       bpm: 160,
-      firstBeatMs: 232.0,
-      totalBars: 88,
-      previewStartSec: 27.2,
+      firstBeatMs: 612.0,
+      totalBars: 87,
+      previewStartSec: 27.6,
       bossName: '午夜魅影 · SPOOK PHANTOM',
       bossPattern: 'phantom',
       audioUrl: 'audio/spook.mp3',
@@ -1345,9 +1345,9 @@
       durationLabel: '2:53',
       subtitle: '170 BPM · 完整版 · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
       bpm: 170,
-      firstBeatMs: 88.2,
-      totalBars: 122,
-      previewStartSec: 48.1,
+      firstBeatMs: 438.0,
+      totalBars: 121,
+      previewStartSec: 48.4,
       bossName: '超频霸主 · RAPID OVERLORD',
       bossPattern: 'barrage',
       audioUrl: 'audio/rapid.mp3',
@@ -1470,7 +1470,12 @@
       const beatMs = 60000 / bpm;
       const barMs = beatMs * 4;
 
-      // Phase alignment
+      // Phase alignment locked to the first audible strong beat (no backtracking into silence)
+      let firstAudMs = 0, maxRms = 1e-6;
+      for (let i = 0; i < frames.nFrames; i++) if (frames.rmsE[i] > maxRms) maxRms = frames.rmsE[i];
+      for (let i = 0; i < frames.nFrames; i++) {
+        if (frames.rmsE[i] > maxRms * 0.08) { firstAudMs = i * frames.frameMs; break; }
+      }
       let bestPh = 0, bestPhScore = -1;
       for (let k = 0; k < 48; k++) {
         const ph = (k / 48) * beatMs;
@@ -1481,6 +1486,7 @@
         }
         if (sc > bestPhScore) { bestPhScore = sc; bestPh = ph; }
       }
+      while (bestPh < firstAudMs - 60) bestPh += beatMs;
       const firstBeatMs = Math.round(bestPh * 10) / 10;
       const totalBars = Math.max(16, Math.floor((frames.durSec * 1000 - firstBeatMs - 600) / barMs));
 
@@ -1505,6 +1511,36 @@
         lowG[s] = Math.min(2, lowG[s] / (maxL * 0.48));
         highG[s] = Math.min(2, highG[s] / (maxH * 0.48));
         totG[s] = Math.min(2, totG[s] / (maxT * 0.48));
+      }
+
+      // Compute Z-score normalized low/high onset grids for balanced lane assignment
+      let muL = 0, muH = 0, cntZ = 0;
+      for (let s = 0; s < totalSteps; s++) {
+        if (totG[s] > 0.05) { muL += lowG[s]; muH += highG[s]; cntZ++; }
+      }
+      muL = cntZ ? muL / cntZ : 0; muH = cntZ ? muH / cntZ : 0;
+      let varL = 0, varH = 0;
+      for (let s = 0; s < totalSteps; s++) {
+        if (totG[s] > 0.05) { varL += (lowG[s] - muL) ** 2; varH += (highG[s] - muH) ** 2; }
+      }
+      const sdL = Math.max(1e-4, Math.sqrt(cntZ ? varL / cntZ : 1));
+      const sdH = Math.max(1e-4, Math.sqrt(cntZ ? varH / cntZ : 1));
+      const lzG = new Float32Array(totalSteps), hzG = new Float32Array(totalSteps);
+      for (let s = 0; s < totalSteps; s++) {
+        lzG[s] = (lowG[s] - muL) / sdL;
+        hzG[s] = (highG[s] - muH) / sdH;
+      }
+      const barMean = new Float32Array(totalBars);
+      for (let b = 0; b < totalBars; b++) {
+        let sm = 0;
+        for (let k = 0; k < 16; k++) sm += totG[b * 16 + k];
+        barMean[b] = sm / 16;
+      }
+      const isPeakG = new Uint8Array(totalSteps);
+      for (let s = 0; s < totalSteps; s++) {
+        const bi = Math.floor(s / 16);
+        const pv = totG[Math.max(0, s - 1)], nv = totG[Math.min(totalSteps - 1, s + 1)];
+        if (totG[s] >= Math.max(pv, nv) * 0.90 && totG[s] >= Math.max(0.14, barMean[bi] * 0.95)) isPeakG[s] = 1;
       }
 
       const barE = [];
@@ -1585,53 +1621,51 @@
             raw.push({ beat: sb * 4 + 2, lane: (sb % 2), type: 'stick_target' });
           }
         }
-        let lastBeat = -99, last8thBeat = -99, consec8th = 0, prevLane = 1, groupLeft = dk === 'easy' ? 3 : 2;
+        const maxStreak = (dk === 'easy' || dk === 'normal') ? 3 : 4;
+        let lastBeat = -99, last8thBeat = -99, consec8th = 0, prevLane = 1, streak = 0, upCnt = 0, dnCnt = 0, groupLeft = dk === 'easy' ? 3 : 2;
         for (let s = 16; s < (totalBars - 1) * 16; s++) {
-          const beat = s * 0.25, bf = s / 16, sib = s % 16;
+          const beat = s * 0.25, bf = s / 16, sib = s % 16, bi = Math.min(totalBars - 1, Math.floor(bf));
           if (guard.some(g => bf >= g[0] && bf <= g[1])) continue;
-          const e = emotionCurve[Math.min(totalBars - 1, Math.floor(bf))];
-          const tv = totG[s], lv = lowG[s], hv = highG[s];
+          const e = emotionCurve[bi];
+          const tv = totG[s], lv = lowG[s], hv = highG[s], rv = rmsG[s];
+          if (tv < 0.08 && rv < 0.12) { if (sib % 4 === 2) consec8th = 0; continue; }
           const gap = beat - lastBeat;
           const isBoss = bf >= bossStart && bf <= bossEnd;
           const isQuiet = (bf < 4 || bf > totalBars - 4 || e < 0.35);
           const isHot = isBoss || e >= 0.65;
           const isOff8 = (sib % 4 === 2);
+          const pk = isPeakG[s] === 1;
+          const bm = barMean[bi];
           let ok = false, dbl = false, hvy = false;
           if (dk === 'easy') {
             if (sib !== 0 && sib !== 8) continue;
-            if (fast) ok = isHot ? (sib === 0 || (sib === 8 && (isBoss || tv >= 0.24))) : (sib === 0);
-            else ok = isQuiet ? (sib === 0 || (sib === 8 && tv >= 0.44)) : (sib === 0 || (sib === 8 && tv >= 0.14));
+            if (fast) ok = sib === 0 ? (tv >= 0.08 || rv >= 0.14 || isHot) : (isHot && (isBoss || pk || tv >= 0.28));
+            else ok = sib === 0 ? (tv >= 0.08 || rv >= 0.14 || !isQuiet) : (isQuiet ? (pk && tv >= 0.38) : (isHot || pk || tv >= 0.16));
           } else if (dk === 'normal') {
             if (sib % 2 !== 0 || gap < 0.5) continue;
-            if (fast) {
-              if (isQuiet) ok = sib === 0 || (sib === 8 && tv >= 0.36);
-              else if (!isHot) ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.46);
-              else ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && (isBoss || tv >= 0.24)) || ((sib === 6 || sib === 14) && tv >= 0.78 && e >= 0.74 && (beat - last8thBeat) >= 4.0);
-            } else {
-              if (isQuiet) ok = sib === 0 || (sib === 8 && tv >= 0.28);
-              else if (!isHot) ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.32);
-              else ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && (isBoss || tv >= 0.18)) || (isOff8 && tv >= 0.68 && e >= 0.68 && (beat - last8thBeat) >= 4.0);
-            }
-            dbl = ok && !isQuiet && isBoss && sib === 0 && tv >= 0.62 && lv >= 0.48 && hv >= 0.42;
+            if (sib === 0 || sib === 8) ok = (tv >= 0.10 || rv >= 0.18 || pk || isBoss);
+            else if (sib === 4 || sib === 12) ok = isHot ? (isBoss || pk || tv >= 0.22) : (!isQuiet ? ((pk && tv >= 0.26) || (tv >= bm * 1.15 && tv >= 0.24)) : (pk && tv >= 0.42));
+            else if (isOff8) ok = isHot && pk && tv >= 0.72 && e >= 0.70 && (beat - last8thBeat) >= 4.0;
+            dbl = ok && !isQuiet && isBoss && sib === 0 && tv >= 0.62 && lv >= 0.42 && hv >= 0.42;
             hvy = ok && sib % 4 === 0 && tv > 0.85;
           } else if (dk === 'hard') {
             if (sib % 2 !== 0 || gap < 0.5) { if (isOff8) consec8th = 0; continue; }
             if (isQuiet) {
-              ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && tv >= 0.34);
+              ok = (sib === 0 || sib === 8) || ((sib === 4 || sib === 12) && pk && tv >= 0.28);
               if (!ok && isOff8) consec8th = 0;
             } else if (!isHot) {
               if (sib === 0 || sib === 8) ok = true;
-              else if (sib === 4 || sib === 12) ok = tv >= 0.16;
-              else if (isOff8) { ok = tv >= (fast ? 0.62 : 0.52) && consec8th < 1; if (!ok) consec8th = 0; }
+              else if (sib === 4 || sib === 12) ok = pk || tv >= 0.16;
+              else if (isOff8) { ok = pk && tv >= (fast ? 0.54 : 0.46) && consec8th < 1; if (!ok) consec8th = 0; }
             } else {
               if (sib === 0 || sib === 8) ok = true;
-              else if (sib === 4 || sib === 12) ok = isBoss || tv >= 0.08;
-              else if (isOff8) { ok = tv >= (isBoss ? (fast ? 0.34 : 0.30) : (fast ? 0.44 : 0.38)) && consec8th < 2; if (!ok) consec8th = 0; }
+              else if (sib === 4 || sib === 12) ok = isBoss || pk || tv >= 0.09;
+              else if (isOff8) { ok = (pk || isBoss) && tv >= (isBoss ? (fast ? 0.32 : 0.28) : (fast ? 0.40 : 0.34)) && consec8th < 2; if (!ok) consec8th = 0; }
             }
             if (ok) {
               if (isOff8) consec8th++;
               else if (gap >= 1.0) consec8th = 0;
-              dbl = !isQuiet && e >= 0.54 && sib % 4 === 0 && ((lv >= 0.48 && hv >= 0.42) || (isBoss && sib === 0 && tv >= 0.52));
+              dbl = !isQuiet && e >= 0.54 && sib % 4 === 0 && ((lv >= 0.45 && hv >= 0.40) || (isBoss && sib === 0 && tv >= 0.50));
               hvy = sib % 4 === 0 && tv > 0.72;
             }
           } else if (dk === 'master' && gap >= 0.24) {
@@ -1642,15 +1676,27 @@
           if (!ok) continue;
           let lane;
           if (dbl) { lane = 2; groupLeft = 2; }
-          else if (dk === 'easy') {
-            if (groupLeft <= 0) { prevLane = 1 - prevLane; groupLeft = isBoss ? 2 : 3; }
-            lane = prevLane; groupLeft--;
-          } else if (dk === 'normal') {
-            if (groupLeft <= 0) { prevLane = lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane); groupLeft = 2; }
-            lane = prevLane; groupLeft--;
-          } else {
-            lane = lv > hv * 1.15 ? 1 : (hv > lv * 1.15 ? 0 : 1 - prevLane);
-            prevLane = lane;
+          else {
+            if (dk === 'easy') {
+              if (groupLeft <= 0) { lane = 1 - prevLane; groupLeft = isBoss ? 2 : 3; }
+              else lane = prevLane;
+              groupLeft--;
+            } else if (dk === 'normal') {
+              if (groupLeft <= 0) {
+                const sc = (hzG[s] - lzG[s]) - (upCnt - dnCnt) * 0.14;
+                lane = sc > 0.22 ? 0 : (sc < -0.22 ? 1 : 1 - prevLane);
+                groupLeft = 2;
+              } else lane = prevLane;
+              groupLeft--;
+            } else {
+              const sc = (hzG[s] - lzG[s]) - (upCnt - dnCnt) * 0.12;
+              if (dk === 'master' && s % 2 === 1) lane = 1 - prevLane;
+              else lane = sc > 0.26 ? 0 : (sc < -0.26 ? 1 : (sib === 0 || sib === 8 ? 1 : (sib === 4 || sib === 12 ? 0 : 1 - prevLane)));
+            }
+            const lead = lane === 0 ? (upCnt - dnCnt) : (dnCnt - upCnt);
+            if (lane === prevLane && (streak >= maxStreak || (streak >= 2 && lead >= 4))) lane = 1 - prevLane;
+            if (lane === prevLane) streak++; else { streak = 1; prevLane = lane; }
+            if (lane === 0) upCnt++; else dnCnt++;
           }
           const nObj = { beat, lane, type: dbl ? 'double' : 'normal' };
           if (hvy) nObj.heavy = true;
@@ -5810,11 +5856,13 @@
     constructor() {
       this.running = false;
       this.beatIndex = 0;
-      this.timer = null;
+      this.rafId = null;
+      this.scheduledNodes = [];
       this.intervalMs = 500;
       this.expectedBeats = [];
       this.samples = [];
       this.computedOffset = 0;
+      this.lastVisBeat = -1;
     }
 
     start() {
@@ -5822,39 +5870,64 @@
       this.stop();
       this.running = true;
       this.beatIndex = 0;
+      this.lastVisBeat = -1;
       this.expectedBeats = [];
       this.samples = [];
+      this.scheduledNodes = [];
       input.mode = 'calibrating';
 
       el.btnCalStart.classList.add('hidden');
       el.btnCalApply.classList.add('hidden');
-      el.calStatus.textContent = '听前 4 拍预备节奏...';
+      el.calStatus.textContent = '硬件时钟精准排程：听前 4 拍预备节奏...';
 
-      const startPerf = performance.now() + 250;
-      for (let i = 0; i < 12; i++) this.expectedBeats.push(startPerf + i * this.intervalMs);
-      this._scheduleNextBeat();
-    }
+      const ctx = audio.ctx;
+      const startCtx = ctx.currentTime + 0.30;
+      const basePerf = performance.now() + 300;
+      const stepSec = this.intervalMs / 1000;
 
-    _scheduleNextBeat() {
-      if (!this.running) return;
-      if (this.beatIndex >= 12) { this._finish(); return; }
-      const delay = Math.max(0, this.expectedBeats[this.beatIndex] - performance.now());
+      // Pre-schedule all 12 metronome clicks directly on Web Audio hardware clock (zero setTimeout jitter!)
+      for (let i = 0; i < 12; i++) {
+        const tCtx = startCtx + i * stepSec;
+        this.expectedBeats.push(basePerf + i * this.intervalMs);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime((i % 4 === 0) ? 1200 : 840, tCtx);
+        gain.gain.setValueAtTime(0.0001, tCtx);
+        gain.gain.linearRampToValueAtTime(0.40, tCtx + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.001, tCtx + 0.06);
+        osc.connect(gain);
+        gain.connect(audio.sfxGain);
+        osc.start(tCtx);
+        osc.stop(tCtx + 0.07);
+        this.scheduledNodes.push(osc);
+      }
 
-      this.timer = setTimeout(() => {
+      const tickVisual = () => {
         if (!this.running) return;
-        const idx = this.beatIndex;
-        audio.playHitSfx('metronome', idx % 4);
-        el.calPulse.classList.add('beat');
-        setTimeout(() => el.calPulse.classList.remove('beat'), 90);
-
-        if (idx < 4) el.calPulse.textContent = `预备 ${4 - idx}`;
-        else {
-          el.calPulse.textContent = `${idx - 3} / 8`;
-          el.calStatus.textContent = `请跟着节拍按键（已采集 ${this.samples.length} 次）`;
+        const nowPerf = performance.now();
+        let curIdx = -1;
+        for (let i = 0; i < 12; i++) {
+          if (nowPerf >= this.expectedBeats[i]) curIdx = i;
         }
-        this.beatIndex++;
-        this._scheduleNextBeat();
-      }, delay);
+        if (curIdx > this.lastVisBeat && curIdx >= 0) {
+          this.lastVisBeat = curIdx;
+          this.beatIndex = curIdx + 1;
+          el.calPulse.classList.add('beat');
+          setTimeout(() => el.calPulse.classList.remove('beat'), 90);
+          if (curIdx < 4) el.calPulse.textContent = `预备 ${4 - curIdx}`;
+          else {
+            el.calPulse.textContent = `${curIdx - 3} / 8`;
+            el.calStatus.textContent = `请跟着节拍按键（已采集 ${this.samples.length} 次）`;
+          }
+        }
+        if (nowPerf >= this.expectedBeats[11] + 420) {
+          this._finish();
+          return;
+        }
+        this.rafId = requestAnimationFrame(tickVisual);
+      };
+      this.rafId = requestAnimationFrame(tickVisual);
     }
 
     recordTap(perfNow) {
@@ -5872,6 +5945,7 @@
 
     _finish() {
       this.running = false;
+      this.stopNodes();
       el.btnCalStart.classList.remove('hidden');
       el.btnCalStart.textContent = '重新校准';
 
@@ -5882,17 +5956,29 @@
       }
 
       const sorted = [...this.samples].sort((a, b) => a - b);
-      const median = sorted[Math.floor(sorted.length / 2)];
+      // Trim min & max outliers when >= 5 samples for rock-solid median
+      const trimmed = sorted.length >= 5 ? sorted.slice(1, -1) : sorted;
+      const median = trimmed[Math.floor(trimmed.length / 2)];
+      const mean = trimmed.reduce((a, b) => a + b, 0) / trimmed.length;
+      const std = Math.sqrt(trimmed.reduce((s, v) => s + (v - mean) ** 2, 0) / trimmed.length);
       this.computedOffset = Math.max(-150, Math.min(150, Math.round(median / 5) * 5));
 
       el.calPulse.textContent = `${this.computedOffset >= 0 ? '+' : ''}${this.computedOffset}ms`;
-      el.calStatus.textContent = `推荐视听偏移值：${this.computedOffset} ms（基于 ${this.samples.length} 次采样中位数）`;
+      el.calStatus.textContent = `推荐偏移：${this.computedOffset >= 0 ? '+' : ''}${this.computedOffset} ms（${this.samples.length} 次采样 · 稳定度 ±${std.toFixed(1)} ms）`;
       el.btnCalApply.classList.remove('hidden');
+    }
+
+    stopNodes() {
+      for (const osc of this.scheduledNodes) {
+        try { osc.stop(); osc.disconnect(); } catch (_) {}
+      }
+      this.scheduledNodes = [];
     }
 
     stop() {
       this.running = false;
-      if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+      if (this.rafId !== null) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+      this.stopNodes();
     }
   }
 
