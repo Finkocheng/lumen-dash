@@ -1239,31 +1239,31 @@
       name: '萌新',
       en: 'EASY',
       color: '#00ffa3',
-      scrollSpeed: 0.30,
-      desc: '萌新档：舒适慢速 · 跟随前景人声/主旋律核心正拍（0 反拍/16 分）+ 自然长音与留白，点头就能爽过！'
+      scrollSpeed: 0.38,
+      desc: '萌新档：稳踩强拍骨架（0 反拍/16 分）+ 清晰间距与长音留白，跟着鼓点点头就过！'
     },
     normal: {
       key: 'normal',
       name: '进阶',
       en: 'NORMAL',
       color: '#00e5ff',
-      scrollSpeed: 0.39,
-      desc: '进阶档：前景人声/主旋律优先采音，贴合咬字、8 分切分与换气留白，音高引轨（纯鼓段自动兜底）。'
+      scrollSpeed: 0.48,
+      desc: '进阶档：喵斯式强拍锚定 + 成组同轨 2/3/4 连阵型（0 孤立反拍），稳跟鼓点与主旋律！'
     },
     hard: {
       key: 'hard',
       name: '高手',
       en: 'HARD',
       color: '#ffd60a',
-      scrollSpeed: 0.49,
-      desc: '高手档：深度追踪前景快句与切分燃流（零 16 分），副歌双押强调，含连打与 3.2 圈终结旋涡。'
+      scrollSpeed: 0.56,
+      desc: '高手档：对称 3+3 / 4+4 同轨燃流（零 16 分），副歌重拍双押，含连打与 3.2 圈终结旋涡。'
     },
     master: {
       key: 'master',
       name: '大触',
       en: 'MASTER',
       color: '#ff3d81',
-      scrollSpeed: 0.60,
+      scrollSpeed: 0.65,
       desc: '大触档（原味硬核不降难）：高速冲刺 · 8/16 分密集连段、高频双押、连打（15~16次）与 5.5 圈狂转！'
     }
   };
@@ -1311,17 +1311,18 @@
   /* =========================================================================
    * 2. SETTINGS & LOCAL STORAGE (v8 defaults to Casual + No-Fail + Shining Star)
    * ========================================================================= */
-  const STORAGE_KEY = 'lumen_dash_settings_v4';
+  const STORAGE_KEY = 'lumen_dash_settings_v5';
+  const LEGACY_STORAGE_KEY = 'lumen_dash_settings_v4';
   const RECORDS_KEY = 'lumen_dash_records_v1';
   const GRADE_ORDER = { F: 0, C: 1, B: 2, A: 3, S: 4, 'S+': 5 };
 
   const settings = {
-    judgeMode: 'casual',
-    diff: 'easy',
+    judgeMode: 'relaxed',
+    diff: 'normal',
     glyph: 'xbox',
     speedMult: 1.0,
-    bgmVol: 80,
-    sfxVol: 85,
+    bgmVol: 85,
+    sfxVol: 45,
     sfxPack: 'percussion',
     previewMute: false,
     noFail: true,
@@ -1335,21 +1336,38 @@
     offsetMs: 0,
     vfxQuality: 'standard',
     showEarlyLate: true,
-    selectedTrackId: 'honeybaby'
+    selectedTrackId: 'shining_star'
   };
 
   function loadSettings() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) Object.assign(settings, JSON.parse(raw));
-      if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'casual';
-      if (!DIFF_TIERS[settings.diff]) settings.diff = 'easy';
+      if (raw) {
+        Object.assign(settings, JSON.parse(raw));
+      } else {
+        // Safe migration from v4: keep hardware preferences, reset legacy clock offset / loud SFX / easy diff
+        const oldRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (oldRaw) {
+          const old = JSON.parse(oldRaw);
+          for (const k of ['glyph', 'rumble', 'playMode', 'vfxQuality', 'sfxPack', 'noFail', 'previewMute', 'showEarlyLate', 'beatRumble']) {
+            if (old[k] !== undefined) settings[k] = old[k];
+          }
+          settings.offsetMs = 0;
+          settings.diff = 'normal';
+          settings.judgeMode = 'relaxed';
+          settings.bgmVol = 85;
+          settings.sfxVol = 45;
+          saveSettings();
+        }
+      }
+      if (!JUDGE_MODES[settings.judgeMode]) settings.judgeMode = 'relaxed';
+      if (!DIFF_TIERS[settings.diff]) settings.diff = 'normal';
       if (!['percussion', 'cyber', 'anime_clap'].includes(settings.sfxPack)) settings.sfxPack = 'percussion';
       if (!['solo', 'coop', 'versus'].includes(settings.playMode)) settings.playMode = 'solo';
       if (!['simple', 'standard', 'lush'].includes(settings.vfxQuality)) settings.vfxQuality = 'standard';
       settings.speedMult = Math.max(0.7, Math.min(1.6, Number(settings.speedMult) || 1.0));
-      settings.bgmVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.bgmVol)) ? Number(settings.bgmVol) : 80));
-      settings.sfxVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.sfxVol)) ? Number(settings.sfxVol) : 85));
+      settings.bgmVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.bgmVol)) ? Number(settings.bgmVol) : 85));
+      settings.sfxVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.sfxVol)) ? Number(settings.sfxVol) : 45));
       settings.previewMute = !!settings.previewMute;
       settings.noFail = settings.noFail !== false;
       settings.oneButton = !!settings.oneButton;
@@ -1461,6 +1479,26 @@
 
   const ANIME_SONGS = [
     {
+      id: 'shining_star',
+      scene: 'idol',
+      title: 'シャイニングスター · Shining Star',
+      artist: '魔王魂 (Vo.詩歩)',
+      genre: '二次元女声',
+      category: 'vocal',
+      durationLabel: '4:37',
+      subtitle: '158 BPM · 完整版 · 音乐：魔王魂 · 经典元气少女主唱代表曲',
+      bpm: 158,
+      firstBeatMs: 802.4,
+      totalBars: 181,
+      previewStartSec: 50.9,
+      bossName: '星耀歌姬 · SHINING CORE',
+      bossPattern: 'petal',
+      audioUrl: 'audio/shining_star.mp3',
+      sourceUrl: 'https://maou.audio/14_shining_star/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
+      theme: { bgTop: '#160926', bgMid: '#261442', accent: '#ff7eb6', accent2: '#ffd60a' }
+    },
+    {
       id: 'honeybaby',
       scene: 'idol',
       title: 'ハニーベイビー！マジカルガール · 魔法少女',
@@ -1559,26 +1597,6 @@
       sourceUrl: 'https://maou.audio/43_sunshine_smile/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.9', master: 'Lv.12' },
       theme: { bgTop: '#1e1107', bgMid: '#38210c', accent: '#ffd60a', accent2: '#ff7eb6' }
-    },
-    {
-      id: 'shining_star',
-      scene: 'idol',
-      title: 'シャイニングスター · Shining Star',
-      artist: '魔王魂 (Vo.詩歩)',
-      genre: '二次元女声',
-      category: 'vocal',
-      durationLabel: '4:37',
-      subtitle: '158 BPM · 完整版 · 音乐：魔王魂 · 经典元气少女主唱代表曲',
-      bpm: 158,
-      firstBeatMs: 802.4,
-      totalBars: 181,
-      previewStartSec: 50.9,
-      bossName: '星耀歌姬 · SHINING CORE',
-      bossPattern: 'petal',
-      audioUrl: 'audio/shining_star.mp3',
-      sourceUrl: 'https://maou.audio/14_shining_star/',
-      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
-      theme: { bgTop: '#160926', bgMid: '#261442', accent: '#ff7eb6', accent2: '#ffd60a' }
     },
     {
       id: 'burning_heart',
@@ -2161,6 +2179,7 @@
       this.lastBass = 0;
       this.lastMid = 0;
       this.lastEnergy = 0;
+      this._smoothLatSec = null;
     }
 
     ensureContext() {
@@ -2625,9 +2644,31 @@
       }
     }
 
+    getHeardContextTime() {
+      if (!this.ctx) return 0;
+      const cur = this.ctx.currentTime;
+      let measuredLat = (Number.isFinite(this.ctx.baseLatency) ? this.ctx.baseLatency : 0)
+        + (Number.isFinite(this.ctx.outputLatency) ? this.ctx.outputLatency : 0);
+      try {
+        if (typeof this.ctx.getOutputTimestamp === 'function') {
+          const ts = this.ctx.getOutputTimestamp();
+          if (ts && ts.contextTime > 0 && ts.performanceTime > 0) {
+            const dt = (performance.now() - ts.performanceTime) / 1000;
+            if (dt >= -0.05 && dt <= 0.25) {
+              const diff = cur - (ts.contextTime + dt);
+              if (diff >= 0 && diff <= 0.5) measuredLat = diff;
+            }
+          }
+        }
+      } catch (_) {}
+      if (this._smoothLatSec === null) this._smoothLatSec = measuredLat;
+      else this._smoothLatSec += (measuredLat - this._smoothLatSec) * 0.08;
+      return cur - this._smoothLatSec;
+    }
+
     getSongTimeMs() {
       if (!this.ctx || !this.isPlaying) return 0;
-      return ((this.ctx.currentTime - this.songStartCtxTime) * this.activePlaybackRate) * 1000 - settings.offsetMs;
+      return ((this.getHeardContextTime() - this.songStartCtxTime) * this.activePlaybackRate) * 1000 - settings.offsetMs;
     }
 
     startTrack(track, preloadedBuffer = null) {
@@ -2637,6 +2678,7 @@
       this.activeTrack = track;
       this.isPlaying = true;
       this.isPaused = false;
+      this._smoothLatSec = null;
 
       const rate = track.isTutorial ? 1.0 : (Number(settings.playbackRate) || 1.0);
       this.activePlaybackRate = rate;
