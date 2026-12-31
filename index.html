@@ -651,13 +651,13 @@
 
     .assist-btns {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       flex-wrap: nowrap;
     }
 
     .assist-btns .seg-btn {
-      padding: 3px 6px;
-      font-size: 10.5px;
+      padding: 3px 5px;
+      font-size: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       white-space: nowrap;
     }
@@ -814,10 +814,11 @@
             <div class="setting-row">
               <span>辅助与大招</span>
               <div class="assist-btns">
-                <button id="btnNoFail" class="seg-btn active" type="button">🛡 不死</button>
-                <button id="btnOneButton" class="seg-btn" type="button">✨ 单键</button>
-                <button id="btnManualFever" class="seg-btn" type="button">🔥 手动大招</button>
-                <button id="btnBeatRumble" class="seg-btn active" type="button">💓 重拍微震</button>
+                <button id="btnNoFail" class="seg-btn active" type="button">🛡不死</button>
+                <button id="btnOneButton" class="seg-btn" type="button">✨单键</button>
+                <button id="btnManualFever" class="seg-btn" type="button">🔥手动大招</button>
+                <button id="btnBeatRumble" class="seg-btn active" type="button">💓微震</button>
+                <button id="btnAutoPlay" class="seg-btn" type="button" title="自动演奏演示：音频锁死原曲 0ms，用来验证拍子准度并实时调延迟">🤖演示</button>
               </div>
             </div>
 
@@ -886,6 +887,7 @@
               <div class="range-wrap">
                 <input id="offsetRange" type="range" min="-150" max="150" step="5" value="0" />
                 <span id="offsetVal" style="min-width:48px;text-align:right;font-weight:700;">0 ms</span>
+                <button id="btnOffsetReset" class="seg-btn" type="button" style="padding:3px 7px;font-size:10.5px;">归零</button>
               </div>
             </div>
 
@@ -948,6 +950,7 @@
         <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;">
           <button id="btnCalStart" class="btn btn-primary">开始校准</button>
           <button id="btnCalApply" class="btn btn-emerald hidden">应用并保存</button>
+          <button id="btnCalReset" class="btn btn-ghost">重置为 0ms</button>
           <button id="btnCalClose" class="btn btn-ghost">返回大厅</button>
         </div>
       </div>
@@ -1029,7 +1032,7 @@
       en: 'NORMAL',
       color: '#00e5ff',
       scrollSpeed: 0.39,
-      desc: '进阶档：轻松适中 · 整拍骨架为主、温和同轨分组与少量双押，含波浪冲浪、连打（5次）与 2 圈终结旋涡。'
+      desc: '进阶档：稳踩 4/4 鼓点与主旋律 8 分重音，节奏清晰跟耳，无鼓点前奏不乱响，含波浪冲浪、连打与终结旋涡。'
     },
     hard: {
       key: 'hard',
@@ -1109,6 +1112,7 @@
     oneButton: false,
     manualFever: false,
     beatRumble: true,
+    autoPlay: false,
     playMode: 'solo',
     playbackRate: 1.0,
     rumble: 80,
@@ -1133,6 +1137,7 @@
       settings.oneButton = !!settings.oneButton;
       settings.manualFever = !!settings.manualFever;
       settings.beatRumble = settings.beatRumble !== false;
+      settings.autoPlay = !!settings.autoPlay;
       const r = Number(settings.playbackRate);
       settings.playbackRate = (r === 0.8 || r === 0.9 || r === 1.0) ? r : 1.0;
     } catch (_) {}
@@ -1193,9 +1198,9 @@
       durationLabel: '4:37',
       subtitle: '158 BPM · 完整版 · 音乐：魔王魂 · 经典元气少女主唱代表曲',
       bpm: 158,
-      firstBeatMs: 814.0,
+      firstBeatMs: 802.4,
       totalBars: 181,
-      previewStartSec: 49.4,
+      previewStartSec: 50.9,
       bossName: '星耀歌姬 · SHINING CORE',
       bossPattern: 'petal',
       audioUrl: 'audio/shining_star.mp3',
@@ -1212,7 +1217,7 @@
       durationLabel: '5:13',
       subtitle: '142 BPM · 完整版 · 音乐：魔王魂 · 热血摇滚电子动漫 OP 感',
       bpm: 142,
-      firstBeatMs: 901.0,
+      firstBeatMs: 889.4,
       totalBars: 184,
       previewStartSec: 87.1,
       bossName: '烈焰心核 · BURNING TITAN',
@@ -1231,8 +1236,8 @@
       durationLabel: '2:48',
       subtitle: '102 BPM · 完整版 · Music by PeriTune · 古筝长笛萌新首推',
       bpm: 102,
-      firstBeatMs: 482.0,
-      totalBars: 70,
+      firstBeatMs: 458.8,
+      totalBars: 71,
       previewStartSec: 49.9,
       bossName: '樱花机甲 · SAKUYA CORE',
       bossPattern: 'petal',
@@ -1250,7 +1255,7 @@
       durationLabel: '3:12',
       subtitle: '124 BPM · 完整版 · Music by PeriTune · 拨弦钟琴甜蜜起伏',
       bpm: 124,
-      firstBeatMs: 252.0,
+      firstBeatMs: 228.8,
       totalBars: 98,
       previewStartSec: 54.4,
       bossName: '糖霜棱镜 · SWEET PRISM',
@@ -1269,9 +1274,9 @@
       durationLabel: '2:14',
       subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 轻快萌系红白机电子',
       bpm: 120,
-      firstBeatMs: 626.0,
+      firstBeatMs: 608.6,
       totalBars: 66,
-      previewStartSec: 30.6,
+      previewStartSec: 32.6,
       bossName: '像素魔王 · FAMIPOP BIT',
       bossPattern: 'phantom',
       audioUrl: 'audio/famipop3.mp3',
@@ -1288,9 +1293,9 @@
       durationLabel: '1:41',
       subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 俏皮跳动电子舞曲',
       bpm: 120,
-      firstBeatMs: 575.5,
+      firstBeatMs: 558.1,
       totalBars: 49,
-      previewStartSec: 36.6,
+      previewStartSec: 42.6,
       bossName: '霓虹迪斯科 · PICO DISCO',
       bossPattern: 'phantom',
       audioUrl: 'audio/picopicodisco.mp3',
@@ -1307,7 +1312,7 @@
       durationLabel: '2:13',
       subtitle: '160 BPM · 完整版 · Music by PeriTune · 可爱诡谲快节奏律动',
       bpm: 160,
-      firstBeatMs: 612.0,
+      firstBeatMs: 597.5,
       totalBars: 87,
       previewStartSec: 27.6,
       bossName: '午夜魅影 · SPOOK PHANTOM',
@@ -1326,7 +1331,7 @@
       durationLabel: '6:39',
       subtitle: '165 BPM · 完整版 · Music by PeriTune · 史诗长篇电子切分狂潮',
       bpm: 165,
-      firstBeatMs: 291.0,
+      firstBeatMs: 273.6,
       totalBars: 273,
       previewStartSec: 158.8,
       bossName: '失控矩阵 · IRREGULAR TITAN',
@@ -1345,9 +1350,9 @@
       durationLabel: '2:53',
       subtitle: '170 BPM · 完整版 · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
       bpm: 170,
-      firstBeatMs: 438.0,
+      firstBeatMs: 591.8,
       totalBars: 121,
-      previewStartSec: 48.4,
+      previewStartSec: 48.6,
       bossName: '超频霸主 · RAPID OVERLORD',
       bossPattern: 'barrage',
       audioUrl: 'audio/rapid.mp3',
@@ -1364,9 +1369,9 @@
       durationLabel: '3:43',
       subtitle: '118/236 BPM · 完整版 · Music by PeriTune · 重型魔王战终极挑战',
       bpm: 118,
-      firstBeatMs: 65.0,
+      firstBeatMs: 355.8,
       totalBars: 109,
-      previewStartSec: 67.2,
+      previewStartSec: 32.9,
       bossName: '终焉裁决 · HAVOC EMPEROR',
       bossPattern: 'barrage',
       audioUrl: 'audio/havoc.mp3',
@@ -1487,7 +1492,8 @@
         if (sc > bestPhScore) { bestPhScore = sc; bestPh = ph; }
       }
       while (bestPh < firstAudMs - 60) bestPh += beatMs;
-      const firstBeatMs = Math.round(bestPh * 10) / 10;
+      // Subtract half FFT hop (~12ms) so beats align to sharp transient attack center
+      const firstBeatMs = Math.max(0, Math.round((bestPh - Math.min(14, frames.frameMs * 0.5)) * 10) / 10);
       const totalBars = Math.max(16, Math.floor((frames.durSec * 1000 - firstBeatMs - 600) / barMs));
 
       // Normalize 16th-step grids
@@ -2295,15 +2301,36 @@
       }
     }
 
+    async ensureContextRunning() {
+      this.ensureContext();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        try { await this.ctx.resume(); } catch (_) {}
+      }
+      return this.ctx;
+    }
+
+    getLatencyInfoMs() {
+      if (!this.ctx) return { base: 0, output: 0, total: 0 };
+      const base = Number.isFinite(this.ctx.baseLatency) ? this.ctx.baseLatency * 1000 : 0;
+      const output = Number.isFinite(this.ctx.outputLatency) ? this.ctx.outputLatency * 1000 : 0;
+      return { base, output, total: base + output };
+    }
+
     playHitSfx(type, pitchStep = 0) {
       if (!this.ctx) return;
+      this.playHitSfxAt(type, this.ctx.currentTime, pitchStep);
+    }
+
+    playHitSfxAt(type, whenCtxTime, pitchStep = 0) {
+      if (!this.ctx) return;
+      const t = Math.max(this.ctx.currentTime, whenCtxTime || this.ctx.currentTime);
       if (type === 'metronome') {
-        const t = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(pitchStep === 0 ? 1200 : 840, t);
-        gain.gain.setValueAtTime(0.38, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.38, t + 0.003);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
         osc.connect(gain);
         gain.connect(this.sfxGain);
@@ -2336,7 +2363,7 @@
 
       src.connect(g);
       g.connect(this.sfxGain);
-      src.start(this.ctx.currentTime);
+      src.start(t);
     }
   }
 
@@ -2503,6 +2530,7 @@
       this.onAnyCalPress = null;
       this.onFeverTrigger = null;
       this.onUiNav = null;
+      this.onAdjustOffset = null;
       this.mode = 'lobby';
 
       this.stickL = { x: 0, y: 0, mag: 0 };
@@ -2856,6 +2884,16 @@
         if (this.onPauseTrigger) this.onPauseTrigger();
         return;
       }
+      if (this.mode === 'playing' && (e.code === 'BracketLeft' || e.code === 'ArrowLeft')) {
+        e.preventDefault();
+        if (this.onAdjustOffset) this.onAdjustOffset(-5);
+        return;
+      }
+      if (this.mode === 'playing' && (e.code === 'BracketRight' || e.code === 'ArrowRight')) {
+        e.preventDefault();
+        if (this.onAdjustOffset) this.onAdjustOffset(5);
+        return;
+      }
       if (this.mode === 'playing' && (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Enter')) {
         e.preventDefault();
         if (this.onFeverTrigger) this.onFeverTrigger(e.code === 'ShiftRight' ? 1 : 0);
@@ -3081,6 +3119,8 @@
       this.mood = 0.22;
       this.currentSection = { key: 'intro', label: '序章' };
       this.sectionToastMs = 0;
+      this.autoPlayActive = false;
+      this.autoPlayScheduled = new Set();
       this.boss = this._createEmptyBoss(null, 0);
       this.lastFramePerf = performance.now();
     }
@@ -3194,6 +3234,8 @@
       this.recentOffsets = [];
       this.avgTimingMs = 0;
       this.waveActive = null;
+      this.autoPlayActive = !track.isTutorial && !!settings.autoPlay;
+      this.autoPlayScheduled = new Set();
 
       this.core = { lane: this.playMode === 'coop' ? 0 : 1, yNorm: this.playMode === 'coop' ? 0 : 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
       this.core2 = { lane: 1, yNorm: 1, vy: 0, airLeftMs: 0, pulse: 0, trail: [] };
@@ -3292,14 +3334,18 @@
       // Continuous emotional progression (offline emotionCurve + live audio + combo heat)
       this._updateEmotionAndBoss(dtMs);
 
-      const events = input.drainQueue();
-      for (const ev of events) {
-        this._recordMashRate(ev.perfNow);
-        this._processHitEvent(ev);
-      }
+      if (this.autoPlayActive && !this.track.isTutorial) {
+        this._runAutoPlay(dtMs);
+      } else {
+        const events = input.drainQueue();
+        for (const ev of events) {
+          this._recordMashRate(ev.perfNow);
+          this._processHitEvent(ev);
+        }
 
-      const spinD = input.drainSpinDeltas();
-      this._processStickActions(spinD);
+        const spinD = input.drainSpinDeltas();
+        this._processStickActions(spinD);
+      }
 
       const updateCorePhys = (c, restLane) => {
         if (!this.tutFreeze && c.airLeftMs > 0) {
@@ -3557,7 +3603,7 @@
       }
     }
 
-    _applySpinDelta(note, dL, dR) {
+    _applySpinDelta(note, dL, dR, suppressSfx = false) {
       const targetRad = note.targetRevs * Math.PI * 2;
       note.leftRad = Math.min(targetRad * 1.1, note.leftRad + dL);
       note.rightRad = Math.min(targetRad * 1.1, note.rightRad + dR);
@@ -3575,7 +3621,7 @@
         this.maxCombo = Math.max(this.maxCombo, this.combo);
         this._addFever(2.2);
         note.recoil = 0.8;
-        audio.playHitSfx('spin', step);
+        if (!suppressSfx) audio.playHitSfx('spin', step);
         input.rumble('spinTick');
         this._spawnHitBurst(0, '#00e5ff', 5);
         this._spawnHitBurst(1, '#ff3d81', 5);
@@ -3604,7 +3650,82 @@
       }
     }
 
-    _scoreStickAlign(note) {
+    _runAutoPlay(dtMs) {
+      input.drainQueue();
+      input.drainSpinDeltas();
+      const ctx = audio.ctx;
+      const rate = audio.activePlaybackRate || 1.0;
+      // 1) Hardware-scheduled SFX locked strictly to audio buffer 0.0ms (ignores offsetMs!)
+      if (ctx && audio.isPlaying && !audio.isPaused) {
+        const rawSongMs = ((ctx.currentTime - audio.songStartCtxTime) * rate) * 1000;
+        for (const n of this.notes) {
+          if (n.type === 'wave_slide' || n.type === 'mash' || n.type === 'spin') continue;
+          if (this.autoPlayScheduled.has(n.id)) continue;
+          if (n.timeMs <= rawSongMs + 110) {
+            this.autoPlayScheduled.add(n.id);
+            const whenCtx = audio.songStartCtxTime + (n.timeMs / 1000) / rate;
+            if (whenCtx >= ctx.currentTime - 0.025) {
+              const st = n.type === 'heart' ? 'heart'
+                : (n.type === 'stick_target' ? 'align'
+                : (n.type === 'double' ? 'double'
+                : (n.heavy ? 'heavy' : (n.lane === 0 ? 'upper' : 'lower'))));
+              audio.playHitSfxAt(st, whenCtx);
+            }
+          }
+        }
+      }
+      // 2) Visual hits locked to judgeX (responds live to settings.offsetMs!)
+      const t = this.songTimeMs;
+      const j = getJudge();
+      const isVs = this.playMode === 'versus';
+      for (const n of this.notes) {
+        if (n.judged || n.type === 'wave_slide') continue;
+        if (t < n.timeMs) continue;
+        if (n.type === 'mash') {
+          const span = Math.max(200, n.durationMs * 0.85);
+          const wantHits = Math.min(n.targetHits, 1 + Math.floor(((t - n.timeMs) / span) * n.targetHits));
+          while (n.hits < wantHits && !n.judged) this._hitMashNote(n, 0, true);
+          continue;
+        }
+        if (n.type === 'spin') {
+          const prog = Math.min(1, (t - n.timeMs) / Math.max(250, n.durationMs * 0.85));
+          const targetRad = n.targetRevs * Math.PI * 2;
+          const d = Math.max(0, prog * targetRad - n.leftRad + (prog >= 1 ? 0.2 : 0));
+          if (d > 0) this._applySpinDelta(n, d, d, true);
+          continue;
+        }
+        if (n.type === 'stick_target') {
+          this._scoreStickAlign(n, true);
+          continue;
+        }
+        if (n.type === 'hold') {
+          if (isVs) {
+            if (!n.holding1 && !n.judged1) { n.holding1 = true; n.holdRel1 = 0; this.core.lane = n.lane; this.core.airLeftMs = n.lane === 0 ? j.airHangMs : 0; this._scoreNoteHit(n, 0, n.lane, true, 0, false, true); }
+            if (!n.holding2 && !n.judged2) { n.holding2 = true; n.holdRel2 = 0; this.core2.lane = n.lane; this._scoreNoteHit(n, 0, n.lane, true, 1, false, true); }
+          } else if (!n.holding) {
+            n.holding = true; n.holdReleaseElapsedMs = 0; n.lastHoldTickMs = n.timeMs;
+            this.core.lane = n.lane; this.core.airLeftMs = n.lane === 0 ? j.airHangMs : 0;
+            this.ringPulse[n.lane] = 1.0; this.core.pulse = 1.0;
+            this._scoreNoteHit(n, 0, n.lane, true, 0, false, true);
+          }
+          continue;
+        }
+        const hitLane = n.type === 'double' ? 2 : n.lane;
+        this.core.lane = n.type === 'double' ? 0 : n.lane;
+        this.core.airLeftMs = (n.lane === 0 || n.type === 'double') ? j.airHangMs : 0;
+        this.core.pulse = 1.0;
+        if (n.type === 'double') { this.ringPulse[0] = 1.0; this.ringPulse[1] = 1.0; }
+        else this.ringPulse[n.lane] = 1.0;
+        if (isVs) {
+          if (!n.judged1) this._scoreNoteHit(n, 0, hitLane, false, 0, false, true);
+          if (!n.judged2) this._scoreNoteHit(n, 0, hitLane, false, 1, false, true);
+        } else {
+          this._scoreNoteHit(n, 0, hitLane, false, 0, this.playMode === 'coop', true);
+        }
+      }
+    }
+
+    _scoreStickAlign(note, suppressSfx = false) {
       note.judged = true;
       this.alignCount++;
       this.perfectCount++;
@@ -3613,7 +3734,7 @@
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
       this._addFever(5);
-      audio.playHitSfx('align');
+      if (!suppressSfx) audio.playHitSfx('align');
       input.rumble('align');
       this._spawnHitBurst(note.lane, '#00ffa3', 16);
       this._spawnShatteredNote(note.lane, '#00ffa3');
@@ -3852,7 +3973,7 @@
       }
     }
 
-    _scoreNoteHit(note, diffMs, lane, keepOpenForHold = false, player = 0, coopSync = false) {
+    _scoreNoteHit(note, diffMs, lane, keepOpenForHold = false, player = 0, coopSync = false, suppressSfx = false) {
       const isVs = this.playMode === 'versus';
       if (!keepOpenForHold) {
         if (isVs) {
@@ -3878,7 +3999,7 @@
         } else {
           this.score += pts; this.combo++; this.maxCombo = Math.max(this.maxCombo, this.combo); this.perfectCount++;
         }
-        audio.playHitSfx('heart');
+        if (!suppressSfx) audio.playHitSfx('heart');
         input.rumble('upper', player);
         this._spawnHitBurst(lane, '#00ffa3', 18);
         this._spawnFloatText(lane, 'HP +18', '#00ffa3');
@@ -3924,7 +4045,7 @@
       this._damageBoss(lane, note.type === 'double' ? 1.5 : 1);
 
       if (note.type === 'double') {
-        audio.playHitSfx('double');
+        if (!suppressSfx) audio.playHitSfx('double');
         input.rumble('double', this.playMode === 'coop' ? 'both' : player);
         this._spawnHitBurst(0, '#ffd60a', 18);
         this._spawnHitBurst(1, '#ffd60a', 18);
@@ -3934,7 +4055,7 @@
         this._spawnShatteredNote(1, '#ff3d81');
         this.screenShake = Math.max(this.screenShake, 6);
       } else if (note.heavy) {
-        audio.playHitSfx('heavy');
+        if (!suppressSfx) audio.playHitSfx('heavy');
         input.rumble('heavy', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
         this._spawnHitBurst(lane, '#ffd60a', 22);
@@ -3942,7 +4063,7 @@
         if (!keepOpenForHold) this._spawnShatteredNote(lane, col, true);
         this.screenShake = Math.max(this.screenShake, 5.5);
       } else {
-        audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
+        if (!suppressSfx) audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
         input.rumble(lane === 0 ? 'upper' : 'lower', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
         this._spawnHitBurst(lane, col, isPerfect ? 16 : 10);
@@ -3951,7 +4072,7 @@
       }
     }
 
-    _hitMashNote(note, player = 0) {
+    _hitMashNote(note, player = 0, suppressSfx = false) {
       note.hits++;
       note.recoil = 1.0;
       const feverMult = this.feverActiveMs > 0 ? 2 : 1;
@@ -3964,7 +4085,7 @@
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
       this._addFever(3.5);
-      audio.playHitSfx('mash', note.hits);
+      if (!suppressSfx) audio.playHitSfx('mash', note.hits);
       input.rumble('mash', this.playMode === 'coop' ? 'both' : player);
       this._spawnHitBurst(1, '#ffd60a', 9);
       this.screenShake = Math.max(this.screenShake, 4);
@@ -4089,8 +4210,8 @@
             n.waveTickMs += 110;
             n.waveTotalTicks++;
             if (this.playMode === 'versus') {
-              const hit1 = Math.abs(y1 - targetY) <= 0.28;
-              const hit2 = Math.abs(y2 - targetY) <= 0.28;
+              const hit1 = this.autoPlayActive || Math.abs(y1 - targetY) <= 0.28;
+              const hit2 = this.autoPlayActive || Math.abs(y2 - targetY) <= 0.28;
               if (hit1) { n.waveHitTicks1++; this.pStats[0].score += 45 * feverMult; this.pStats[0].combo++; this.pStats[0].maxCombo = Math.max(this.pStats[0].maxCombo, this.pStats[0].combo); }
               if (hit2) { n.waveHitTicks2++; this.pStats[1].score += 45 * feverMult; this.pStats[1].combo++; this.pStats[1].maxCombo = Math.max(this.pStats[1].maxCombo, this.pStats[1].combo); }
               if (hit1 || hit2) {
@@ -4099,7 +4220,7 @@
                 this._spawnHitBurst(targetY < 0.5 ? 0 : 1, hit1 ? '#00ffa3' : '#ff3d81', 3);
               }
             } else {
-              const dist = this.playMode === 'coop' ? Math.min(Math.abs(y1 - targetY), Math.abs(y2 - targetY)) : Math.abs(y1 - targetY);
+              const dist = this.autoPlayActive ? 0 : (this.playMode === 'coop' ? Math.min(Math.abs(y1 - targetY), Math.abs(y2 - targetY)) : Math.abs(y1 - targetY));
               if (dist <= 0.28) {
                 n.waveHitTicks++;
                 this.score += 45 * feverMult;
@@ -4166,7 +4287,7 @@
               this._missNote(n, 'MISS', p); continue;
             }
             if (n.type === 'hold' && n[hKey]) {
-              const held = input.isLaneHeld(n.lane, p);
+              const held = this.autoPlayActive || input.isLaneHeld(n.lane, p);
               if (t >= n.endTimeMs - j.holdReleaseMs) {
                 n[jKey] = true; n[hKey] = false;
                 this.pStats[p].score += 250 * (this.feverActiveMs > 0 ? 2 : 1);
@@ -4209,9 +4330,9 @@
         }
 
         if (n.type === 'hold' && n.holding) {
-          const held = (!this.track.isTutorial && settings.oneButton)
+          const held = this.autoPlayActive || ((!this.track.isTutorial && settings.oneButton)
             ? (input.isLaneHeld(0) || input.isLaneHeld(1))
-            : input.isLaneHeld(n.lane);
+            : input.isLaneHeld(n.lane));
           if (t >= n.endTimeMs - j.holdReleaseMs) {
             n.judged = true;
             n.holding = false;
@@ -4484,6 +4605,26 @@
 
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
         this._drawHud(ctx, eng, w, h, beatKick, mood);
+      }
+
+      if (eng.autoPlayActive && eng.state === 'playing') {
+        ctx.save();
+        const msg = `🤖 自动演奏演示（打击音锁死原曲 0ms · 不计成绩） · 按 [ / ] 或 ← / → 微调延迟：${settings.offsetMs >= 0 ? '+' : ''}${settings.offsetMs} ms`;
+        ctx.font = '700 12px "Inter", "PingFang SC", sans-serif';
+        const tw = Math.min(w - 60, ctx.measureText(msg).width + 26);
+        const bx = (w - tw) / 2;
+        const by = Math.min(h - 94, Math.max(this.laneY[1] + 74, h * 0.78));
+        ctx.fillStyle = 'rgba(7, 16, 36, 0.88)';
+        this._roundRect(ctx, bx, by, tw, 28, 14);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.68)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.fillStyle = '#e8f7ff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(msg, w / 2, by + 14.5);
+        ctx.restore();
       }
 
       // Low-HP heartbeat red vignette
@@ -5865,8 +6006,8 @@
       this.lastVisBeat = -1;
     }
 
-    start() {
-      audio.ensureContext();
+    async start() {
+      await audio.ensureContextRunning();
       this.stop();
       this.running = true;
       this.beatIndex = 0;
@@ -5878,11 +6019,22 @@
 
       el.btnCalStart.classList.add('hidden');
       el.btnCalApply.classList.add('hidden');
-      el.calStatus.textContent = '硬件时钟精准排程：听前 4 拍预备节奏...';
+      const lat = audio.getLatencyInfoMs();
+      const latNote = lat.total > 0 ? ` · 设备输出延迟参考 ${Math.round(lat.total)}ms` : '';
+      el.calStatus.textContent = `硬件时钟精准排程：听前 4 拍预备节奏${latNote}...`;
 
       const ctx = audio.ctx;
       const startCtx = ctx.currentTime + 0.30;
-      const basePerf = performance.now() + 300;
+      // Map Web Audio hardware clock precisely onto performance.now() via getOutputTimestamp when available
+      let basePerf = performance.now() + 300;
+      try {
+        if (typeof ctx.getOutputTimestamp === 'function') {
+          const ts = ctx.getOutputTimestamp();
+          if (ts && ts.contextTime > 0 && ts.performanceTime > 0) {
+            basePerf = ts.performanceTime + (startCtx - ts.contextTime) * 1000;
+          }
+        }
+      } catch (_) {}
       const stepSec = this.intervalMs / 1000;
 
       // Pre-schedule all 12 metronome clicks directly on Web Audio hardware clock (zero setTimeout jitter!)
@@ -6053,6 +6205,7 @@
     btnOneButton: document.getElementById('btnOneButton'),
     btnManualFever: document.getElementById('btnManualFever'),
     btnBeatRumble: document.getElementById('btnBeatRumble'),
+    btnAutoPlay: document.getElementById('btnAutoPlay'),
     playModeGroup: document.getElementById('playModeGroup'),
     rateGroup: document.getElementById('rateGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
@@ -6073,6 +6226,7 @@
     rumbleVal: document.getElementById('rumbleVal'),
     offsetRange: document.getElementById('offsetRange'),
     offsetVal: document.getElementById('offsetVal'),
+    btnOffsetReset: document.getElementById('btnOffsetReset'),
     keymapPreview: document.getElementById('keymapPreview'),
     btnStartTutorial: document.getElementById('btnStartTutorial'),
     btnStartGame: document.getElementById('btnStartGame'),
@@ -6084,6 +6238,7 @@
     calStatus: document.getElementById('calStatus'),
     btnCalStart: document.getElementById('btnCalStart'),
     btnCalApply: document.getElementById('btnCalApply'),
+    btnCalReset: document.getElementById('btnCalReset'),
     btnCalClose: document.getElementById('btnCalClose'),
     resSubtitle: document.getElementById('resSubtitle'),
     resTitle: document.getElementById('resTitle'),
@@ -6209,7 +6364,11 @@
     el.btnManualFever.classList.toggle('active', !!settings.manualFever);
     el.btnManualFever.textContent = settings.manualFever ? '🔥 手动大招' : '🔥 自动大招';
     el.btnBeatRumble.classList.toggle('active', !!settings.beatRumble);
-    el.btnBeatRumble.textContent = settings.beatRumble ? '💓 重拍微震' : '💓 关微震';
+    el.btnBeatRumble.textContent = settings.beatRumble ? '💓微震' : '💓关震';
+    if (el.btnAutoPlay) {
+      el.btnAutoPlay.classList.toggle('active', !!settings.autoPlay);
+      el.btnAutoPlay.textContent = settings.autoPlay ? '🤖演示开' : '🤖演示';
+    }
     el.playModeGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.pmode === settings.playMode);
     });
@@ -6271,6 +6430,7 @@
     el.btnStartGame.disabled = true;
     el.btnStartGame.textContent = '加载音轨中...';
     try {
+      await audio.ensureContextRunning();
       const buf = await audio.loadTrackBuffer(track);
       launchTrack(track, buf);
     } catch (err) {
@@ -6346,15 +6506,17 @@
 
     let isNewBest = false;
     const isCustomTrack = !!(eng.track.songSpec && eng.track.songSpec.isCustom);
-    if (!eng.track.isTutorial && !isCustomTrack && eng.track.songId) {
+    const isAuto = !!eng.autoPlayActive;
+    if (!eng.track.isTutorial && !isCustomTrack && !isAuto && eng.track.songId) {
       isNewBest = saveRecord(eng.track.songId, eng.track.diffKey, {
         score: eng.score, acc, grade, isFC, isAP
       });
     }
 
-    el.resSubtitle.textContent = eng.track.isTutorial ? 'TUTORIAL COMPLETE' : (isFailed ? 'CORE DEPLETED' : 'STAGE CLEAR');
+    el.resSubtitle.textContent = isAuto ? 'AUTO-PLAY DEMO COMPLETE' : (eng.track.isTutorial ? 'TUTORIAL COMPLETE' : (isFailed ? 'CORE DEPLETED' : 'STAGE CLEAR'));
     el.resTitle.textContent = `${eng.track.title}${eng.track.artist ? ' (' + eng.track.artist + ')' : ''} · ${eng.track.diffName} ${eng.track.level}`;
     el.resBadges.innerHTML = '';
+    if (isAuto) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">🤖 自动演奏演示 · 未写入成绩</span>';
     if (isAP) el.resBadges.innerHTML += '<span class="res-badge-chip ap">ALL PERFECT</span>';
     else if (isFC) el.resBadges.innerHTML += '<span class="res-badge-chip fc">FULL COMBO</span>';
     if (isNewBest && !eng.track.isTutorial) el.resBadges.innerHTML += '<span class="res-badge-chip newbest">NEW BEST!</span>';
@@ -6487,6 +6649,14 @@
   };
 
   input.onAnyCalPress = (perfNow) => calWizard.recordTap(perfNow);
+  input.onAdjustOffset = (delta) => {
+    settings.offsetMs = Math.max(-150, Math.min(150, Math.round((settings.offsetMs + delta) / 5) * 5));
+    saveSettings();
+    syncSettingsUI();
+    if (engine.state === 'playing') {
+      engine._spawnFloatText(0, `视听延迟：${settings.offsetMs >= 0 ? '+' : ''}${settings.offsetMs} ms`, '#00e5ff');
+    }
+  };
 
   el.diffGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.diff-btn');
@@ -6528,6 +6698,14 @@
     syncSettingsUI();
     if (settings.beatRumble) input.rumble('beatPulse');
   });
+
+  if (el.btnAutoPlay) {
+    el.btnAutoPlay.addEventListener('click', () => {
+      settings.autoPlay = !settings.autoPlay;
+      saveSettings();
+      syncSettingsUI();
+    });
+  }
 
   el.playModeGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
@@ -6616,6 +6794,14 @@
     saveSettings();
     syncSettingsUI();
   });
+
+  if (el.btnOffsetReset) {
+    el.btnOffsetReset.addEventListener('click', () => {
+      settings.offsetMs = 0;
+      saveSettings();
+      syncSettingsUI();
+    });
+  }
 
   el.catBar.addEventListener('click', (e) => {
     const btn = e.target.closest('.cat-btn');
@@ -6706,6 +6892,15 @@
     syncSettingsUI();
     showLobby();
   });
+  if (el.btnCalReset) {
+    el.btnCalReset.addEventListener('click', () => {
+      settings.offsetMs = 0;
+      saveSettings();
+      syncSettingsUI();
+      el.calPulse.textContent = '0ms';
+      el.calStatus.textContent = '已重置视听延迟偏移为 0 ms（有线耳机/电脑音箱推荐起点）';
+    });
+  }
   el.btnCalClose.addEventListener('click', () => showLobby());
 
   el.btnResRetry.addEventListener('click', () => {
