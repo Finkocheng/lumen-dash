@@ -377,6 +377,16 @@
       color: #d7e4ff;
     }
 
+    .punchy-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 214, 10, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 214, 10, 0.46);
+    }
+
     .track-meta span.sub {
       font-size: 11.5px;
       color: var(--muted);
@@ -767,7 +777,7 @@
           <!-- Left: 4-Tier Difficulty + 4 Anime Tracks -->
           <div class="section-box">
             <div class="section-title">
-              <span>选择难度与完整曲库（10 首全曲 + 本地导入）</span>
+              <span>选择难度与完整曲库（15 首全曲 + 本地导入）</span>
               <div style="display:flex;gap:6px;align-items:center;">
                 <button id="btnImportLocal" class="seg-btn active" style="padding:3px 9px;background:rgba(0,255,163,0.18);color:var(--emerald);border:1px solid rgba(0,255,163,0.45);" type="button">📂 导入本地歌</button>
                 <button id="btnPreviewToggle" class="seg-btn active" style="padding:3px 9px;" type="button">🔊 试听开</button>
@@ -784,8 +794,8 @@
             <div id="diffDesc" class="diff-desc"></div>
 
             <div class="cat-bar" id="catBar">
-              <button class="cat-btn active" data-cat="all" type="button">全部 (10)</button>
-              <button class="cat-btn" data-cat="vocal" type="button">二次元人声</button>
+              <button class="cat-btn active" data-cat="all" type="button">全部 (15)</button>
+              <button class="cat-btn" data-cat="vocal" type="button">🎤 二次元人声 (7)</button>
               <button class="cat-btn" data-cat="cute" type="button">萌系·和风·像素</button>
               <button class="cat-btn" data-cat="boss" type="button">赛博·硬核</button>
               <button class="cat-btn" data-cat="local" type="button">本地导入</button>
@@ -868,9 +878,9 @@
             <div class="setting-row">
               <span>音效包</span>
               <div class="seg-group" id="sfxPackGroup">
-                <button class="seg-btn" data-pack="percussion" type="button">清脆鼓乐</button>
-                <button class="seg-btn" data-pack="cyber" type="button">赛博斩击</button>
-                <button class="seg-btn" data-pack="anime_clap" type="button">二次元铃鼓</button>
+                <button class="seg-btn" data-pack="percussion" type="button">Muse脆击</button>
+                <button class="seg-btn" data-pack="anime_clap" type="button">清脆木鱼</button>
+                <button class="seg-btn" data-pack="cyber" type="button">赛博脆斩</button>
               </div>
             </div>
 
@@ -1118,7 +1128,7 @@
     rumble: 80,
     offsetMs: 0,
     showEarlyLate: true,
-    selectedTrackId: 'shining_star'
+    selectedTrackId: 'honeybaby'
   };
 
   function loadSettings() {
@@ -1190,6 +1200,101 @@
    * ========================================================================= */
   const ANIME_SONGS = [
     {
+      id: 'honeybaby',
+      title: 'ハニーベイビー！マジカルガール · 魔法少女',
+      artist: '魔王魂 (Vo.火ノ岡レイ)',
+      genre: '二次元女声',
+      category: 'vocal',
+      durationLabel: '4:00',
+      subtitle: '192 BPM · 完整版 · 音乐：魔王魂 · 甜萌魔法少女元气电音',
+      bpm: 192,
+      firstBeatMs: 1276.1,
+      totalBars: 190,
+      previewStartSec: 120.0,
+      bossName: '魔法星核 · MAGICAL HONEY',
+      bossPattern: 'petal',
+      audioUrl: 'audio/honeybaby.mp3',
+      sourceUrl: 'https://maou.audio/41_honeybaby_magicalgirl/',
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
+      theme: { bgTop: '#1c0824', bgMid: '#321142', accent: '#ff66b2', accent2: '#ffd60a' }
+    },
+    {
+      id: 'tokimeki',
+      title: 'ときめき☆ラビリンス · 心动迷宫',
+      artist: '魔王魂 (Vo.うづほ)',
+      genre: '偶像电音',
+      category: 'vocal',
+      durationLabel: '4:43',
+      subtitle: '142 BPM · 完整版 · 音乐：魔王魂 · 甜美偶像舞曲节拍分明',
+      bpm: 142,
+      firstBeatMs: 2342.0,
+      totalBars: 165,
+      previewStartSec: 97.0,
+      bossName: '偶像迷宫 · TOKIMEKI CORE',
+      bossPattern: 'phantom',
+      audioUrl: 'audio/tokimeki.mp3',
+      sourceUrl: 'https://maou.audio/32_tokimeki_labyrinth/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.11' },
+      theme: { bgTop: '#150b29', bgMid: '#28144d', accent: '#ff7eb6', accent2: '#00e5ff' }
+    },
+    {
+      id: 'song_12345',
+      title: '12345 · 疾走物语',
+      artist: '魔王魂 (Vo.Mary)',
+      genre: '二次元女声',
+      category: 'vocal',
+      durationLabel: '4:00',
+      subtitle: '195 BPM · 完整版 · 音乐：魔王魂 · 铜管爵士疾走 OP 燃曲',
+      bpm: 195,
+      firstBeatMs: 2272.8,
+      totalBars: 192,
+      previewStartSec: 66.3,
+      bossName: '音速歌姬 · 12345 OVERDRIVE',
+      bossPattern: 'barrage',
+      audioUrl: 'audio/song_12345.mp3',
+      sourceUrl: 'https://maou.audio/19_12345/',
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
+      theme: { bgTop: '#0b122b', bgMid: '#16234f', accent: '#00e5ff', accent2: '#ffd60a' }
+    },
+    {
+      id: 'hikari_trigger',
+      title: 'ヒカリトリガー · 光之扳机',
+      artist: '魔王魂 (Vo.火ノ岡レイ)',
+      genre: '燃系女声',
+      category: 'vocal',
+      durationLabel: '4:32',
+      subtitle: '162 BPM · 完整版 · 音乐：魔王魂 · 王道热血动漫主题曲',
+      bpm: 162,
+      firstBeatMs: 727.4,
+      totalBars: 182,
+      previewStartSec: 83.7,
+      bossName: '光刃裁决 · HIKARI TRIGGER',
+      bossPattern: 'barrage',
+      audioUrl: 'audio/hikari_trigger.mp3',
+      sourceUrl: 'https://maou.audio/44_hikari_trigger/',
+      levels: { easy: 'Lv.3', normal: 'Lv.6', hard: 'Lv.9', master: 'Lv.12' },
+      theme: { bgTop: '#091829', bgMid: '#122d4a', accent: '#00ffa3', accent2: '#00e5ff' }
+    },
+    {
+      id: 'sunshine_smile',
+      title: 'サンシャインスマイル · 阳光微笑',
+      artist: '魔王魂 (Vo.宇佐木そら)',
+      genre: '元气女声',
+      category: 'vocal',
+      durationLabel: '3:10',
+      subtitle: '195 BPM · 完整版 · 音乐：魔王魂 · 晴空元气疾走流行曲',
+      bpm: 195,
+      firstBeatMs: 185.8,
+      totalBars: 153,
+      previewStartSec: 64.2,
+      bossName: '晴空音核 · SUNSHINE PRISM',
+      bossPattern: 'petal',
+      audioUrl: 'audio/sunshine_smile.mp3',
+      sourceUrl: 'https://maou.audio/43_sunshine_smile/',
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.9', master: 'Lv.12' },
+      theme: { bgTop: '#1e1107', bgMid: '#38210c', accent: '#ffd60a', accent2: '#ff7eb6' }
+    },
+    {
       id: 'shining_star',
       title: 'シャイニングスター · Shining Star',
       artist: '魔王魂 (Vo.詩歩)',
@@ -1228,23 +1333,64 @@
       theme: { bgTop: '#1f0710', bgMid: '#360c1c', accent: '#ff3366', accent2: '#ff9f0a' }
     },
     {
-      id: 'sakuya',
-      title: 'Sakuya · 樱花和风',
-      artist: 'PeriTune',
-      genre: '和风治愈',
+      id: 'famipop3',
+      title: 'FamiPop 3 · 像素甜波',
+      artist: '甘茶の音楽工房',
+      genre: '8-bit 像素',
       category: 'cute',
-      durationLabel: '2:48',
-      subtitle: '102 BPM · 完整版 · Music by PeriTune · 古筝长笛萌新首推',
-      bpm: 102,
-      firstBeatMs: 458.8,
-      totalBars: 71,
-      previewStartSec: 49.9,
-      bossName: '樱花机甲 · SAKUYA CORE',
-      bossPattern: 'petal',
-      audioUrl: 'audio/sakuya.mp3',
-      sourceUrl: 'https://peritune.com/sakuya/',
-      levels: { easy: 'Lv.1', normal: 'Lv.3', hard: 'Lv.6', master: 'Lv.9' },
-      theme: { bgTop: '#160c24', bgMid: '#241338', accent: '#ff7eb6', accent2: '#00e5ff' }
+      punchy: true,
+      durationLabel: '2:14',
+      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 拍点极脆（7.0x）推荐校准',
+      bpm: 120,
+      firstBeatMs: 608.6,
+      totalBars: 66,
+      previewStartSec: 32.6,
+      bossName: '像素魔王 · FAMIPOP BIT',
+      bossPattern: 'phantom',
+      audioUrl: 'audio/famipop3.mp3',
+      sourceUrl: 'https://amachamusic.chagasi.com/music_famipop3.html',
+      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.9' },
+      theme: { bgTop: '#0b1628', bgMid: '#15294a', accent: '#00ffa3', accent2: '#00e5ff' }
+    },
+    {
+      id: 'picopicodisco',
+      title: 'PicoPico Disco · 霓虹迪斯科',
+      artist: '甘茶の音楽工房',
+      genre: '复古电音',
+      category: 'cute',
+      punchy: true,
+      durationLabel: '1:41',
+      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 强 4/4 电音舞曲（3.85x）',
+      bpm: 120,
+      firstBeatMs: 558.1,
+      totalBars: 49,
+      previewStartSec: 42.6,
+      bossName: '霓虹迪斯科 · PICO DISCO',
+      bossPattern: 'phantom',
+      audioUrl: 'audio/picopicodisco.mp3',
+      sourceUrl: 'https://amachamusic.chagasi.com/music_picopicodisco.html',
+      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.10' },
+      theme: { bgTop: '#160928', bgMid: '#2a124a', accent: '#ffd60a', accent2: '#ff3d81' }
+    },
+    {
+      id: 'rapid',
+      title: 'Rapid · 高速战斗',
+      artist: 'PeriTune',
+      genre: '高速 DnB',
+      category: 'boss',
+      punchy: true,
+      durationLabel: '2:53',
+      subtitle: '170 BPM · 完整版 · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
+      bpm: 170,
+      firstBeatMs: 591.8,
+      totalBars: 121,
+      previewStartSec: 48.6,
+      bossName: '超频霸主 · RAPID OVERLORD',
+      bossPattern: 'barrage',
+      audioUrl: 'audio/rapid.mp3',
+      sourceUrl: 'https://peritune.com/rapid/',
+      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
+      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#00e5ff', accent2: '#ff2a85' }
     },
     {
       id: 'sweet',
@@ -1266,42 +1412,23 @@
       theme: { bgTop: '#081128', bgMid: '#131d45', accent: '#00e5ff', accent2: '#b366ff' }
     },
     {
-      id: 'famipop3',
-      title: 'FamiPop 3 · 像素甜波',
-      artist: '甘茶の音楽工房',
-      genre: '8-bit 像素',
+      id: 'sakuya',
+      title: 'Sakuya · 樱花和风',
+      artist: 'PeriTune',
+      genre: '和风治愈',
       category: 'cute',
-      durationLabel: '2:14',
-      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 轻快萌系红白机电子',
-      bpm: 120,
-      firstBeatMs: 608.6,
-      totalBars: 66,
-      previewStartSec: 32.6,
-      bossName: '像素魔王 · FAMIPOP BIT',
-      bossPattern: 'phantom',
-      audioUrl: 'audio/famipop3.mp3',
-      sourceUrl: 'https://amachamusic.chagasi.com/music_famipop3.html',
-      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.9' },
-      theme: { bgTop: '#0b1628', bgMid: '#15294a', accent: '#00ffa3', accent2: '#00e5ff' }
-    },
-    {
-      id: 'picopicodisco',
-      title: 'PicoPico Disco · 霓虹迪斯科',
-      artist: '甘茶の音楽工房',
-      genre: '复古电音',
-      category: 'cute',
-      durationLabel: '1:41',
-      subtitle: '120 BPM · 完整版 · 甘茶の音楽工房 · 俏皮跳动电子舞曲',
-      bpm: 120,
-      firstBeatMs: 558.1,
-      totalBars: 49,
-      previewStartSec: 42.6,
-      bossName: '霓虹迪斯科 · PICO DISCO',
-      bossPattern: 'phantom',
-      audioUrl: 'audio/picopicodisco.mp3',
-      sourceUrl: 'https://amachamusic.chagasi.com/music_picopicodisco.html',
-      levels: { easy: 'Lv.2', normal: 'Lv.4', hard: 'Lv.7', master: 'Lv.10' },
-      theme: { bgTop: '#160928', bgMid: '#2a124a', accent: '#ffd60a', accent2: '#ff3d81' }
+      durationLabel: '2:48',
+      subtitle: '102 BPM · 完整版 · Music by PeriTune · 古筝长笛萌新首推',
+      bpm: 102,
+      firstBeatMs: 458.8,
+      totalBars: 71,
+      previewStartSec: 49.9,
+      bossName: '樱花机甲 · SAKUYA CORE',
+      bossPattern: 'petal',
+      audioUrl: 'audio/sakuya.mp3',
+      sourceUrl: 'https://peritune.com/sakuya/',
+      levels: { easy: 'Lv.1', normal: 'Lv.3', hard: 'Lv.6', master: 'Lv.9' },
+      theme: { bgTop: '#160c24', bgMid: '#241338', accent: '#ff7eb6', accent2: '#00e5ff' }
     },
     {
       id: 'spook',
@@ -1340,25 +1467,6 @@
       sourceUrl: 'https://peritune.com/irregular/',
       levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
       theme: { bgTop: '#1b0714', bgMid: '#2c0b22', accent: '#ff3366', accent2: '#ffd60a' }
-    },
-    {
-      id: 'rapid',
-      title: 'Rapid · 高速战斗',
-      artist: 'PeriTune',
-      genre: '高速 DnB',
-      category: 'boss',
-      durationLabel: '2:53',
-      subtitle: '170 BPM · 完整版 · Music by PeriTune · 碎拍鼓贝斯极速冲刺',
-      bpm: 170,
-      firstBeatMs: 591.8,
-      totalBars: 121,
-      previewStartSec: 48.6,
-      bossName: '超频霸主 · RAPID OVERLORD',
-      bossPattern: 'barrage',
-      audioUrl: 'audio/rapid.mp3',
-      sourceUrl: 'https://peritune.com/rapid/',
-      levels: { easy: 'Lv.4', normal: 'Lv.7', hard: 'Lv.10', master: 'Lv.12' },
-      theme: { bgTop: '#0d0724', bgMid: '#1c0f42', accent: '#00e5ff', accent2: '#ff2a85' }
     },
     {
       id: 'havoc',
@@ -1754,8 +1862,8 @@
   class SynthAudioEngine {
     constructor() {
       this.ctx = null;
-      this.compressor = null;
-      this.masterGain = null;
+      this.bgmLimiter = null;
+      this.sfxLimiter = null;
       this.musicGain = null;
       this.previewGain = null;
       this.sfxGain = null;
@@ -1783,17 +1891,22 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx({ latencyHint: 'interactive' });
 
-        this.compressor = this.ctx.createDynamicsCompressor();
-        this.compressor.threshold.value = -12;
-        this.compressor.knee.value = 16;
-        this.compressor.ratio.value = 3.5;
-        this.compressor.attack.value = 0.005;
-        this.compressor.release.value = 0.14;
-        this.compressor.connect(this.ctx.destination);
+        // Separate BGM and SFX buses so hit SFX NEVER duck the music drum beat!
+        this.bgmLimiter = this.ctx.createDynamicsCompressor();
+        this.bgmLimiter.threshold.value = -4;
+        this.bgmLimiter.knee.value = 6;
+        this.bgmLimiter.ratio.value = 2.0;
+        this.bgmLimiter.attack.value = 0.003;
+        this.bgmLimiter.release.value = 0.06;
+        this.bgmLimiter.connect(this.ctx.destination);
 
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.92;
-        this.masterGain.connect(this.compressor);
+        this.sfxLimiter = this.ctx.createDynamicsCompressor();
+        this.sfxLimiter.threshold.value = -2;
+        this.sfxLimiter.knee.value = 4;
+        this.sfxLimiter.ratio.value = 10;
+        this.sfxLimiter.attack.value = 0.001;
+        this.sfxLimiter.release.value = 0.03;
+        this.sfxLimiter.connect(this.ctx.destination);
 
         this.analyser = this.ctx.createAnalyser();
         this.analyser.fftSize = 128;
@@ -1802,14 +1915,14 @@
 
         this.musicGain = this.ctx.createGain();
         this.musicGain.connect(this.analyser);
-        this.analyser.connect(this.masterGain);
+        this.analyser.connect(this.bgmLimiter);
 
         this.previewGain = this.ctx.createGain();
         this.previewGain.gain.value = 0.0001;
         this.previewGain.connect(this.musicGain);
 
         this.sfxGain = this.ctx.createGain();
-        this.sfxGain.connect(this.masterGain);
+        this.sfxGain.connect(this.sfxLimiter);
 
         this.applyVolumes();
         this._buildSfxBank();
@@ -1821,8 +1934,8 @@
 
     applyVolumes() {
       if (!this.musicGain || !this.sfxGain) return;
-      this.musicGain.gain.value = (settings.bgmVol / 100) * 0.9;
-      this.sfxGain.gain.value = (settings.sfxVol / 100) * 0.95;
+      this.musicGain.gain.value = (settings.bgmVol / 100) * 0.92;
+      this.sfxGain.gain.value = (settings.sfxVol / 100) * 0.78;
     }
 
     getAudioTelemetry() {
@@ -1877,65 +1990,66 @@
         return rnd;
       };
 
-      // ---- Pack 1: Crisp Acoustic / Arcade Percussion (Muse Dash feel) ----
+      // ---- Pack 1: Muse Dash Crisp Dry Percussion (0ms attack, no sub mud, no double smear, no off-key chords) ----
       const p = this.sfxBuffers.percussion;
-      p.upper = this._bakeBuffer(0.075, (d, sr) => {
-        const rnd = makeClapSample(11);
-        let lp = 0, hp = 0, prev = 0;
+      p.upper = this._bakeBuffer(0.036, (d, sr) => {
+        const rnd = makeClapSample(71);
+        let hp = 0, prev = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
           const n = rnd();
-          lp += 0.36 * (n - lp);
-          hp = 0.72 * (hp + n - prev); prev = n;
-          // Double-transient clap + crisp woodblock ping
-          const clapEnv = Math.exp(-t * 68) + 0.55 * Math.exp(-Math.max(0, t - 0.008) * 85) * (t >= 0.008 ? 1 : 0);
-          const ping = Math.sin(2 * Math.PI * (1480 - t * 2800) * t) * Math.exp(-t * 90);
-          const tamb = Math.sin(2 * Math.PI * 3650 * t) * Math.exp(-t * 55) * 0.16;
-          d[i] = (hp * 0.36 + lp * 0.12) * clapEnv + ping * 0.42 + tamb;
+          hp = 0.86 * (hp + n - prev); prev = n;
+          const snap = hp * Math.exp(-t * 145) * 0.55;
+          const tick = Math.sin(2 * Math.PI * 2650 * t) * Math.exp(-t * 165) * 0.45;
+          const air = Math.sin(2 * Math.PI * 4100 * t) * Math.exp(-t * 175) * 0.24;
+          d[i] = snap + tick + air;
         }
       });
 
-      p.lower = this._bakeBuffer(0.11, (d, sr) => {
-        const rnd = makeClapSample(29);
-        let phase = 0;
+      p.lower = this._bakeBuffer(0.042, (d, sr) => {
+        const rnd = makeClapSample(83);
+        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const freq = 52 + 165 * Math.exp(-t * 42);
-          phase += 2 * Math.PI * freq / sr;
-          const kick = Math.sin(phase) * Math.exp(-t * 24);
-          const rim = rnd() * Math.exp(-t * 140) * 0.28;
-          const snap = Math.sin(2 * Math.PI * 760 * t) * Math.exp(-t * 120) * 0.26;
-          d[i] = kick * 0.72 + rim + snap;
+          const n = rnd();
+          hp = 0.72 * (hp + n - prev); prev = n;
+          const f = 190 + 210 * Math.exp(-t * 135);
+          phase += 2 * Math.PI * f / sr;
+          const body = Math.sin(phase) * Math.exp(-t * 98) * 0.52;
+          const click = hp * Math.exp(-t * 165) * 0.42 + Math.sin(2 * Math.PI * 1480 * t) * Math.exp(-t * 185) * 0.30;
+          d[i] = body + click;
         }
       });
 
-      p.double = this._bakeBuffer(0.15, (d, sr) => {
-        const rnd = makeClapSample(47);
-        let phase = 0, hp = 0, prev = 0;
+      p.double = this._bakeBuffer(0.048, (d, sr) => {
+        const rnd = makeClapSample(97);
+        let hp = 0, prev = 0, phase = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.82 * (hp + n - prev); prev = n;
+          const f = 195 + 220 * Math.exp(-t * 125);
+          phase += 2 * Math.PI * f / sr;
+          const body = Math.sin(phase) * Math.exp(-t * 88) * 0.44;
+          const snap = hp * Math.exp(-t * 125) * 0.48;
+          const tick = (Math.sin(2 * Math.PI * 2650 * t) * 0.28 + Math.sin(2 * Math.PI * 5200 * t) * 0.20) * Math.exp(-t * 140);
+          d[i] = body + snap + tick;
+        }
+      });
+
+      p.heavy = this._bakeBuffer(0.056, (d, sr) => {
+        const rnd = makeClapSample(113);
+        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
           const n = rnd();
           hp = 0.78 * (hp + n - prev); prev = n;
-          const f = 56 + 190 * Math.exp(-t * 36);
+          const f = 205 + 240 * Math.exp(-t * 120);
           phase += 2 * Math.PI * f / sr;
-          const punch = Math.sin(phase) * Math.exp(-t * 18);
-          const chime = (Math.sin(2 * Math.PI * 1046.5 * t) + 0.5 * Math.sin(2 * Math.PI * 1568 * t)) * Math.exp(-t * 26);
-          const splash = hp * Math.exp(-t * 32) * 0.34;
-          d[i] = punch * 0.56 + chime * 0.26 + splash;
-        }
-      });
-
-      p.heavy = this._bakeBuffer(0.14, (d, sr) => {
-        const rnd = makeClapSample(61);
-        let phase = 0;
-        for (let i = 0; i < d.length; i++) {
-          const t = i / sr;
-          const f = 48 + 230 * Math.exp(-t * 38);
-          phase += 2 * Math.PI * f / sr;
-          const body = Math.tanh(Math.sin(phase) * 1.8) * Math.exp(-t * 19);
-          const crack = rnd() * Math.exp(-t * 110) * 0.34;
-          const ring = Math.sin(2 * Math.PI * 1320 * t) * Math.exp(-t * 42) * 0.22;
-          d[i] = body * 0.62 + crack + ring;
+          const body = Math.tanh(Math.sin(phase) * 1.45) * Math.exp(-t * 78) * 0.56;
+          const crack = hp * Math.exp(-t * 118) * 0.44;
+          const sheen = Math.sin(2 * Math.PI * 3100 * t) * Math.exp(-t * 130) * 0.20;
+          d[i] = body + crack + sheen;
         }
       });
 
@@ -2020,44 +2134,54 @@
         }
       });
 
-      // ---- Pack 2: Cyber Blade Slash ----
+      // ---- Pack 2: Crisp Cyber Blade Slash (zero sub-bass boom/tail) ----
       const c = this.sfxBuffers.cyber;
-      c.upper = this._bakeBuffer(0.08, (d, sr) => {
+      c.upper = this._bakeBuffer(0.034, (d, sr) => {
         const rnd = makeClapSample(201);
-        let hp = 0, prev = 0;
+        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
           const n = rnd();
-          hp = 0.85 * (hp + n - prev); prev = n;
-          const slash = hp * Math.exp(-t * 58) * 0.46;
-          const laser = Math.sin(2 * Math.PI * (2200 - t * 14000) * t) * Math.exp(-t * 72) * 0.36;
-          d[i] = slash + laser;
+          hp = 0.88 * (hp + n - prev); prev = n;
+          const f = 2900 - 1400 * Math.min(1, t / 0.028);
+          phase += 2 * Math.PI * f / sr;
+          d[i] = hp * Math.exp(-t * 135) * 0.50 + Math.sin(phase) * Math.exp(-t * 145) * 0.44;
         }
       });
-      c.lower = this._bakeBuffer(0.11, (d, sr) => {
+      c.lower = this._bakeBuffer(0.040, (d, sr) => {
         const rnd = makeClapSample(213);
-        let phase = 0;
+        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const f = 62 + 240 * Math.exp(-t * 48);
+          const n = rnd();
+          hp = 0.78 * (hp + n - prev); prev = n;
+          const f = 220 + 260 * Math.exp(-t * 140);
           phase += 2 * Math.PI * f / sr;
-          const edge = Math.tanh(Math.sin(phase) * 1.9) * Math.exp(-t * 24) * 0.56;
-          const zap = rnd() * Math.exp(-t * 95) * 0.28;
-          d[i] = edge + zap;
+          d[i] = Math.tanh(Math.sin(phase) * 1.45) * Math.exp(-t * 98) * 0.52 + hp * Math.exp(-t * 160) * 0.40;
         }
       });
-      c.double = this._bakeBuffer(0.16, (d, sr) => {
+      c.double = this._bakeBuffer(0.048, (d, sr) => {
         const rnd = makeClapSample(229);
         let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
           const n = rnd();
           hp = 0.86 * (hp + n - prev); prev = n;
-          phase += 2 * Math.PI * (78 + 260 * Math.exp(-t * 36)) / sr;
-          d[i] = Math.sin(phase) * Math.exp(-t * 20) * 0.48 + hp * Math.exp(-t * 34) * 0.42 + Math.sin(2 * Math.PI * 1760 * t) * Math.exp(-t * 30) * 0.18;
+          phase += 2 * Math.PI * (240 + 280 * Math.exp(-t * 120)) / sr;
+          d[i] = Math.sin(phase) * Math.exp(-t * 88) * 0.42 + hp * Math.exp(-t * 120) * 0.48 + Math.sin(2 * Math.PI * 3300 * t) * Math.exp(-t * 150) * 0.24;
         }
       });
-      c.heavy = p.heavy;
+      c.heavy = this._bakeBuffer(0.054, (d, sr) => {
+        const rnd = makeClapSample(241);
+        let hp = 0, prev = 0, phase = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          const n = rnd();
+          hp = 0.82 * (hp + n - prev); prev = n;
+          phase += 2 * Math.PI * (210 + 300 * Math.exp(-t * 115)) / sr;
+          d[i] = Math.tanh(Math.sin(phase) * 1.65) * Math.exp(-t * 82) * 0.54 + hp * Math.exp(-t * 112) * 0.44;
+        }
+      });
       c.align = p.align;
       c.heart = p.heart;
       c.miss = p.miss;
@@ -2066,64 +2190,42 @@
       c.bossBreak = p.bossBreak;
       c.feverStart = p.feverStart;
 
-      // ---- Pack 3: Anime Tambourine & Crisp Handclap ----
+      // ---- Pack 3: Ultra-Crisp Dry Woodblock (Phigros / osu! timing reference) ----
       const a = this.sfxBuffers.anime_clap;
-      a.upper = this._bakeBuffer(0.11, (d, sr) => {
+      a.upper = this._bakeBuffer(0.036, (d, sr) => {
         const rnd = makeClapSample(311);
-        let hp = 0, prev = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const n = rnd();
-          hp = 0.84 * (hp + n - prev); prev = n;
-          // Crisp double clap + bright tambourine jingle
-          const c1 = Math.exp(-t * 110);
-          const c2 = t > 0.011 ? Math.exp(-(t - 0.011) * 52) : 0;
-          const jingle = (Math.sin(2 * Math.PI * 5230 * t) + 0.65 * Math.sin(2 * Math.PI * 7450 * t)) * Math.exp(-t * 36) * 0.14;
-          const bell = Math.sin(2 * Math.PI * 1760 * t) * Math.exp(-t * 34) * 0.22;
-          d[i] = hp * (c1 * 0.42 + c2 * 0.56) + jingle + bell;
+          const atk = rnd() * Math.exp(-t * 500) * 0.34;
+          const tone = (Math.sin(2 * Math.PI * 1720 * t) * 0.62 + Math.sin(2 * Math.PI * 3460 * t) * 0.26) * Math.exp(-t * 115);
+          d[i] = tone + atk;
         }
       });
-      a.lower = this._bakeBuffer(0.12, (d, sr) => {
+      a.lower = this._bakeBuffer(0.040, (d, sr) => {
         const rnd = makeClapSample(337);
-        let phase = 0, hp = 0, prev = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const n = rnd();
-          hp = 0.78 * (hp + n - prev); prev = n;
-          const f = 148 + 195 * Math.exp(-t * 42);
-          phase += 2 * Math.PI * f / sr;
-          const body = Math.sin(phase) * Math.exp(-t * 25) * 0.56;
-          const rim = hp * Math.exp(-t * 68) * 0.36;
-          const chime = Math.sin(2 * Math.PI * 880 * t) * Math.exp(-t * 40) * 0.14;
-          d[i] = body + rim + chime;
+          const atk = rnd() * Math.exp(-t * 480) * 0.34;
+          const tone = (Math.sin(2 * Math.PI * 1060 * t) * 0.66 + Math.sin(2 * Math.PI * 2140 * t) * 0.22) * Math.exp(-t * 105);
+          d[i] = tone + atk;
         }
       });
-      a.double = this._bakeBuffer(0.16, (d, sr) => {
+      a.double = this._bakeBuffer(0.046, (d, sr) => {
         const rnd = makeClapSample(353);
-        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const n = rnd();
-          hp = 0.82 * (hp + n - prev); prev = n;
-          phase += 2 * Math.PI * (120 + 220 * Math.exp(-t * 34)) / sr;
-          const clap = hp * Math.exp(-t * 36) * 0.48;
-          const boom = Math.sin(phase) * Math.exp(-t * 20) * 0.42;
-          const spark = (Math.sin(2 * Math.PI * 1318.5 * t) + Math.sin(2 * Math.PI * 1975.5 * t) * 0.7) * Math.exp(-t * 22) * 0.19;
-          d[i] = clap + boom + spark;
+          const atk = rnd() * Math.exp(-t * 420) * 0.36;
+          const tone = (Math.sin(2 * Math.PI * 1360 * t) * 0.52 + Math.sin(2 * Math.PI * 2040 * t) * 0.36) * Math.exp(-t * 95);
+          d[i] = tone + atk;
         }
       });
-      a.heavy = this._bakeBuffer(0.18, (d, sr) => {
+      a.heavy = this._bakeBuffer(0.052, (d, sr) => {
         const rnd = makeClapSample(379);
-        let hp = 0, prev = 0, phase = 0;
         for (let i = 0; i < d.length; i++) {
           const t = i / sr;
-          const n = rnd();
-          hp = 0.84 * (hp + n - prev); prev = n;
-          phase += 2 * Math.PI * (96 + 240 * Math.exp(-t * 28)) / sr;
-          const kick = Math.tanh(Math.sin(phase) * 1.8) * Math.exp(-t * 18) * 0.56;
-          const tamb = hp * Math.exp(-t * 24) * 0.44 + Math.sin(2 * Math.PI * 6240 * t) * Math.exp(-t * 24) * 0.14;
-          const chord = (Math.sin(2 * Math.PI * 1046.5 * t) + Math.sin(2 * Math.PI * 1568 * t) * 0.6) * Math.exp(-t * 18) * 0.2;
-          d[i] = kick + tamb + chord;
+          const atk = rnd() * Math.exp(-t * 360) * 0.42;
+          const tone = (Math.sin(2 * Math.PI * 1480 * t) * 0.58 + Math.sin(2 * Math.PI * 2960 * t) * 0.24) * Math.exp(-t * 88);
+          d[i] = tone + atk;
         }
       });
       a.align = p.align;
@@ -6283,6 +6385,7 @@
     el.catBar.querySelectorAll('.cat-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.cat === activeCategory);
       if (b.dataset.cat === 'all') b.textContent = `全部 (${ANIME_SONGS.length})`;
+      if (b.dataset.cat === 'vocal') b.textContent = `🎤 二次元人声 (${ANIME_SONGS.filter(s => s.category === 'vocal').length})`;
       if (b.dataset.cat === 'local') {
         const lc = ANIME_SONGS.filter(s => s.isCustom).length;
         b.textContent = lc > 0 ? `本地导入 (${lc})` : '本地导入';
@@ -6321,7 +6424,7 @@
       }
       div.innerHTML = `
         <div class="track-meta">
-          <h4>${song.title} <span class="genre-pill">${song.genre}</span><span class="dur-pill">${song.durationLabel || ''}</span>${isPrev ? '<span class="preview-pill">♪ 试听中</span>' : ''}</h4>
+          <h4>${song.title} <span class="genre-pill">${song.genre}</span>${song.punchy ? '<span class="punchy-pill">⚡强节拍</span>' : ''}<span class="dur-pill">${song.durationLabel || ''}</span>${isPrev ? '<span class="preview-pill">♪ 试听中</span>' : ''}</h4>
           <span class="sub">${song.subtitle}</span>
         </div>
         <div class="track-right">
