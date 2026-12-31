@@ -71,6 +71,190 @@
       display: none;
     }
 
+    #lobbyOverlay {
+      background: radial-gradient(circle at 50% 35%, rgba(10, 16, 36, 0.36), rgba(4, 6, 16, 0.72));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    #lobbyOverlay .card {
+      background: rgba(11, 16, 34, 0.84);
+    }
+
+    /* Stage Intro Transition Overlay */
+    #stageTransition {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(8, 14, 34, 0.84), rgba(4, 6, 14, 0.96));
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    #stageTransition.hidden { display: none; }
+    #stageTransition.show { opacity: 1; }
+
+    .st-slash {
+      position: absolute;
+      left: -30%;
+      top: 50%;
+      width: 160%;
+      height: 180px;
+      margin-top: -90px;
+      background: linear-gradient(90deg, rgba(0,229,255,0), rgba(0,229,255,0.28) 38%, rgba(255,214,10,0.42) 50%, rgba(255,61,129,0.28) 62%, rgba(255,61,129,0));
+      transform: rotate(-7deg) scaleX(0);
+      filter: blur(1px);
+    }
+
+    #stageTransition.show .st-slash {
+      animation: stSlashSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .st-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), #fff, var(--coral), transparent);
+      transform: scaleX(0);
+    }
+    .st-line.top { top: calc(50% - 76px); }
+    .st-line.bot { top: calc(50% + 76px); }
+    #stageTransition.show .st-line {
+      animation: stLineOpen 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .st-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 28px;
+      transform: translateY(18px) scale(0.94);
+      opacity: 0;
+    }
+
+    #stageTransition.show .st-content {
+      animation: stTextReveal 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .st-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+    }
+
+    .st-title {
+      margin: 0;
+      font-size: clamp(26px, 4.2vw, 48px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(0, 229, 255, 0.45), 0 4px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .st-meta {
+      margin-top: 12px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+
+    .st-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    @keyframes stSlashSweep {
+      0%   { transform: rotate(-7deg) translateX(-45%) scaleX(0.35); opacity: 0; }
+      28%  { opacity: 1; }
+      100% { transform: rotate(-7deg) translateX(42%) scaleX(1.1); opacity: 0; }
+    }
+
+    @keyframes stLineOpen {
+      0%   { transform: scaleX(0); opacity: 0; }
+      35%  { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.45; }
+    }
+
+    @keyframes stTextReveal {
+      0%   { opacity: 0; transform: translateY(20px) scale(0.92); }
+      25%  { opacity: 1; transform: translateY(0) scale(1.0); }
+      80%  { opacity: 1; transform: translateY(0) scale(1.02); }
+      100% { opacity: 0; transform: translateY(-10px) scale(1.06); }
+    }
+
+    /* Result Screen Animations */
+    .grade-big {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-block;
+      transform-origin: center center;
+      background: linear-gradient(120deg, var(--gold), #fff 50%, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 214, 10, 0.35));
+    }
+
+    .grade-big.g-sp { background: linear-gradient(135deg, #fff6a8, #ffd60a 35%, #ff7eb6 68%, #00e5ff); -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(255, 214, 10, 0.65)); }
+    .grade-big.g-s  { background: linear-gradient(135deg, #fff4a3, #ffd60a 52%, #ff9f0a); -webkit-background-clip: text; filter: drop-shadow(0 0 20px rgba(255, 214, 10, 0.55)); }
+    .grade-big.g-a  { background: linear-gradient(135deg, #b8f9ff, #00e5ff 55%, #00ffa3); -webkit-background-clip: text; filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.5)); }
+    .grade-big.g-b  { background: linear-gradient(135deg, #d8c4ff, #b366ff 60%, #7aa7ff); -webkit-background-clip: text; filter: drop-shadow(0 0 14px rgba(179, 102, 255, 0.45)); }
+    .grade-big.g-cf { background: linear-gradient(135deg, #ffb4c2, #ff453a 65%, #ff8a65); -webkit-background-clip: text; filter: drop-shadow(0 0 14px rgba(255, 69, 58, 0.42)); }
+
+    .grade-big.grade-prep { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+    .grade-big.grade-stamp {
+      animation: gradeStamp 0.46s cubic-bezier(0.2, 0.9, 0.25, 1.25) forwards;
+    }
+
+    @keyframes gradeStamp {
+      0%   { opacity: 0; transform: scale(2.5) rotate(-14deg); }
+      58%  { opacity: 1; transform: scale(0.90) rotate(2deg); }
+      82%  { transform: scale(1.06) rotate(-1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .stat-cell.pop-prep { opacity: 0; transform: translateY(14px) scale(0.96); }
+    .stat-cell.pop-in {
+      animation: statPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes statPopIn {
+      0%   { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #resultOverlay .card { position: relative; overflow: hidden; }
+    #resultOverlay .card.new-best-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 214, 10, 0.22) 48%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 214, 10, 0.14) 54%, transparent 72%);
+      transform: translateX(-110%);
+      animation: newBestShine 1.35s ease-out 0.45s 1 forwards;
+    }
+
+    @keyframes newBestShine {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(120%); }
+    }
+
     .card {
       width: min(1080px, 96vw);
       max-height: 95vh;
@@ -902,10 +1086,17 @@
             </div>
 
             <div class="setting-row">
-              <span>局内 Early / Late 指示条</span>
-              <div class="seg-group" id="elBarGroup">
-                <button class="seg-btn" data-el="1">开启</button>
-                <button class="seg-btn" data-el="0">关闭</button>
+              <span>画面特效 / 准度条</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;">
+                <div class="seg-group" id="vfxQualityGroup">
+                  <button class="seg-btn" data-vfx="simple" type="button" style="padding:4px 7px;font-size:11px;">简洁</button>
+                  <button class="seg-btn" data-vfx="standard" type="button" style="padding:4px 7px;font-size:11px;">标准</button>
+                  <button class="seg-btn" data-vfx="lush" type="button" style="padding:4px 7px;font-size:11px;">华丽</button>
+                </div>
+                <div class="seg-group" id="elBarGroup" title="局内底部准度偏差条">
+                  <button class="seg-btn" data-el="1" type="button" style="padding:4px 6px;font-size:11px;">开</button>
+                  <button class="seg-btn" data-el="0" type="button" style="padding:4px 6px;font-size:11px;">关</button>
+                </div>
               </div>
             </div>
 
@@ -925,6 +1116,21 @@
             </div>
             <button id="btnStartGame" class="btn btn-primary" type="button">开始演奏</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stageTransition" class="hidden">
+      <div class="st-slash"></div>
+      <div class="st-line top"></div>
+      <div class="st-line bot"></div>
+      <div class="st-content">
+        <div id="stKicker" class="st-kicker">STAGE START</div>
+        <h2 id="stTitle" class="st-title"></h2>
+        <div class="st-meta">
+          <span id="stScenePill" class="st-pill"></span>
+          <span id="stDiffPill" class="st-pill"></span>
+          <span id="stBpmPill" class="st-pill"></span>
         </div>
       </div>
     </div>
@@ -1127,6 +1333,7 @@
     playbackRate: 1.0,
     rumble: 80,
     offsetMs: 0,
+    vfxQuality: 'standard',
     showEarlyLate: true,
     selectedTrackId: 'honeybaby'
   };
@@ -1139,6 +1346,7 @@
       if (!DIFF_TIERS[settings.diff]) settings.diff = 'easy';
       if (!['percussion', 'cyber', 'anime_clap'].includes(settings.sfxPack)) settings.sfxPack = 'percussion';
       if (!['solo', 'coop', 'versus'].includes(settings.playMode)) settings.playMode = 'solo';
+      if (!['simple', 'standard', 'lush'].includes(settings.vfxQuality)) settings.vfxQuality = 'standard';
       settings.speedMult = Math.max(0.7, Math.min(1.6, Number(settings.speedMult) || 1.0));
       settings.bgmVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.bgmVol)) ? Number(settings.bgmVol) : 80));
       settings.sfxVol = Math.max(0, Math.min(100, Number.isFinite(Number(settings.sfxVol)) ? Number(settings.sfxVol) : 85));
@@ -1198,9 +1406,63 @@
   /* =========================================================================
    * 3. 10 FULL-LENGTH TRACKS (魔王魂 / PeriTune / 甘茶の音楽工房) + LOCAL IMPORT
    * ========================================================================= */
+  const STAGE_SCENES = {
+    idol: {
+      id: 'idol',
+      name: '星空偶像舞台',
+      bgUrl: 'backgrounds/bg_idol.jpg',
+      accent: '#ff66b2',
+      accent2: '#00e5ff',
+      gold: '#ffd60a',
+      tintVerse: 'rgba(18, 10, 42, 0.34)',
+      tintChorus: 'rgba(68, 22, 92, 0.16)'
+    },
+    cyber: {
+      id: 'cyber',
+      name: '霓虹赛博都市',
+      bgUrl: 'backgrounds/bg_cyber.jpg',
+      accent: '#00e5ff',
+      accent2: '#ff3d81',
+      gold: '#ffd60a',
+      tintVerse: 'rgba(6, 14, 34, 0.34)',
+      tintChorus: 'rgba(12, 42, 74, 0.16)'
+    },
+    sakura: {
+      id: 'sakura',
+      name: '樱花和风神社',
+      bgUrl: 'backgrounds/bg_sakura.jpg',
+      accent: '#ff8ec7',
+      accent2: '#7ceeff',
+      gold: '#ffd88a',
+      tintVerse: 'rgba(20, 10, 34, 0.36)',
+      tintChorus: 'rgba(72, 24, 58, 0.16)'
+    },
+    arcade: {
+      id: 'arcade',
+      name: '像素街机幻境',
+      bgUrl: 'backgrounds/bg_arcade.jpg',
+      accent: '#00ffa3',
+      accent2: '#ff3d81',
+      gold: '#ffd60a',
+      tintVerse: 'rgba(10, 8, 28, 0.30)',
+      tintChorus: 'rgba(32, 16, 68, 0.14)'
+    },
+    crimson: {
+      id: 'crimson',
+      name: '红莲暗夜深渊',
+      bgUrl: 'backgrounds/bg_crimson.jpg',
+      accent: '#ff3366',
+      accent2: '#ff9f0a',
+      gold: '#ffd60a',
+      tintVerse: 'rgba(20, 4, 10, 0.34)',
+      tintChorus: 'rgba(84, 14, 24, 0.18)'
+    }
+  };
+
   const ANIME_SONGS = [
     {
       id: 'honeybaby',
+      scene: 'idol',
       title: 'ハニーベイビー！マジカルガール · 魔法少女',
       artist: '魔王魂 (Vo.火ノ岡レイ)',
       genre: '二次元女声',
@@ -1220,6 +1482,7 @@
     },
     {
       id: 'tokimeki',
+      scene: 'idol',
       title: 'ときめき☆ラビリンス · 心动迷宫',
       artist: '魔王魂 (Vo.うづほ)',
       genre: '偶像电音',
@@ -1239,6 +1502,7 @@
     },
     {
       id: 'song_12345',
+      scene: 'cyber',
       title: '12345 · 疾走物语',
       artist: '魔王魂 (Vo.Mary)',
       genre: '二次元女声',
@@ -1258,6 +1522,7 @@
     },
     {
       id: 'hikari_trigger',
+      scene: 'cyber',
       title: 'ヒカリトリガー · 光之扳机',
       artist: '魔王魂 (Vo.火ノ岡レイ)',
       genre: '燃系女声',
@@ -1277,6 +1542,7 @@
     },
     {
       id: 'sunshine_smile',
+      scene: 'idol',
       title: 'サンシャインスマイル · 阳光微笑',
       artist: '魔王魂 (Vo.宇佐木そら)',
       genre: '元气女声',
@@ -1296,6 +1562,7 @@
     },
     {
       id: 'shining_star',
+      scene: 'idol',
       title: 'シャイニングスター · Shining Star',
       artist: '魔王魂 (Vo.詩歩)',
       genre: '二次元女声',
@@ -1315,6 +1582,7 @@
     },
     {
       id: 'burning_heart',
+      scene: 'crimson',
       title: 'Burning Heart · 烈焰之心',
       artist: '魔王魂 (Vo.KEI)',
       genre: '燃系人声',
@@ -1334,6 +1602,7 @@
     },
     {
       id: 'famipop3',
+      scene: 'arcade',
       title: 'FamiPop 3 · 像素甜波',
       artist: '甘茶の音楽工房',
       genre: '8-bit 像素',
@@ -1354,6 +1623,7 @@
     },
     {
       id: 'picopicodisco',
+      scene: 'arcade',
       title: 'PicoPico Disco · 霓虹迪斯科',
       artist: '甘茶の音楽工房',
       genre: '复古电音',
@@ -1374,6 +1644,7 @@
     },
     {
       id: 'rapid',
+      scene: 'cyber',
       title: 'Rapid · 高速战斗',
       artist: 'PeriTune',
       genre: '高速 DnB',
@@ -1394,6 +1665,7 @@
     },
     {
       id: 'sweet',
+      scene: 'sakura',
       title: 'Sweet · 甜美轻快',
       artist: 'PeriTune',
       genre: '萌系流行',
@@ -1413,6 +1685,7 @@
     },
     {
       id: 'sakuya',
+      scene: 'sakura',
       title: 'Sakuya · 樱花和风',
       artist: 'PeriTune',
       genre: '和风治愈',
@@ -1432,6 +1705,7 @@
     },
     {
       id: 'spook',
+      scene: 'crimson',
       title: 'Spook · 午夜魅影',
       artist: 'PeriTune',
       genre: '万圣哥特',
@@ -1451,6 +1725,7 @@
     },
     {
       id: 'irregular',
+      scene: 'cyber',
       title: 'Irregular · 赛博电音',
       artist: 'PeriTune',
       genre: '赛博燃曲',
@@ -1470,6 +1745,7 @@
     },
     {
       id: 'havoc',
+      scene: 'crimson',
       title: 'Havoc · 终焉裁决',
       artist: 'PeriTune',
       genre: '交响金属',
@@ -1830,6 +2106,7 @@
         artist: '本地音频',
         genre: '自定义',
         category: 'local',
+        scene: 'cyber',
         isCustom: true,
         durationLabel: this.fmtDur(frames.durSec),
         subtitle: `${bpm} BPM · 完整版 ${this.fmtDur(frames.durSec)} · 浏览器实时采音`,
@@ -2499,6 +2776,7 @@
         totalBars,
         totalBeats: totalBars * 4,
         theme: song.theme,
+        scene: song.scene || 'cyber',
         songSpec: song,
         emotionCurve: chartPack.emotionCurve || [],
         sections: chartPack.sections || [],
@@ -2546,6 +2824,7 @@
       totalBars,
       totalBeats: totalBars * 4,
       theme: song.theme,
+      scene: song.scene || 'cyber',
       songSpec: song,
       emotionCurve: [],
       sections: [],
@@ -2595,6 +2874,7 @@
       scrollSpeed: 0.36,
       totalBeats: 50,
       theme: { bgTop: '#060916', bgMid: '#0b162f', accent: '#00ffa3', accent2: '#00e5ff' },
+      scene: 'cyber',
       songSpec: null,
       isTutorial: true,
       notes: [
@@ -3214,6 +3494,15 @@
       this.shockwaves = [];
       this.floatTexts = [];
       this.shatteredNotes = [];
+      this.prismShards = [];
+      this.missShards = [];
+      this.holdEndFlashes = [];
+      this.bossShieldShards = [];
+      this.ringMissFlash = [0, 0];
+      this.comboBreakAnim = null;
+      this.bgTimeScale = 1.0;
+      this.cameraZoom = 1.0;
+      this.bossShowcaseMs = 0;
       this.slashArcs = [];
       this.screenShake = 0;
       this.screenFlash = 0;
@@ -3235,7 +3524,7 @@
       if (!cfg) {
         return {
           enabled: false, phase: 'idle', name: '', pattern: 'barrage', preMs: 0, warnStartMs: 0, startMs: 0, endMs: 0,
-          hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0,
+          hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0, introBannerMs: 0,
           shieldActive: false, shieldTriggered: false, reflectBeamLife: 0,
           shotBeams: [], counterBeams: [], bossNotesTotal: 0, bossNotesHit: 0,
           triggeredPre: false, triggeredWarn: false, triggeredStart: false, triggeredDefeat: false,
@@ -3245,7 +3534,7 @@
       return {
         enabled: true, phase: 'idle', name: cfg.name, pattern: cfg.pattern || 'barrage',
         preMs: cfg.preMs, warnStartMs: cfg.warnStartMs, startMs: cfg.startMs, endMs: cfg.endMs,
-        hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0,
+        hp: 100, maxHp: 100, hitFlash: 0, fireFlash: [0, 0], enterProg: 0, defeatAnimMs: 0, introBannerMs: 0,
         shieldActive: false, shieldTriggered: false, reflectBeamLife: 0,
         shotBeams: [], counterBeams: [], bossNotesTotal: Math.max(1, totalBossNotes), bossNotesHit: 0,
         triggeredPre: false, triggeredWarn: false, triggeredStart: false, triggeredDefeat: false,
@@ -3350,6 +3639,15 @@
       this.shockwaves = [];
       this.floatTexts = [];
       this.shatteredNotes = [];
+      this.prismShards = [];
+      this.missShards = [];
+      this.holdEndFlashes = [];
+      this.bossShieldShards = [];
+      this.ringMissFlash = [0, 0];
+      this.comboBreakAnim = null;
+      this.bgTimeScale = 1.0;
+      this.cameraZoom = 1.0;
+      this.bossShowcaseMs = 0;
       this.slashArcs = [];
       this.screenShake = 0;
       this.screenFlash = 0;
@@ -3417,10 +3715,29 @@
       }
       if (this.feverShieldMs > 0) this.feverShieldMs = Math.max(0, this.feverShieldMs - dtMs);
       if (this.visualHitStopMs > 0) this.visualHitStopMs = Math.max(0, this.visualHitStopMs - dtMs);
+      if (this.bossShowcaseMs > 0) this.bossShowcaseMs = Math.max(0, this.bossShowcaseMs - dtMs);
       if (this.milestoneBanner) {
         this.milestoneBanner.life -= dtMs * 0.00055;
         if (this.milestoneBanner.life <= 0) this.milestoneBanner = null;
       }
+
+      // Boss finisher zoom + background/boss-only slow-motion (music & note speed remain 100% locked!)
+      let targetBgScale = 1.0;
+      let targetZoom = 1.0;
+      const bNow = this.boss;
+      if (this.bossShowcaseMs > 0) {
+        targetBgScale = 0.22;
+        targetZoom = 1.16;
+      } else if (bNow && bNow.enabled && bNow.phase === 'active' && bNow.shieldActive) {
+        const finNear = this.notes.some(n => !n.judged && n.isBossFinisher && this.songTimeMs >= n.timeMs - 650 && this.songTimeMs <= n.endTimeMs + 150);
+        if (finNear) {
+          targetBgScale = 0.30;
+          targetZoom = 1.11;
+        }
+      }
+      const camLerp = Math.min(1, dtMs * 0.009);
+      this.bgTimeScale += (targetBgScale - this.bgTimeScale) * camLerp;
+      this.cameraZoom += (targetZoom - this.cameraZoom) * camLerp;
 
       // Optional gentle downbeat heartbeat rumble on chorus / Boss / high-mood bars
       const msPerBeatNow = 60000 / Math.max(60, this.track.bpm);
@@ -3536,6 +3853,7 @@
         b.triggeredStart = true;
         b.phase = 'active';
         b.enterProg = 0;
+        b.introBannerMs = 2100;
         this.screenShake = Math.max(this.screenShake, 9);
         this.screenFlash = Math.max(this.screenFlash, 0.36);
         this.shockwaves.push({ x: renderer.w - 118, y: (renderer.laneY[0] + renderer.laneY[1]) / 2, r: 24, maxR: 420, color: '#ff3366', alpha: 0.95 });
@@ -3604,6 +3922,7 @@
 
       b.hitFlash = Math.max(0, b.hitFlash - dtMs * 0.009);
       b.reflectBeamLife = Math.max(0, b.reflectBeamLife - dtMs * 0.0014);
+      if (b.introBannerMs > 0) b.introBannerMs = Math.max(0, b.introBannerMs - dtMs);
       b.fireFlash[0] = Math.max(0, b.fireFlash[0] - dtMs * 0.007);
       b.fireFlash[1] = Math.max(0, b.fireFlash[1] - dtMs * 0.007);
       for (let i = b.shotBeams.length - 1; i >= 0; i--) {
@@ -3628,6 +3947,9 @@
       b.defeatAnimMs = 2600;
       b.rewarded = true;
       this.visualHitStopMs = 120;
+      this.bossShowcaseMs = 1150;
+      this.bgTimeScale = 0.22;
+      this.cameraZoom = 1.16;
       this.screenShake = 18;
       this.screenFlash = 0.85;
       const feverMult = this.feverActiveMs > 0 ? 2 : 1;
@@ -3638,6 +3960,18 @@
       input.rumble('bossFinisher', 'both');
       const bx = renderer.w - 118;
       const by = (renderer.laneY[0] + renderer.laneY[1]) / 2;
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+        const spd = 4.2 + Math.random() * 8.6;
+        this.bossShieldShards.push({
+          x: bx, y: by,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.24,
+          size: 16 + Math.random() * 20,
+          color: i % 3 === 0 ? '#00e5ff' : (i % 3 === 1 ? '#ffd60a' : '#ff3d81'),
+          life: 1.0
+        });
+      }
       for (let i = 0; i < 4; i++) {
         this.shockwaves.push({ x: bx, y: by, r: 24 + i * 28, maxR: 460 + i * 110, color: i % 2 === 0 ? '#ffd60a' : '#00e5ff', alpha: 1.0 });
       }
@@ -4130,12 +4464,12 @@
         if (isPerfect) {
           this.perfectCount++;
           this.score += (note.type === 'double' ? 400 : 250) * feverMult + (note.heavy ? 50 * feverMult : 0) + (coopSync ? 120 * feverMult : 0);
-          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : (note.heavy ? 'PERFECT ★' : 'PERFECT'), (coopSync || note.heavy) ? '#ffd60a' : '#00e5ff');
+          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : (note.heavy ? 'PERFECT ★' : 'PERFECT'), (coopSync || note.heavy) ? '#ffd60a' : '#00e5ff', 'perfect');
         } else {
           this.greatCount++;
           this.score += (note.type === 'double' ? 260 : 160) * feverMult + (note.heavy ? 30 * feverMult : 0) + (coopSync ? 120 * feverMult : 0);
           const dir = diffMs < 0 ? 'GREAT · EARLY' : 'GREAT · LATE';
-          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : dir, '#ffd60a');
+          this._spawnFloatText(lane === 2 ? 0 : lane, coopSync ? '★ CO-OP SYNC! +120' : dir, '#ffd60a', 'great');
         }
         this.combo++;
         this.comboPop = 1.0;
@@ -4146,13 +4480,19 @@
       this._addFever(note.type === 'double' ? 9 : (note.heavy ? 7 : 5));
       this._damageBoss(lane, note.type === 'double' ? 1.5 : 1);
 
+      const isLush = settings.vfxQuality === 'lush';
+      const isSimple = settings.vfxQuality === 'simple';
       if (note.type === 'double') {
         if (!suppressSfx) audio.playHitSfx('double');
         input.rumble('double', this.playMode === 'coop' ? 'both' : player);
-        this._spawnHitBurst(0, '#ffd60a', 18);
-        this._spawnHitBurst(1, '#ffd60a', 18);
+        this._spawnHitBurst(0, '#ffd60a', isSimple ? 8 : (isLush ? 24 : 18), isPerfect);
+        this._spawnHitBurst(1, '#ffd60a', isSimple ? 8 : (isLush ? 24 : 18), isPerfect);
         this._spawnSlashArc(0, '#ffd60a', true);
         this._spawnSlashArc(1, '#ffd60a', true);
+        if (isPerfect && !isSimple) {
+          this._spawnPrismShards(0, '#00e5ff', isLush ? 9 : 6);
+          this._spawnPrismShards(1, '#ff3d81', isLush ? 9 : 6);
+        }
         this._spawnShatteredNote(0, '#00e5ff');
         this._spawnShatteredNote(1, '#ff3d81');
         this.screenShake = Math.max(this.screenShake, 6);
@@ -4160,16 +4500,18 @@
         if (!suppressSfx) audio.playHitSfx('heavy');
         input.rumble('heavy', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
-        this._spawnHitBurst(lane, '#ffd60a', 22);
+        this._spawnHitBurst(lane, '#ffd60a', isSimple ? 10 : (isLush ? 28 : 22), isPerfect);
         this._spawnSlashArc(lane, '#ffd60a', true);
+        if (isPerfect && !isSimple) this._spawnPrismShards(lane, '#ffd60a', isLush ? 10 : 8);
         if (!keepOpenForHold) this._spawnShatteredNote(lane, col, true);
         this.screenShake = Math.max(this.screenShake, 5.5);
       } else {
         if (!suppressSfx) audio.playHitSfx(lane === 0 ? 'upper' : 'lower');
         input.rumble(lane === 0 ? 'upper' : 'lower', player);
         const col = lane === 0 ? '#00e5ff' : '#ff3d81';
-        this._spawnHitBurst(lane, col, isPerfect ? 16 : 10);
+        this._spawnHitBurst(lane, col, isSimple ? 6 : (isPerfect ? (isLush ? 22 : 16) : 10), isPerfect);
         this._spawnSlashArc(lane, col, false);
+        if (isPerfect && !isSimple && !keepOpenForHold) this._spawnPrismShards(lane, col, isLush ? 8 : 6);
         if (!keepOpenForHold) this._spawnShatteredNote(lane, col);
       }
     }
@@ -4233,8 +4575,16 @@
 
       note.judged = true;
       note.holding = false;
+      const oldCombo = this.combo;
       this.combo = 0;
+      this.milestoneTier = 0;
       this.missCount++;
+      const ml = note.lane === 2 ? 1 : note.lane;
+      this.ringMissFlash[ml] = 1.0;
+      if (settings.vfxQuality !== 'simple') {
+        this._spawnMissShards(ml);
+        if (oldCombo >= 10) this._spawnComboBreak(oldCombo);
+      }
       if (!this.track.isTutorial) {
         const dmg = this.track.diffKey === 'easy' ? 5 : (this.track.diffKey === 'normal' ? 7 : 10);
         const minHp = settings.noFail ? 1 : 0;
@@ -4243,7 +4593,7 @@
       audio.playHitSfx('miss');
       input.rumble('damage', this.playMode === 'coop' ? 'both' : 0);
       this.screenShake = Math.max(this.screenShake, 7);
-      this._spawnFloatText(note.lane === 2 ? 1 : note.lane, label, '#ff453a');
+      this._spawnFloatText(ml, label, '#ff453a', 'miss');
     }
 
     _activateFeverNow() {
@@ -4440,8 +4790,10 @@
             n.holding = false;
             this.score += 250 * (this.feverActiveMs > 0 ? 2 : 1);
             input.rumble('holdEnd');
-            this._spawnHitBurst(n.lane, n.lane === 0 ? '#00e5ff' : '#ff3d81', 14);
-            this._spawnFloatText(n.lane, 'HOLD CLEAR!', '#00ffa3');
+            const hcol = n.lane === 0 ? '#00e5ff' : '#ff3d81';
+            this._spawnHitBurst(n.lane, hcol, 16, true);
+            this._spawnHoldEndFlash(n.lane, hcol);
+            this._spawnFloatText(n.lane, 'HOLD CLEAR!', '#00ffa3', 'perfect');
             continue;
           }
           if (!held) {
@@ -4454,10 +4806,24 @@
           } else {
             n.holdReleaseElapsedMs = 0;
           }
+          if (settings.vfxQuality !== 'simple' && Math.random() < Math.min(0.85, dtMs / 46)) {
+            const hx = renderer.judgeX;
+            const hy = renderer.laneY[n.lane] ?? renderer.laneY[1];
+            const hcol = n.lane === 0 ? '#00e5ff' : '#ff3d81';
+            const ang = (Math.random() - 0.5) * 2.2 - (n.lane === 0 ? 0.35 : -0.35);
+            const spd = 2.6 + Math.random() * 5.2;
+            this.particles.push({
+              x: hx + (Math.random() - 0.5) * 8, y: hy + (Math.random() - 0.5) * 14,
+              vx: Math.cos(ang) * spd + 1.5, vy: Math.sin(ang) * spd,
+              size: 2 + Math.random() * 3.5,
+              color: Math.random() < 0.45 ? '#ffffff' : hcol,
+              life: 0.9, decay: 0.045 + Math.random() * 0.03
+            });
+          }
           if (t - n.lastHoldTickMs >= msPerBeat * 0.25) {
             n.lastHoldTickMs = t;
             this.score += 35 * (this.feverActiveMs > 0 ? 2 : 1);
-            this._spawnHitBurst(n.lane, n.lane === 0 ? '#00e5ff' : '#ff3d81', 4);
+            this._spawnHitBurst(n.lane, n.lane === 0 ? '#00e5ff' : '#ff3d81', 4, false);
           }
           if (t - n.lastHoldRumbleMs >= 130) {
             n.lastHoldRumbleMs = t;
@@ -4495,10 +4861,13 @@
       }
     }
 
-    _spawnHitBurst(lane, color, count) {
+    _spawnHitBurst(lane, color, count, doubleRing = false) {
       const x = renderer.judgeX;
       const y = renderer.laneY[lane] ?? renderer.laneY[1];
-      this.shockwaves.push({ x, y, r: 22, maxR: 112, color, alpha: 0.9 });
+      this.shockwaves.push({ x, y, r: 22, maxR: doubleRing ? 104 : 112, color, alpha: 0.92, lw: doubleRing ? 4 : 3 });
+      if (doubleRing && settings.vfxQuality !== 'simple') {
+        this.shockwaves.push({ x, y, r: 16, maxR: 158, color: '#ffffff', alpha: 0.65, lw: 2 });
+      }
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 2.4 + Math.random() * 6.8;
@@ -4507,11 +4876,86 @@
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
           size: 2.5 + Math.random() * 4.5,
-          color,
+          color: (doubleRing && i % 4 === 0) ? '#ffffff' : color,
           life: 1.0,
           decay: 0.022 + Math.random() * 0.024
         });
       }
+    }
+
+    _spawnPrismShards(lane, color, count = 6) {
+      const x = renderer.judgeX;
+      const y = renderer.laneY[lane] ?? renderer.laneY[1];
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+        const spd = 4.2 + Math.random() * 7.4;
+        this.prismShards.push({
+          x, y,
+          vx: Math.cos(ang) * spd + 1.8,
+          vy: Math.sin(ang) * spd - 1.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.35,
+          size: 6 + Math.random() * 7,
+          sides: Math.random() < 0.5 ? 3 : 4,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          freezeLeftMs: 28,
+          life: 1.0
+        });
+      }
+    }
+
+    _spawnMissShards(lane) {
+      const x = renderer.judgeX;
+      const y = renderer.laneY[lane] ?? renderer.laneY[1];
+      for (let i = 0; i < 4; i++) {
+        this.missShards.push({
+          x: x + (Math.random() - 0.5) * 20,
+          y: y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: 1.2 + Math.random() * 2.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          size: 7 + Math.random() * 6,
+          life: 1.0
+        });
+      }
+    }
+
+    _spawnHoldEndFlash(lane, color) {
+      const x = renderer.judgeX;
+      const y = renderer.laneY[lane] ?? renderer.laneY[1];
+      this.holdEndFlashes.push({ x, y, r: 18, maxR: 96, color, life: 1.0 });
+      this.shockwaves.push({ x, y, r: 24, maxR: 152, color: '#00ffa3', alpha: 0.92, lw: 3.5 });
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2;
+        const spd = 3.2 + Math.random() * 5.2;
+        this.particles.push({
+          x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          size: 3 + Math.random() * 4,
+          color: i % 2 === 0 ? '#00ffa3' : '#ffd60a',
+          life: 1.0, decay: 0.032
+        });
+      }
+    }
+
+    _spawnComboBreak(oldCombo) {
+      const cx = renderer.w / 2;
+      const cy = 78;
+      const shards = [];
+      for (let i = 0; i < 10; i++) {
+        shards.push({
+          x: cx + (Math.random() - 0.5) * 86,
+          y: cy + (Math.random() - 0.5) * 16,
+          vx: (Math.random() - 0.5) * 5.8,
+          vy: -1.8 + Math.random() * 2.5,
+          rot: (Math.random() - 0.5) * 0.4,
+          vrot: (Math.random() - 0.5) * 0.28,
+          w: 8 + Math.random() * 14,
+          h: 6 + Math.random() * 10,
+          color: i % 2 === 0 ? '#ff453a' : '#00e5ff'
+        });
+      }
+      this.comboBreakAnim = { text: `${oldCombo} COMBO`, x: cx, y: cy, life: 1.0, shards };
     }
 
     _spawnShatteredNote(lane, color, isBig = false) {
@@ -4530,7 +4974,7 @@
       });
     }
 
-    _spawnFloatText(lane, text, color) {
+    _spawnFloatText(lane, text, color, kind = 'normal') {
       const baseX = renderer.judgeX + (text.startsWith('2P ') ? 96 : 24);
       let baseY = (renderer.laneY[lane] ?? renderer.laneY[1]) - 54;
       for (const f of this.floatTexts) {
@@ -4545,14 +4989,19 @@
         y: baseY,
         text,
         color,
+        kind,
+        age: 0,
         life: 1.0
       });
     }
 
     _updateAmbientVfx(dtMs) {
       const k = dtMs / 16.67;
+      const slowK = (dtMs * (this.bossShowcaseMs > 0 ? this.bgTimeScale : 1.0)) / 16.67;
       this.ringPulse[0] = Math.max(0, this.ringPulse[0] - 0.07 * k);
       this.ringPulse[1] = Math.max(0, this.ringPulse[1] - 0.07 * k);
+      this.ringMissFlash[0] = Math.max(0, this.ringMissFlash[0] - 0.065 * k);
+      this.ringMissFlash[1] = Math.max(0, this.ringMissFlash[1] - 0.065 * k);
       this.core.pulse = Math.max(0, this.core.pulse - 0.06 * k);
       this.comboPop = Math.max(0, this.comboPop - 0.09 * k);
       this.screenFlash = Math.max(0, this.screenFlash - 0.045 * k);
@@ -4566,10 +5015,49 @@
 
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
-        p.x += p.vx * k; p.y += p.vy * k;
+        p.x += p.vx * slowK; p.y += p.vy * slowK;
         p.vx *= 0.96; p.vy *= 0.96;
-        p.life -= p.decay * k;
+        p.life -= p.decay * slowK;
         if (p.life <= 0) this.particles.splice(i, 1);
+      }
+      for (let i = this.prismShards.length - 1; i >= 0; i--) {
+        const s = this.prismShards[i];
+        if (s.freezeLeftMs > 0) s.freezeLeftMs -= dtMs;
+        else {
+          s.x += s.vx * slowK; s.y += s.vy * slowK;
+          s.vy += 0.24 * slowK; s.rot += s.vrot * slowK;
+          s.life -= 0.036 * slowK;
+        }
+        if (s.life <= 0) this.prismShards.splice(i, 1);
+      }
+      for (let i = this.missShards.length - 1; i >= 0; i--) {
+        const s = this.missShards[i];
+        s.x += s.vx * k; s.y += s.vy * k;
+        s.vy += 0.28 * k; s.rot += s.vrot * k;
+        s.life -= 0.042 * k;
+        if (s.life <= 0) this.missShards.splice(i, 1);
+      }
+      for (let i = this.holdEndFlashes.length - 1; i >= 0; i--) {
+        const h = this.holdEndFlashes[i];
+        h.r += (h.maxR - h.r) * 0.22 * k;
+        h.life -= 0.055 * k;
+        if (h.life <= 0) this.holdEndFlashes.splice(i, 1);
+      }
+      for (let i = this.bossShieldShards.length - 1; i >= 0; i--) {
+        const s = this.bossShieldShards[i];
+        s.x += s.vx * slowK; s.y += s.vy * slowK;
+        s.vx *= 0.985; s.vy *= 0.985;
+        s.rot += s.vrot * slowK;
+        s.life -= 0.018 * slowK;
+        if (s.life <= 0) this.bossShieldShards.splice(i, 1);
+      }
+      if (this.comboBreakAnim) {
+        this.comboBreakAnim.life -= 0.024 * k;
+        for (const sh of this.comboBreakAnim.shards) {
+          sh.x += sh.vx * k; sh.y += sh.vy * k;
+          sh.vy += 0.26 * k; sh.rot += sh.vrot * k;
+        }
+        if (this.comboBreakAnim.life <= 0) this.comboBreakAnim = null;
       }
       for (let i = this.shockwaves.length - 1; i >= 0; i--) {
         const s = this.shockwaves[i];
@@ -4579,16 +5067,17 @@
       }
       for (let i = this.floatTexts.length - 1; i >= 0; i--) {
         const f = this.floatTexts[i];
-        f.y -= 1.1 * k; f.life -= 0.025 * k;
+        f.age += dtMs;
+        f.y -= (f.kind === 'miss' ? 0.55 : 1.1) * k; f.life -= 0.025 * k;
         if (f.life <= 0) this.floatTexts.splice(i, 1);
       }
       for (let i = this.shatteredNotes.length - 1; i >= 0; i--) {
         const s = this.shatteredNotes[i];
         if (s.freezeLeftMs > 0) s.freezeLeftMs -= dtMs;
         else {
-          s.x += s.vx * k; s.y += s.vy * k;
-          s.vy += 0.35 * k; s.rot += s.vrot * k;
-          s.life -= 0.032 * k;
+          s.x += s.vx * slowK; s.y += s.vy * slowK;
+          s.vy += 0.35 * slowK; s.rot += s.vrot * slowK;
+          s.life -= 0.032 * slowK;
         }
         if (s.life <= 0) this.shatteredNotes.splice(i, 1);
       }
@@ -4629,10 +5118,105 @@
         alpha: 0.25 + Math.random() * 0.55
       }));
       this.peakCaps = new Float32Array(36);
+      this.lobbySpectrum = new Float32Array(48);
       this.gridScroll = 0;
+      this.sceneTimeMs = 0;
       this.lastRenderPerf = performance.now();
+
+      // Preload 5 anime movie background images safely (silent fallback if missing)
+      this.sceneImgs = {};
+      for (const [k, sc] of Object.entries(STAGE_SCENES)) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = sc.bgUrl;
+        this.sceneImgs[k] = img;
+      }
+      this.lobbySceneKey = 'idol';
+      this.prevLobbySceneKey = null;
+      this.lobbyFadeProg = 1.0;
+
+      // Zero-GC object pools for the 5 signature stage scenes + Boss edge cracks
+      this.sakuraPetals = Array.from({ length: 78 }, () => ({
+        x: Math.random(), y: Math.random(),
+        vx: -0.00004 - Math.random() * 0.00007,
+        vy: 0.000035 + Math.random() * 0.00006,
+        size: 4 + Math.random() * 5.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.004,
+        sway: Math.random() * Math.PI * 2
+      }));
+      this.cyberCars = Array.from({ length: 16 }, (_, i) => ({
+        x: Math.random(), y: (i % 2 === 0 ? 0.14 + Math.random() * 0.18 : 0.72 + Math.random() * 0.22),
+        spd: (0.00028 + Math.random() * 0.00055) * (i % 3 === 0 ? -1 : 1),
+        len: 46 + Math.random() * 88,
+        col: i % 3 === 0 ? '#ff3d81' : (i % 3 === 1 ? '#00e5ff' : '#ffd60a')
+      }));
+      this.cyberSigns = Array.from({ length: 8 }, (_, i) => ({
+        x: i < 4 ? (0.015 + Math.random() * 0.09) : (0.87 + Math.random() * 0.10),
+        y: 0.09 + (i % 4) * 0.20 + Math.random() * 0.05,
+        w: 22 + Math.random() * 34,
+        h: 52 + Math.random() * 68,
+        phase: Math.random() * Math.PI * 2,
+        col: i % 2 === 0 ? '#00e5ff' : '#ff3d81'
+      }));
+      this.arcadeBlocks = Array.from({ length: 30 }, (_, i) => ({
+        x: Math.random(), y: i % 2 === 0 ? (0.04 + Math.random() * 0.24) : (0.74 + Math.random() * 0.22),
+        size: 6 + (i % 4) * 4,
+        spd: 0.00006 + Math.random() * 0.00018,
+        phase: Math.random() * Math.PI * 2,
+        col: i % 4 === 0 ? '#00ffa3' : (i % 4 === 1 ? '#00e5ff' : (i % 4 === 2 ? '#ff3d81' : '#ffd60a'))
+      }));
+      this.crimsonEmbers = Array.from({ length: 64 }, () => ({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00006,
+        vy: -0.00008 - Math.random() * 0.00016,
+        size: 1.8 + Math.random() * 3.8,
+        alpha: 0.35 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2
+      }));
+      this.bossCracks = Array.from({ length: 8 }, (_, i) => {
+        const fromLeft = i < 4;
+        const pts = [];
+        let cx = fromLeft ? 0 : 1;
+        let cy = 0.08 + (i % 4) * 0.26;
+        pts.push([cx, cy]);
+        for (let k = 0; k < 5; k++) {
+          cx += (fromLeft ? 1 : -1) * (0.025 + Math.random() * 0.032);
+          cy += (Math.random() - 0.5) * 0.11;
+          pts.push([cx, cy]);
+        }
+        return pts;
+      });
+
       this.resize();
       window.addEventListener('resize', () => this.resize());
+    }
+
+    setLobbyScene(songOrKey) {
+      const nextKey = typeof songOrKey === 'string'
+        ? (STAGE_SCENES[songOrKey] ? songOrKey : 'cyber')
+        : ((songOrKey && STAGE_SCENES[songOrKey.scene]) ? songOrKey.scene : 'cyber');
+      if (nextKey !== this.lobbySceneKey) {
+        this.prevLobbySceneKey = this.lobbySceneKey;
+        this.lobbySceneKey = nextKey;
+        this.lobbyFadeProg = 0.0;
+      }
+    }
+
+    _drawCoverImage(ctx, img, w, h, zoom = 1.0, panX = 0, panY = 0, alpha = 1.0) {
+      if (!img || !img.complete || !img.naturalWidth) return false;
+      const ir = img.naturalWidth / img.naturalHeight;
+      const wr = w / Math.max(1, h);
+      let dw, dh;
+      if (wr > ir) { dw = w * zoom; dh = dw / ir; }
+      else { dh = h * zoom; dw = dh * ir; }
+      const dx = (w - dw) / 2 + panX;
+      const dy = (h - dh) / 2 + panY;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+      return true;
     }
 
     getPxPerMs(track) {
@@ -4667,6 +5251,7 @@
 
       const dtRender = Math.min(48, Math.max(1, nowPerf - this.lastRenderPerf));
       this.lastRenderPerf = nowPerf;
+      const vfxQ = settings.vfxQuality || 'standard';
       const telem = audio.getAudioTelemetry();
       const bpm = eng.track ? eng.track.bpm : 102;
       const beatPhase = ((eng.state === 'playing' ? eng.songTimeMs : nowPerf) / (60000 / bpm)) % 1;
@@ -4675,6 +5260,12 @@
       const mood = eng.state === 'playing' ? (eng.mood ?? 0.25) : 0.22;
       const bossActive = eng.boss && eng.boss.enabled && eng.boss.phase === 'active';
       const theme = (eng.track && eng.track.theme) || { bgTop: '#0d0a20', bgMid: '#181134', accent: '#ff7eb6', accent2: '#00e5ff' };
+      const sceneKey = (eng.track && STAGE_SCENES[eng.track.scene]) ? eng.track.scene : (this.lobbySceneKey || 'cyber');
+      const bgScale = eng.state === 'playing' ? (eng.bgTimeScale ?? 1.0) : 1.0;
+      const sceneDt = dtRender * bgScale;
+      this.sceneTimeMs += sceneDt;
+      const camZoom = eng.state === 'playing' ? (eng.cameraZoom ?? 1.0) : 1.0;
+      const isLobbyMode = eng.state === 'lobby';
 
       const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
       bgGrad.addColorStop(0, isFever ? '#1b0d36' : (bossActive ? '#26081a' : theme.bgTop));
@@ -4683,16 +5274,50 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
+      if (isLobbyMode) {
+        this._drawLobbyBackdrop(ctx, w, h, dtRender, beatKick, telem, vfxQ, nowPerf);
+        ctx.restore();
+        return;
+      }
+
+      // Stage background + signature props + Boss atmosphere inside cameraZoom transform
+      // (Lanes, judge rings, notes & HUD stay outside transform so gameplay coordinates never drift!)
+      ctx.save();
+      if (camZoom > 1.001) {
+        ctx.translate(w * 0.62, h * 0.5);
+        ctx.scale(camZoom, camZoom);
+        ctx.translate(-w * 0.62, -h * 0.5);
+      }
+
+      this._drawStageScene(ctx, w, h, sceneDt, beatKick, isFever, theme, mood, telem, bossActive, sceneKey, eng.milestoneTier || 0, vfxQ, eng);
+
       // Continuous mood aura glow rising with the music emotion curve
-      const auraAlpha = 0.05 + mood * 0.24 + telem.bass * 0.14;
+      const auraAlpha = 0.05 + mood * 0.22 + telem.bass * 0.14 + Math.min(0.14, (eng.milestoneTier || 0) * 0.038);
       const moodGlow = ctx.createRadialGradient(w * 0.62, h * 0.5, 40, w * 0.62, h * 0.5, w * 0.68);
-      moodGlow.addColorStop(0, isFever ? `rgba(255,214,10,${auraAlpha})` : (bossActive ? `rgba(255,51,102,${auraAlpha * 1.15})` : `rgba(0,229,255,${auraAlpha * 0.68})`));
+      moodGlow.addColorStop(0, isFever ? `rgba(255,214,10,${auraAlpha})` : (bossActive ? `rgba(255,51,102,${auraAlpha * 1.15})` : `rgba(0,229,255,${auraAlpha * 0.55})`));
       moodGlow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = moodGlow;
       ctx.fillRect(0, 0, w, h);
 
-      this._drawBackgroundGrid(ctx, w, h, dtRender, beatKick, isFever, theme, mood, telem, bossActive);
-      this._drawBossAtmosphere(ctx, eng, w, h, nowPerf, telem);
+      this._drawBackgroundGrid(ctx, w, h, sceneDt, beatKick, isFever, theme, mood, telem, bossActive, vfxQ);
+      this._drawBossAtmosphere(ctx, eng, w, h, this.sceneTimeMs, telem);
+      ctx.restore();
+
+      // Mandatory dark eye-protection veil across lane band so notes ALWAYS stay ultra-bright & crisp
+      if (vfxQ !== 'simple') {
+        const y0v = this.laneY[0] - 96;
+        const y1v = this.laneY[1] + 96;
+        const veil = ctx.createLinearGradient(0, y0v, 0, y1v);
+        const coreA = isFever ? 0.52 : (bossActive ? 0.58 : 0.62);
+        veil.addColorStop(0, 'rgba(4, 6, 16, 0)');
+        veil.addColorStop(0.22, `rgba(4, 6, 16, ${coreA})`);
+        veil.addColorStop(0.50, `rgba(4, 6, 16, ${coreA + 0.06})`);
+        veil.addColorStop(0.78, `rgba(4, 6, 16, ${coreA})`);
+        veil.addColorStop(1, 'rgba(4, 6, 16, 0)');
+        ctx.fillStyle = veil;
+        ctx.fillRect(0, y0v, w, y1v - y0v);
+      }
+
       this._drawLanes(ctx, eng, w, beatKick, isFever);
       this._drawJudgeRings(ctx, eng, beatKick);
 
@@ -4700,10 +5325,49 @@
         this._drawNotes(ctx, eng, nowPerf);
       }
 
-      this._drawBossEntity(ctx, eng, w, h, nowPerf, telem);
+      // Boss entity & shield shards zoom + slow-mo together cleanly
+      ctx.save();
+      if (camZoom > 1.001) {
+        ctx.translate(w * 0.62, h * 0.5);
+        ctx.scale(camZoom, camZoom);
+        ctx.translate(-w * 0.62, -h * 0.5);
+      }
+      this._drawBossEntity(ctx, eng, w, h, this.sceneTimeMs, telem);
+      this._drawBossShieldShards(ctx, eng);
+      ctx.restore();
+
       this._drawLightCore(ctx, eng, nowPerf, isFever);
       this._drawStickCursorOrb(ctx, eng, nowPerf);
       this._drawVfx(ctx, eng);
+
+      // Boss intro cinematic name banner (placed safely above upper lane)
+      if (eng.boss && eng.boss.enabled && eng.boss.introBannerMs > 0) {
+        this._drawBossIntroBanner(ctx, eng.boss, w, h);
+      }
+
+      // Boss finisher 1.15s cinematic letterbox showcase
+      if (eng.bossShowcaseMs > 0) {
+        const k = Math.min(1, eng.bossShowcaseMs / 240);
+        const lbH = 34 * k;
+        ctx.save();
+        ctx.fillStyle = 'rgba(2, 4, 10, 0.92)';
+        ctx.fillRect(0, 0, w, lbH);
+        ctx.fillRect(0, h - lbH, w, lbH);
+        ctx.strokeStyle = 'rgba(255, 214, 10, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, lbH); ctx.lineTo(w, lbH);
+        ctx.moveTo(0, h - lbH); ctx.lineTo(w, h - lbH);
+        ctx.stroke();
+        ctx.font = '900 18px "Inter", "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffd60a';
+        ctx.shadowColor = '#ff3d81';
+        ctx.shadowBlur = 18;
+        ctx.fillText('⚡ BOSS TERMINATED · 核心斩破 ⚡', w / 2, Math.max(lbH + 22, 118));
+        ctx.restore();
+      }
 
       if (eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
         this._drawHud(ctx, eng, w, h, beatKick, mood);
@@ -4747,9 +5411,268 @@
       ctx.restore();
     }
 
-    _drawBackgroundGrid(ctx, w, h, dtRender, beatKick, isFever, theme, mood, telem, bossActive) {
+    _drawLobbyBackdrop(ctx, w, h, dtRender, beatKick, telem, vfxQ, nowPerf) {
+      if (this.lobbyFadeProg < 1) {
+        this.lobbyFadeProg = Math.min(1, this.lobbyFadeProg + dtRender / 450);
+      }
+      const curKey = this.lobbySceneKey || 'idol';
+      const sc = STAGE_SCENES[curKey] || STAGE_SCENES.cyber;
+
+      if (vfxQ !== 'simple') {
+        const panX = Math.sin(nowPerf * 0.00018) * 18;
+        const panY = Math.cos(nowPerf * 0.00014) * 10;
+        const zoom = 1.05 + telem.bass * 0.015;
+        if (this.prevLobbySceneKey && this.lobbyFadeProg < 1) {
+          this._drawCoverImage(ctx, this.sceneImgs[this.prevLobbySceneKey], w, h, zoom, panX, panY, 1 - this.lobbyFadeProg);
+        }
+        this._drawCoverImage(ctx, this.sceneImgs[curKey], w, h, zoom, panX, panY, this.lobbyFadeProg);
+        // Subtle ambient particles matching hovered song's scene
+        this._drawSceneProps(ctx, w, h, dtRender, beatKick, false, false, 0.38, telem, curKey, 0, 'standard');
+      }
+
+      // Live dual-color preview audio spectrum bars along bottom edge
+      const bars = 48;
+      const bw = w / bars;
+      const bins = telem.bins;
+      for (let i = 0; i < bars; i++) {
+        const idx = Math.min(bins.length - 1, Math.floor((i / bars) * (bins.length * 0.72)));
+        const target = 6 + ((bins[idx] || 0) / 255) * 130 + Math.sin(nowPerf * 0.002 + i * 0.35) * 4;
+        this.lobbySpectrum[i] += (target - this.lobbySpectrum[i]) * 0.22;
+        const bh = Math.max(4, this.lobbySpectrum[i]);
+        const g = ctx.createLinearGradient(0, h - bh, 0, h);
+        g.addColorStop(0, i % 2 === 0 ? sc.accent : sc.accent2);
+        g.addColorStop(1, 'rgba(6, 10, 24, 0.12)');
+        ctx.fillStyle = g;
+        ctx.globalAlpha = vfxQ === 'simple' ? 0.18 : 0.34;
+        ctx.fillRect(i * bw + 3, h - bh, bw - 6, bh);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    _drawStageScene(ctx, w, h, sceneDt, beatKick, isFever, theme, mood, telem, bossActive, sceneKey, milestoneTier, vfxQ, eng) {
+      if (vfxQ === 'simple') return;
+      const sc = STAGE_SCENES[sceneKey] || STAGE_SCENES.cyber;
+      const img = this.sceneImgs[sceneKey];
+      const t = this.sceneTimeMs;
+      const zoom = 1.04 + mood * 0.035 + (isFever ? 0.04 : 0) + telem.bass * 0.015;
+      const panX = Math.sin(t * 0.00014) * (16 + mood * 14);
+      const panY = Math.cos(t * 0.00011) * 9;
+      const baseAlpha = Math.min(1, 0.56 + mood * 0.28 + milestoneTier * 0.04 + (isFever ? 0.14 : 0));
+      this._drawCoverImage(ctx, img, w, h, zoom, panX, panY, baseAlpha);
+
+      // 4-stage emotional color wash: Verse -> Chorus -> Boss -> Fever
+      let tint;
+      if (isFever) tint = `rgba(255, 198, 28, ${0.15 + beatKick * 0.08})`;
+      else if (bossActive) tint = `rgba(170, 12, 46, ${0.28 + telem.bass * 0.10})`;
+      else if (mood >= 0.56) tint = sc.tintChorus;
+      else tint = sc.tintVerse;
+      ctx.fillStyle = tint;
+      ctx.fillRect(0, 0, w, h);
+
+      // Signature animated elements per scene
+      this._drawSceneProps(ctx, w, h, sceneDt, beatKick, isFever, bossActive, mood, telem, sceneKey, milestoneTier, vfxQ);
+
+      // Boss phase pulsing crimson edge energy cracks
+      if (bossActive || (eng.boss && eng.boss.phase === 'warning')) {
+        const pulse = 0.45 + 0.55 * Math.sin(t * 0.012);
+        ctx.save();
+        ctx.strokeStyle = isFever ? '#ffd60a' : '#ff3366';
+        ctx.shadowColor = '#ff3366';
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 2.2 + pulse * 1.4;
+        ctx.globalAlpha = 0.34 + pulse * 0.42;
+        for (const pts of this.bossCracks) {
+          ctx.beginPath();
+          pts.forEach(([px, py], i) => {
+            if (i === 0) ctx.moveTo(px * w, py * h);
+            else ctx.lineTo(px * w, py * h);
+          });
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    _drawSceneProps(ctx, w, h, sceneDt, beatKick, isFever, bossActive, mood, telem, sceneKey, milestoneTier, vfxQ) {
+      const t = this.sceneTimeMs;
+      const isLush = vfxQ === 'lush';
+      const isChorus = mood >= 0.56 || isFever;
+      const boost = 1 + milestoneTier * 0.14;
+
+      if (sceneKey === 'idol') {
+        // 1) Sweeping concert spotlights from top synced to beatKick
+        const beamCount = isLush ? 6 : 4;
+        ctx.save();
+        for (let i = 0; i < beamCount; i++) {
+          const ox = w * (0.12 + (i / (beamCount - 1)) * 0.76);
+          const sweep = Math.sin(t * 0.0008 + i * 1.35) * (isChorus ? 0.36 : 0.22);
+          const col = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : (i % 2 === 0 ? '#ff66b2' : '#00e5ff'));
+          const bAlpha = (isChorus ? 0.16 : 0.075) * (0.75 + beatKick * 0.55) * boost;
+          ctx.fillStyle = col;
+          ctx.globalAlpha = Math.min(0.28, bAlpha);
+          ctx.beginPath();
+          ctx.moveTo(ox - 12, 0);
+          ctx.lineTo(ox + 12, 0);
+          ctx.lineTo(ox + Math.sin(sweep) * h * 0.9 + (isChorus ? 110 : 75), h * 0.92);
+          ctx.lineTo(ox + Math.sin(sweep) * h * 0.9 - (isChorus ? 110 : 75), h * 0.92);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // 2) Bottom swaying glowstick sea
+        const sticks = isLush ? 44 : 30;
+        const baseY = h - 4;
+        for (let i = 0; i < sticks; i++) {
+          const sx = (i + 0.5) * (w / sticks);
+          const sway = Math.sin(t * 0.0065 + (i % 5) * 0.7) * (isChorus ? 0.34 : 0.18);
+          const len = (isChorus ? 44 : 26) + beatKick * 16 + (i % 3) * 6;
+          ctx.strokeStyle = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : (i % 3 === 0 ? '#ff66b2' : (i % 3 === 1 ? '#00e5ff' : '#ffd60a')));
+          ctx.globalAlpha = isChorus ? 0.58 : 0.34;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sx, baseY);
+          ctx.lineTo(sx + Math.sin(sway) * len, baseY - Math.cos(sway) * len);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (sceneKey === 'cyber') {
+        // 1) Flickering abstract neon geometric frames on left/right
+        ctx.save();
+        for (const sg of this.cyberSigns) {
+          const flick = 0.45 + 0.55 * Math.abs(Math.sin(t * 0.0022 + sg.phase));
+          const col = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : sg.col);
+          ctx.strokeStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = isLush ? 16 : 8;
+          ctx.globalAlpha = (isChorus ? 0.36 : 0.18) * flick * boost;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sg.x * w, sg.y * h, sg.w, sg.h);
+          ctx.fillStyle = col;
+          ctx.globalAlpha *= 0.28;
+          ctx.fillRect(sg.x * w + 5, sg.y * h + 8, sg.w - 10, 6);
+          ctx.fillRect(sg.x * w + 5, sg.y * h + sg.h - 16, sg.w * 0.6, 5);
+        }
+        ctx.shadowBlur = 0;
+        // 2) Streaking flying car light trails
+        const carLim = isLush ? this.cyberCars.length : Math.floor(this.cyberCars.length * 0.7);
+        for (let i = 0; i < carLim; i++) {
+          const c = this.cyberCars[i];
+          c.x = ((c.x + sceneDt * c.spd * (isChorus ? 1.55 : 1.0)) % 1.2 + 1.2) % 1.2 - 0.1;
+          const cx = c.x * w;
+          const cy = c.y * h;
+          const len = c.len * (isChorus ? 1.35 : 1.0);
+          const col = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : c.col);
+          const g = ctx.createLinearGradient(cx, cy, cx + (c.spd > 0 ? -len : len), cy);
+          g.addColorStop(0, col);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 2.4;
+          ctx.globalAlpha = isChorus ? 0.62 : 0.36;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + (c.spd > 0 ? -len : len), cy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (sceneKey === 'sakura') {
+        // 1) Falling sakura petals (turning into diagonal blizzard on chorus!)
+        const pCount = isLush ? this.sakuraPetals.length : Math.floor(this.sakuraPetals.length * 0.62);
+        ctx.save();
+        for (let i = 0; i < pCount; i++) {
+          const p = this.sakuraPetals[i];
+          const storm = isChorus ? 2.6 : 1.0;
+          p.x = ((p.x + sceneDt * p.vx * storm) % 1.1 + 1.1) % 1.1 - 0.05;
+          p.y = ((p.y + sceneDt * p.vy * (isChorus ? 1.9 : 1.0)) % 1.1 + 1.1) % 1.1 - 0.05;
+          p.rot += sceneDt * p.vrot * (isChorus ? 1.8 : 1.0);
+          const px = p.x * w + Math.sin(t * 0.002 + p.sway) * 14;
+          const py = p.y * h;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = isFever ? '#ffe680' : (bossActive ? '#ff6688' : '#ffb3d9');
+          ctx.globalAlpha = isChorus ? 0.72 : 0.45;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // 2) Gently swaying warm Japanese lanterns on upper corners
+        for (const lxNorm of [0.055, 0.945]) {
+          const sway = Math.sin(t * 0.0018 + lxNorm * 10) * 6;
+          const lx = lxNorm * w + sway;
+          const ly = 56;
+          const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 58);
+          glow.addColorStop(0, isFever ? 'rgba(255,220,90,0.52)' : (bossActive ? 'rgba(255,60,90,0.48)' : 'rgba(255,180,100,0.42)'));
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(lx - 58, ly - 58, 116, 116);
+          ctx.strokeStyle = 'rgba(255, 220, 170, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(lxNorm * w, 0); ctx.lineTo(lx, ly - 16); ctx.stroke();
+          ctx.fillStyle = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : '#ff9f43');
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath(); ctx.ellipse(lx, ly, 12, 16, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (sceneKey === 'arcade') {
+        // 1) Bouncing 8-bit glowing pixel stars & squares
+        const bCount = isLush ? this.arcadeBlocks.length : Math.floor(this.arcadeBlocks.length * 0.7);
+        ctx.save();
+        for (let i = 0; i < bCount; i++) {
+          const b = this.arcadeBlocks[i];
+          b.x = ((b.x - sceneDt * b.spd * (isChorus ? 1.6 : 1.0)) % 1.08 + 1.08) % 1.08 - 0.04;
+          const bounce = Math.abs(Math.sin(t * 0.005 + b.phase)) * (8 + beatKick * 14);
+          const col = isFever ? '#ffd60a' : (bossActive ? '#ff3366' : b.col);
+          ctx.fillStyle = col;
+          ctx.globalAlpha = (isChorus ? 0.55 : 0.30) * boost;
+          const sz = b.size + (isChorus ? beatKick * 3 : 0);
+          ctx.fillRect(b.x * w, b.y * h - bounce, sz, sz);
+        }
+        // 2) Subtle retro CRT scanlines
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+        ctx.globalAlpha = isLush ? 0.55 : 0.35;
+        for (let y = 0; y < h; y += 4) {
+          ctx.fillRect(0, y, w, 1);
+        }
+        ctx.restore();
+      } else if (sceneKey === 'crimson') {
+        // 1) Rising ember sparks
+        const eCount = isLush ? this.crimsonEmbers.length : Math.floor(this.crimsonEmbers.length * 0.65);
+        ctx.save();
+        for (let i = 0; i < eCount; i++) {
+          const e = this.crimsonEmbers[i];
+          e.x = ((e.x + sceneDt * e.vx + Math.sin(t * 0.003 + e.phase) * 0.00004) % 1 + 1) % 1;
+          e.y = ((e.y + sceneDt * e.vy * (isChorus ? 1.85 : 1.0)) % 1.08 + 1.08) % 1.08 - 0.04;
+          ctx.fillStyle = isFever ? '#ffd60a' : (i % 3 === 0 ? '#ffd60a' : (i % 2 === 0 ? '#ff6a00' : '#ff3366'));
+          ctx.globalAlpha = e.alpha * (isChorus ? 0.85 : 0.52);
+          ctx.beginPath();
+          ctx.arc(e.x * w, e.y * h, e.size * (0.85 + beatKick * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // 2) Bottom lava veins pulsing with bass
+        const lvA = (0.14 + telem.bass * 0.34 + (isChorus ? 0.14 : 0)) * boost;
+        ctx.strokeStyle = isFever ? '#ffd60a' : '#ff4d00';
+        ctx.shadowColor = '#ff3300';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 2.6 + telem.bass * 2.2;
+        ctx.globalAlpha = Math.min(0.75, lvA);
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const sx = w * (0.08 + i * 0.165);
+          ctx.moveTo(sx, h);
+          ctx.lineTo(sx + Math.sin(i * 2.3) * 28, h - 42 - i % 2 * 24);
+          ctx.lineTo(sx + Math.cos(i * 1.7) * 52, h - 88 - telem.bass * 26);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    _drawBackgroundGrid(ctx, w, h, dtRender, beatKick, isFever, theme, mood, telem, bossActive, vfxQ = 'standard') {
       const speedMult = (0.75 + mood * 1.45) * (isFever ? 1.35 : (bossActive ? 1.15 : 1.0));
-      for (const s of this.stars) {
+      const starLim = vfxQ === 'simple' ? 24 : this.stars.length;
+      for (let idx = 0; idx < starLim; idx++) {
+        const s = this.stars[idx];
         s.x = ((s.x - dtRender * s.speed * speedMult) % 1 + 1) % 1;
         const px = s.x * w;
         const py = s.y * h * 0.80;
@@ -4760,10 +5683,11 @@
       ctx.globalAlpha = 1;
 
       // Progressive horizontal speed lines (rise smoothly with mood / Boss / Fever)
-      const lineIntensity = isFever ? 1.0 : (bossActive ? 0.88 : Math.max(0, (mood - 0.52) / 0.42));
+      const lineIntensity = vfxQ === 'simple' ? 0 : (isFever ? 1.0 : (bossActive ? 0.88 : Math.max(0, (mood - 0.52) / 0.42)));
       if (lineIntensity > 0.04) {
         ctx.save();
-        for (let i = 0; i < this.speedLines.length; i++) {
+        const sLim = vfxQ === 'lush' ? this.speedLines.length : Math.floor(this.speedLines.length * 0.7);
+        for (let i = 0; i < sLim; i++) {
           const sl = this.speedLines[i];
           sl.x -= dtRender * sl.spd * (0.8 + lineIntensity * 1.6);
           if (sl.x < -0.25) { sl.x = 1.15 + Math.random() * 0.2; sl.y = Math.random(); }
@@ -4780,22 +5704,23 @@
         ctx.restore();
       }
 
-      // Real-time AnalyserNode spectrum bars + falling peak caps
+      // Real-time AnalyserNode spectrum bars + falling peak caps (lowered so stage props & timing bar stay crisp)
       const bars = 36;
       const bw = w / bars;
       const bins = telem.bins;
+      const isRichBg = vfxQ !== 'simple';
       for (let i = 0; i < bars; i++) {
         const binIdx = Math.min(bins.length - 1, Math.floor((i / bars) * (bins.length * 0.78)));
         const norm = (bins[binIdx] || 0) / 255;
-        const bh = 10 + norm * (110 + mood * 48) + beatKick * 12;
+        const bh = 8 + norm * (isRichBg ? (54 + mood * 32) : (96 + mood * 42)) + beatKick * 8;
         if (bh > this.peakCaps[i]) this.peakCaps[i] = bh;
         else this.peakCaps[i] = Math.max(bh, this.peakCaps[i] - dtRender * 0.12);
 
         const col = isFever ? '#ffd60a' : (bossActive ? (i % 2 === 0 ? '#ff3366' : '#ff9f0a') : (i % 2 === 0 ? theme.accent : theme.accent2));
         ctx.fillStyle = col;
-        ctx.globalAlpha = 0.12 + norm * (0.28 + mood * 0.18);
+        ctx.globalAlpha = isRichBg ? (0.08 + norm * (0.16 + mood * 0.10)) : (0.12 + norm * (0.28 + mood * 0.18));
         ctx.fillRect(i * bw + 3, h - bh, bw - 6, bh);
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = isRichBg ? 0.32 : 0.55;
         ctx.fillRect(i * bw + 3, h - this.peakCaps[i] - 3, bw - 6, 2.5);
       }
       ctx.globalAlpha = 1;
@@ -5082,6 +6007,61 @@
       }
     }
 
+    _drawBossIntroBanner(ctx, b, w, h) {
+      const total = 2100;
+      const p = 1 - Math.max(0, Math.min(1, b.introBannerMs / total));
+      const slideIn = p < 0.16 ? (1 - Math.pow(1 - p / 0.16, 3)) : (p > 0.82 ? Math.max(0, (1 - p) / 0.18) : 1);
+      const y = Math.max(108, this.laneY[0] - 118);
+      ctx.save();
+      ctx.globalAlpha = slideIn;
+      const bw = Math.min(540, w * 0.56);
+      const bx = (w - bw) / 2;
+      ctx.fillStyle = 'rgba(22, 4, 16, 0.88)';
+      ctx.beginPath();
+      ctx.moveTo(bx + 18, y - 24);
+      ctx.lineTo(bx + bw, y - 24);
+      ctx.lineTo(bx + bw - 18, y + 24);
+      ctx.lineTo(bx, y + 24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ff3366';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = '#ff3366';
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 10.5px "Inter", sans-serif';
+      ctx.fillStyle = '#ffd60a';
+      ctx.fillText('BOSS ENGAGED', w / 2, y - 10);
+      ctx.font = '900 19px "Inter", "PingFang SC", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(b.name, w / 2, y + 9);
+      ctx.restore();
+    }
+
+    _drawBossShieldShards(ctx, eng) {
+      for (const s of eng.bossShieldShards) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillStyle = s.color;
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const r = s.size * (i % 2 === 0 ? 1 : 0.65);
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     _drawLanes(ctx, eng, w, beatKick, isFever) {
       // Scrolling beat & measure reference lines synchronized to BPM
       if (eng && eng.track && (eng.state === 'playing' || eng.state === 'paused')) {
@@ -5148,10 +6128,11 @@
         const x = this.judgeX;
         const y = this.laneY[i];
         const pulse = eng.ringPulse[i];
+        const missFl = (eng.ringMissFlash && eng.ringMissFlash[i]) || 0;
         const inZone = eng.noteInZone[i];
         const inPerf = eng.noteInPerfect && eng.noteInPerfect[i];
         const r = 46 + pulse * 9 + (inPerf ? 5 : (inZone ? 3 : 0)) + beatKick * 2.5;
-        const col = ringColors[i];
+        const col = missFl > 0.15 ? '#ff453a' : ringColors[i];
 
         ctx.save();
         ctx.fillStyle = i === 0
@@ -5192,6 +6173,14 @@
           ctx.arc(x, y, r + 11, 0, Math.PI * 2);
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
           ctx.lineWidth = 2.6;
+          ctx.stroke();
+        }
+
+        if (missFl > 0.05) {
+          ctx.beginPath();
+          ctx.arc(x, y, r + 14 + (1 - missFl) * 18, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 69, 58, ${missFl * 0.85})`;
+          ctx.lineWidth = 4;
           ctx.stroke();
         }
 
@@ -5270,6 +6259,26 @@
           ctx.fillStyle = n.lane === 0 ? 'rgba(0, 229, 255, 0.28)' : 'rgba(255, 61, 129, 0.28)';
           ctx.fillRect(headX, y - 16, tailX - headX, 32);
 
+          // Flowing diagonal shimmer bands inside active hold ribbon
+          if (n.holding && tailX - headX > 16 && settings.vfxQuality !== 'simple') {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(headX, y - 16, tailX - headX, 32);
+            ctx.clip();
+            const offset = (nowPerf * 0.22) % 36;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+            for (let sx = tailX + 36 - offset; sx > headX - 36; sx -= 36) {
+              ctx.beginPath();
+              ctx.moveTo(sx, y - 16);
+              ctx.lineTo(sx + 14, y - 16);
+              ctx.lineTo(sx + 2, y + 16);
+              ctx.lineTo(sx - 12, y + 16);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
           ctx.strokeStyle = grad;
           ctx.lineWidth = 3;
           ctx.shadowColor = col;
@@ -5282,6 +6291,21 @@
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = n.holding ? 4 : 2;
           ctx.stroke();
+
+          if (n.holding) {
+            // Rotating charging halo at judge ring during active hold
+            ctx.save();
+            ctx.translate(headX, y);
+            ctx.rotate(nowPerf * 0.008);
+            ctx.strokeStyle = '#00ffa3';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([12, 10]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 56, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+          }
 
           ctx.beginPath();
           ctx.arc(tailX, y, 11, 0, Math.PI * 2);
@@ -5400,8 +6424,33 @@
           alpha = 0.28 + 0.72 * Math.abs(Math.sin(nowPerf * 0.015 + x * 0.05));
         }
       }
+      // Right-edge entry animation (NEVER alters x coordinate — timing stays 100% locked!)
+      let entryScale = 1.0;
+      let entryTrail = 0;
+      if ((settings.vfxQuality || 'standard') !== 'simple' && x > this.w - 220 && dtMs > 0) {
+        const et = Math.max(0, Math.min(1, (this.w - x) / 220));
+        const easeC = 1 - Math.pow(1 - et, 3);
+        const c1 = 1.5;
+        const c3 = c1 + 1;
+        const easeBack = 1 + c3 * Math.pow(et - 1, 3) + c1 * Math.pow(et - 1, 2);
+        entryScale = 0.58 + 0.42 * easeBack;
+        drawY += (1 - easeC) * (lane === 0 ? -14 : 14);
+        alpha *= (0.28 + 0.72 * easeC);
+        entryTrail = (1 - easeC);
+      }
+
       ctx.globalAlpha = alpha;
       ctx.translate(x, drawY);
+      if (entryTrail > 0.04) {
+        const tg = ctx.createLinearGradient(0, 0, 96 * entryTrail, 0);
+        tg.addColorStop(0, color);
+        tg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = tg;
+        ctx.globalAlpha = alpha * entryTrail * 0.65;
+        ctx.fillRect(0, -8, 96 * entryTrail, 16);
+        ctx.globalAlpha = alpha;
+      }
+      if (entryScale !== 1.0) ctx.scale(entryScale, entryScale);
 
       // Approach shrink timing ring so hitting on beat feels intuitive
       if (dtMs > 0 && dtMs <= 420) {
@@ -5818,11 +6867,69 @@
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.rotate(s.rot);
+        ctx.globalAlpha = Math.max(0, s.life * 0.9);
+        const r = s.radius * 0.88;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.72, 0);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r * 0.72, 0);
+        ctx.closePath();
+        ctx.strokeStyle = s.freezeLeftMs > 0 ? '#ffffff' : s.color;
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = 16;
+        ctx.stroke();
+        ctx.fillStyle = s.freezeLeftMs > 0 ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.16)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const s of eng.prismShards) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
         ctx.globalAlpha = Math.max(0, s.life);
         ctx.fillStyle = s.freezeLeftMs > 0 ? '#ffffff' : s.color;
         ctx.shadowColor = s.color;
-        ctx.shadowBlur = 16;
-        ctx.fillRect(-s.radius * 0.65, -s.radius * 0.65, s.radius * 1.3, s.radius * 1.3);
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        for (let i = 0; i < s.sides; i++) {
+          const a = (i / s.sides) * Math.PI * 2;
+          const r = s.size * (i % 2 === 0 ? 1.1 : 0.65);
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const s of eng.missShards) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillStyle = '#ff453a';
+        ctx.fillRect(-s.size / 2, -s.size / 2, s.size, s.size * 0.7);
+        ctx.restore();
+      }
+
+      for (const h of eng.holdEndFlashes) {
+        ctx.save();
+        ctx.translate(h.x, h.y);
+        ctx.globalAlpha = Math.max(0, h.life);
+        ctx.fillStyle = '#00ffa3';
+        ctx.shadowColor = '#ffd60a';
+        ctx.shadowBlur = 22;
+        const r = h.r;
+        ctx.beginPath();
+        ctx.moveTo(0, -r); ctx.lineTo(r * 0.16, -r * 0.16);
+        ctx.lineTo(r, 0); ctx.lineTo(r * 0.16, r * 0.16);
+        ctx.lineTo(0, r); ctx.lineTo(-r * 0.16, r * 0.16);
+        ctx.lineTo(-r, 0); ctx.lineTo(-r * 0.16, -r * 0.16);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       }
 
@@ -5832,7 +6939,7 @@
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.strokeStyle = s.color;
         ctx.globalAlpha = Math.max(0, s.alpha);
-        ctx.lineWidth = 3;
+        ctx.lineWidth = s.lw || 3;
         ctx.stroke();
         ctx.restore();
       }
@@ -5846,14 +6953,21 @@
       }
 
       for (const f of eng.floatTexts) {
+        const ageT = Math.min(1, (f.age || 0) / 140);
+        const popScale = f.kind === 'perfect'
+          ? (1 + (1 - ageT) * 0.36)
+          : (f.kind === 'great' ? (1 + (1 - ageT) * 0.14) : 1);
+        const shakeX = f.kind === 'miss' ? Math.sin((f.age || 0) * 0.08) * 5 * f.life : 0;
         ctx.save();
+        ctx.translate(f.x + shakeX, f.y);
+        ctx.scale(popScale, popScale);
         ctx.globalAlpha = Math.max(0, f.life);
-        ctx.font = '900 18px "Inter", "PingFang SC", sans-serif';
+        ctx.font = f.kind === 'perfect' ? '900 19px "Inter", "PingFang SC", sans-serif' : '900 17.5px "Inter", "PingFang SC", sans-serif';
         ctx.textAlign = 'left';
         ctx.fillStyle = f.color;
-        ctx.shadowColor = 'rgba(0,0,0,0.8)';
-        ctx.shadowBlur = 8;
-        ctx.fillText(f.text, f.x, f.y);
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 9;
+        ctx.fillText(f.text, 0, 0);
         ctx.restore();
       }
     }
@@ -5972,16 +7086,52 @@
         ctx.fillText(String(Math.floor(eng.score)).padStart(7, '0'), w / 2, 42);
 
         if (eng.combo >= 2) {
-          const sc = 1 + beatKick * 0.06 + eng.comboPop * 0.34;
-          const hot = eng.feverActiveMs > 0 || eng.combo >= 50;
+          const c = eng.combo;
+          const is200 = c >= 200;
+          const is100 = c >= 100;
+          const is30 = c >= 30;
+          const baseSc = is200 ? 1.24 : (is100 ? 1.14 : (is30 ? 1.06 : 1.0));
+          const sc = baseSc + beatKick * 0.06 + eng.comboPop * 0.34;
+          const hot = eng.feverActiveMs > 0 || is30;
           ctx.save();
           ctx.translate(w / 2, 78);
           ctx.scale(sc, sc);
-          ctx.font = '900 26px "Inter", sans-serif';
-          ctx.fillStyle = hot ? '#ffd60a' : '#00e5ff';
-          ctx.shadowColor = hot ? '#ff3366' : '#00e5ff';
-          ctx.shadowBlur = hot ? 22 : 12;
-          ctx.fillText(`${eng.combo} COMBO`, 0, 0);
+          ctx.font = is200 ? '900 28px "Inter", sans-serif' : '900 26px "Inter", sans-serif';
+          if (is200 || eng.feverActiveMs > 0) {
+            ctx.fillStyle = '#fff59d';
+            ctx.shadowColor = '#ff3d81';
+            ctx.shadowBlur = 28;
+          } else if (is100) {
+            ctx.fillStyle = '#ffd60a';
+            ctx.shadowColor = '#ff6b6b';
+            ctx.shadowBlur = 24;
+          } else if (hot) {
+            ctx.fillStyle = '#ffd60a';
+            ctx.shadowColor = '#00e5ff';
+            ctx.shadowBlur = 18;
+          } else {
+            ctx.fillStyle = '#00e5ff';
+            ctx.shadowColor = '#00e5ff';
+            ctx.shadowBlur = 12;
+          }
+          ctx.fillText(`${c} COMBO`, 0, 0);
+          ctx.restore();
+        } else if (eng.comboBreakAnim) {
+          const cb = eng.comboBreakAnim;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, cb.life);
+          for (const sh of cb.shards) {
+            ctx.save();
+            ctx.translate(sh.x, sh.y);
+            ctx.rotate(sh.rot);
+            ctx.fillStyle = sh.color;
+            ctx.fillRect(-sh.w / 2, -sh.h / 2, sh.w, sh.h);
+            ctx.restore();
+          }
+          ctx.textAlign = 'center';
+          ctx.font = '900 22px "Inter", sans-serif';
+          ctx.fillStyle = '#ff453a';
+          ctx.fillText(cb.text, cb.x, cb.y + (1 - cb.life) * 26);
           ctx.restore();
         }
       }
@@ -6041,15 +7191,22 @@
         ctx.closePath();
         ctx.fill();
 
+        // Crisp dark pill backdrop behind Timing Bar labels so they always pop over spectrum/props
+        ctx.fillStyle = 'rgba(5, 8, 20, 0.74)';
+        this._roundRect(ctx, bx - 74, by - 3, bw + 148, 22, 11);
+        ctx.fill();
         ctx.font = '700 10px "Inter", sans-serif';
-        ctx.fillStyle = '#8ea0c8';
+        ctx.fillStyle = '#cde0ff';
         ctx.textAlign = 'right';
         ctx.fillText(`偏早 -${j.greatMs}ms`, bx - 8, by + 12);
         ctx.textAlign = 'left';
         ctx.fillText(`偏晚 +${j.greatMs}ms`, bx + bw + 8, by + 12);
         ctx.textAlign = 'center';
         const avgR = Math.round(eng.avgTimingMs || 0);
-        ctx.fillStyle = '#cde0ff';
+        ctx.fillStyle = 'rgba(5, 8, 20, 0.76)';
+        this._roundRect(ctx, w / 2 - 34, by - 22, 68, 15, 7);
+        ctx.fill();
+        ctx.fillStyle = '#e8f4ff';
         ctx.fillText(`均 ${avgR >= 0 ? '+' : ''}${avgR}ms`, w / 2, by - 11);
       }
 
@@ -6311,7 +7468,14 @@
     playModeGroup: document.getElementById('playModeGroup'),
     rateGroup: document.getElementById('rateGroup'),
     glyphGroup: document.getElementById('glyphGroup'),
+    vfxQualityGroup: document.getElementById('vfxQualityGroup'),
     elBarGroup: document.getElementById('elBarGroup'),
+    stageTransition: document.getElementById('stageTransition'),
+    stKicker: document.getElementById('stKicker'),
+    stTitle: document.getElementById('stTitle'),
+    stScenePill: document.getElementById('stScenePill'),
+    stDiffPill: document.getElementById('stDiffPill'),
+    stBpmPill: document.getElementById('stBpmPill'),
     speedRange: document.getElementById('speedRange'),
     speedVal: document.getElementById('speedVal'),
     bgmRange: document.getElementById('bgmRange'),
@@ -6381,6 +7545,8 @@
     });
     el.diffDesc.textContent = tier.desc;
     el.diffDesc.style.borderLeftColor = tier.color;
+    const activeSong = ANIME_SONGS.find(s => s.id === settings.selectedTrackId) || ANIME_SONGS[0];
+    if (activeSong && renderer) renderer.setLobbyScene(activeSong);
 
     el.catBar.querySelectorAll('.cat-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.cat === activeCategory);
@@ -6481,6 +7647,11 @@
     el.glyphGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.glyph === settings.glyph);
     });
+    if (el.vfxQualityGroup) {
+      el.vfxQualityGroup.querySelectorAll('.seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.vfx === settings.vfxQuality);
+      });
+    }
     el.elBarGroup.querySelectorAll('.seg-btn').forEach(b => {
       b.classList.toggle('active', (b.dataset.el === '1') === settings.showEarlyLate);
     });
@@ -6512,14 +7683,54 @@
     `;
   }
 
+  let isTransitioning = false;
+  let transitionTimer = null;
+  let resAnimRaf = null;
+  let resStampTimer = null;
+
+  function cancelStageTransition() {
+    if (transitionTimer) { clearTimeout(transitionTimer); transitionTimer = null; }
+    isTransitioning = false;
+    if (el.stageTransition) {
+      el.stageTransition.classList.remove('show');
+      el.stageTransition.classList.add('hidden');
+    }
+  }
+
   function launchTrack(track, preloadedBuffer = null) {
+    if (isTransitioning) return;
     audio.stopPreview();
     el.lobbyOverlay.classList.add('hidden');
     el.pauseOverlay.classList.add('hidden');
     el.resultOverlay.classList.add('hidden');
-    el.hudActions.classList.remove('hidden');
-    el.btnSkipTut.classList.toggle('hidden', !track.isTutorial);
-    engine.start(track, preloadedBuffer);
+
+    const durMs = (settings.vfxQuality === 'simple') ? 380 : 920;
+    const sc = STAGE_SCENES[track.scene] || STAGE_SCENES.cyber;
+    if (el.stageTransition && el.stTitle) {
+      isTransitioning = true;
+      el.stKicker.textContent = track.isTutorial ? 'TUTORIAL LAUNCH' : (settings.autoPlay ? 'AUTO-PLAY DEMO' : 'STAGE START');
+      el.stTitle.textContent = track.title;
+      el.stScenePill.textContent = sc.name;
+      el.stDiffPill.textContent = `${track.diffName} ${track.level}`;
+      el.stBpmPill.textContent = `${track.bpm} BPM`;
+      el.stageTransition.classList.remove('hidden', 'show');
+      void el.stageTransition.offsetWidth;
+      el.stageTransition.classList.add('show');
+
+      transitionTimer = setTimeout(() => {
+        transitionTimer = null;
+        isTransitioning = false;
+        el.stageTransition.classList.remove('show');
+        el.stageTransition.classList.add('hidden');
+        el.hudActions.classList.remove('hidden');
+        el.btnSkipTut.classList.toggle('hidden', !track.isTutorial);
+        engine.start(track, preloadedBuffer);
+      }, durMs);
+    } else {
+      el.hudActions.classList.remove('hidden');
+      el.btnSkipTut.classList.toggle('hidden', !track.isTutorial);
+      engine.start(track, preloadedBuffer);
+    }
   }
 
   let isLoadingAudio = false;
@@ -6557,6 +7768,9 @@
   }
 
   function showLobby() {
+    cancelStageTransition();
+    if (resAnimRaf) { cancelAnimationFrame(resAnimRaf); resAnimRaf = null; }
+    if (resStampTimer) { clearTimeout(resStampTimer); resStampTimer = null; }
     engine.stopToLobby();
     input.mode = 'lobby';
     calWizard.stop();
@@ -6630,8 +7844,55 @@
     if (!eng.track.isTutorial && settings.oneButton && eng.playMode === 'solo') el.resBadges.innerHTML += '<span class="res-badge-chip newbest">单键辅助</span>';
     if (!eng.track.isTutorial && Number(settings.playbackRate) < 1) el.resBadges.innerHTML += `<span class="res-badge-chip fc">${settings.playbackRate}× 慢练</span>`;
     el.resGrade.textContent = grade;
-    el.resAccBig.textContent = `${acc.toFixed(1)}%`;
-    el.resScore.textContent = Math.floor(eng.score).toLocaleString();
+    el.resGrade.className = 'grade-big ' + (grade === 'S+' ? 'g-sp' : (grade === 'S' ? 'g-s' : (grade === 'A' ? 'g-a' : (grade === 'B' ? 'g-b' : 'g-cf'))));
+    const resCard = el.resultOverlay.querySelector('.card');
+    if (resCard) {
+      resCard.classList.remove('new-best-glow');
+      void resCard.offsetWidth;
+      if (isNewBest && !eng.track.isTutorial) resCard.classList.add('new-best-glow');
+    }
+
+    if (resAnimRaf) { cancelAnimationFrame(resAnimRaf); resAnimRaf = null; }
+    if (resStampTimer) { clearTimeout(resStampTimer); resStampTimer = null; }
+
+    const finalScore = Math.floor(eng.score);
+    const statCells = el.resultOverlay.querySelectorAll('.stat-cell');
+    const isSimple = settings.vfxQuality === 'simple';
+
+    if (isSimple) {
+      el.resAccBig.textContent = `${acc.toFixed(1)}%`;
+      el.resScore.textContent = finalScore.toLocaleString();
+      statCells.forEach(c => { c.classList.remove('pop-prep', 'pop-in'); c.style.animationDelay = ''; });
+    } else {
+      el.resGrade.classList.add('grade-prep');
+      resStampTimer = setTimeout(() => {
+        el.resGrade.classList.remove('grade-prep');
+        el.resGrade.classList.add('grade-stamp');
+      }, 360);
+
+      statCells.forEach((c, idx) => {
+        c.classList.remove('pop-in');
+        c.classList.add('pop-prep');
+        c.style.animationDelay = `${80 + idx * 55}ms`;
+        void c.offsetWidth;
+        c.classList.remove('pop-prep');
+        c.classList.add('pop-in');
+      });
+
+      const t0 = performance.now();
+      const rollMs = 750;
+      el.resScore.textContent = '0';
+      el.resAccBig.textContent = '0.0%';
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / rollMs);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.resScore.textContent = Math.floor(finalScore * eased).toLocaleString();
+        el.resAccBig.textContent = `${(acc * eased).toFixed(1)}%`;
+        if (p < 1) resAnimRaf = requestAnimationFrame(tick);
+        else resAnimRaf = null;
+      };
+      resAnimRaf = requestAnimationFrame(tick);
+    }
     el.resCombo.textContent = String(eng.maxCombo);
     el.resPerfLabel.textContent = `PERFECT (±${j.perfectMs}ms)`;
     el.resGreatLabel.textContent = `GREAT (±${j.greatMs}ms)`;
@@ -6833,6 +8094,16 @@
     saveSettings();
     syncSettingsUI();
   });
+
+  if (el.vfxQualityGroup) {
+    el.vfxQualityGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      settings.vfxQuality = btn.dataset.vfx || 'standard';
+      saveSettings();
+      syncSettingsUI();
+    });
+  }
 
   el.elBarGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
